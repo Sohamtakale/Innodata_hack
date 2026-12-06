@@ -58,41 +58,41 @@
   },
   {
    "role": "xtick",
-   "text": "Support",
-   "bbox_px": [
-    262.1,
-    441.4,
-    330.1,
-    458.1
-   ]
-  },
-  {
-   "role": "xtick",
-   "text": "Sales",
-   "bbox_px": [
-    410.8,
-    441.4,
-    455.8,
-    458.4
-   ]
-  },
-  {
-   "role": "xtick",
    "text": "Design",
    "bbox_px": [
-    541.0,
+    266.6,
     441.4,
-    600.0,
+    325.6,
     458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Support",
+   "bbox_px": [
+    399.3,
+    441.4,
+    467.3,
+    458.1
    ]
   },
   {
    "role": "xtick",
    "text": "Marketing",
    "bbox_px": [
-    665.1,
+    527.8,
     441.4,
-    750.5,
+    613.2,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Sales",
+   "bbox_px": [
+    685.3,
+    441.4,
+    730.3,
     458.4
    ]
   },
@@ -158,42 +158,42 @@
   },
   {
    "role": "value_label",
-   "text": "105",
-   "bbox_px": [
-    281.1,
-    208.1,
-    311.1,
-    223.4
-   ]
-  },
-  {
-   "role": "value_label",
-   "text": "85",
-   "bbox_px": [
-    423.3,
-    247.0,
-    443.3,
-    262.3
-   ]
-  },
-  {
-   "role": "value_label",
    "text": "166",
    "bbox_px": [
-    555.5,
+    281.1,
     89.3,
-    585.5,
+    311.1,
     104.6
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "105",
+   "bbox_px": [
+    418.3,
+    208.1,
+    448.3,
+    223.4
    ]
   },
   {
    "role": "value_label",
    "text": "93",
    "bbox_px": [
-    697.8,
+    560.5,
     231.5,
-    717.8,
+    580.5,
     246.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "85",
+   "bbox_px": [
+    697.8,
+    247.0,
+    717.8,
+    262.3
    ]
   }
  ],
@@ -210,32 +210,22 @@
    ]
   },
   {
-   "category": "Support",
-   "value": 105,
+   "category": "Design",
+   "value": 166,
    "bbox_px": [
     253.5,
-    227.3,
+    108.5,
     338.6,
     431.7
    ]
   },
   {
-   "category": "Sales",
-   "value": 85,
+   "category": "Support",
+   "value": 105,
    "bbox_px": [
     390.8,
-    266.2,
+    227.3,
     475.8,
-    431.7
-   ]
-  },
-  {
-   "category": "Design",
-   "value": 166,
-   "bbox_px": [
-    528.0,
-    108.5,
-    613.1,
     431.7
    ]
   },
@@ -243,8 +233,18 @@
    "category": "Marketing",
    "value": 93,
    "bbox_px": [
-    665.2,
+    528.0,
     250.6,
+    613.1,
+    431.7
+   ]
+  },
+  {
+   "category": "Sales",
+   "value": 85,
+   "bbox_px": [
+    665.2,
+    266.2,
     750.3,
     431.7
    ]
@@ -256,19 +256,19 @@
    "x_px": 158.9
   },
   {
-   "label": "Support",
+   "label": "Design",
    "x_px": 296.1
   },
   {
-   "label": "Sales",
+   "label": "Support",
    "x_px": 433.3
   },
   {
-   "label": "Design",
+   "label": "Marketing",
    "x_px": 570.5
   },
   {
-   "label": "Marketing",
+   "label": "Sales",
    "x_px": 707.8
   }
  ],

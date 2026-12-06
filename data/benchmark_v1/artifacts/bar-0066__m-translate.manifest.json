@@ -1,0 +1,330 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  205.6,
+  74.3,
+  903.0,
+  463.4
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 120.0,
+  "px_at_min": 463.38,
+  "px_at_max": 74.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Warehouse Shipments",
+   "bbox_px": [
+    437.2,
+    50.0,
+    671.4,
+    71.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Warehouse",
+   "bbox_px": [
+    505.1,
+    495.7,
+    603.5,
+    514.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Shipments",
+   "bbox_px": [
+    139.0,
+    221.9,
+    157.3,
+    315.9
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Chicago",
+   "bbox_px": [
+    238.3,
+    473.1,
+    306.3,
+    490.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Seattle",
+   "bbox_px": [
+    355.1,
+    473.1,
+    415.1,
+    490.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Boston",
+   "bbox_px": [
+    468.4,
+    473.1,
+    527.4,
+    489.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Denver",
+   "bbox_px": [
+    580.2,
+    473.1,
+    641.2,
+    489.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Phoenix",
+   "bbox_px": [
+    690.0,
+    473.1,
+    757.0,
+    490.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Austin",
+   "bbox_px": [
+    808.8,
+    473.1,
+    863.8,
+    490.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    184.9,
+    457.0,
+    195.9,
+    473.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "20",
+   "bbox_px": [
+    173.9,
+    392.2,
+    195.9,
+    408.9
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "40",
+   "bbox_px": [
+    173.9,
+    327.4,
+    195.9,
+    344.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "60",
+   "bbox_px": [
+    173.9,
+    262.5,
+    195.9,
+    279.2
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "80",
+   "bbox_px": [
+    173.9,
+    197.7,
+    195.9,
+    214.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "100",
+   "bbox_px": [
+    162.9,
+    132.8,
+    195.9,
+    149.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "120",
+   "bbox_px": [
+    162.9,
+    68.0,
+    195.9,
+    84.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "98",
+   "bbox_px": [
+    262.3,
+    126.5,
+    282.3,
+    141.8
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "55",
+   "bbox_px": [
+    375.1,
+    265.9,
+    395.1,
+    281.2
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "60",
+   "bbox_px": [
+    487.9,
+    249.7,
+    507.9,
+    265.0
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "81",
+   "bbox_px": [
+    600.7,
+    181.6,
+    620.7,
+    196.9
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "39",
+   "bbox_px": [
+    713.5,
+    317.8,
+    733.5,
+    333.0
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "27",
+   "bbox_px": [
+    826.3,
+    356.7,
+    846.3,
+    372.0
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Chicago",
+   "value": 98,
+   "bbox_px": [
+    237.3,
+    145.7,
+    307.3,
+    463.4
+   ]
+  },
+  {
+   "category": "Seattle",
+   "value": 55,
+   "bbox_px": [
+    350.1,
+    285.1,
+    420.1,
+    463.4
+   ]
+  },
+  {
+   "category": "Boston",
+   "value": 60,
+   "bbox_px": [
+    462.9,
+    268.9,
+    532.9,
+    463.4
+   ]
+  },
+  {
+   "category": "Denver",
+   "value": 81,
+   "bbox_px": [
+    575.7,
+    200.8,
+    645.7,
+    463.4
+   ]
+  },
+  {
+   "category": "Phoenix",
+   "value": 39,
+   "bbox_px": [
+    688.6,
+    336.9,
+    758.5,
+    463.4
+   ]
+  },
+  {
+   "category": "Austin",
+   "value": 27,
+   "bbox_px": [
+    801.4,
+    375.8,
+    871.3,
+    463.4
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Chicago",
+   "x_px": 272.3
+  },
+  {
+   "label": "Seattle",
+   "x_px": 385.1
+  },
+  {
+   "label": "Boston",
+   "x_px": 497.9
+  },
+  {
+   "label": "Denver",
+   "x_px": 610.7
+  },
+  {
+   "label": "Phoenix",
+   "x_px": 723.5
+  },
+  {
+   "label": "Austin",
+   "x_px": 836.3
+  }
+ ],
+ "bar_color": "#C44E52"
+}

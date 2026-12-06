@@ -1,0 +1,154 @@
+{
+ "nodes": {
+  "n0": "Submit Application",
+  "n1": "Pull Credit Report",
+  "n2": "Calculate Risk",
+  "n3": "Underwrite Loan",
+  "n4": "Collateral on file?",
+  "n5": "Loan Funded",
+  "n6": "Collect Collateral",
+  "n7": "Application Withdrawn"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": "Yes"
+  },
+  {
+   "src": "n4",
+   "dst": "n6",
+   "label": "No"
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Loan Approval"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Loan Approval",
+   "bbox_px": [
+    128.5,
+    34.1,
+    351.4,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Submit Application",
+   "bbox_px": [
+    107.4,
+    81.5,
+    323.7,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Pull Credit Report",
+   "bbox_px": [
+    107.4,
+    172.1,
+    323.7,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Calculate Risk",
+   "bbox_px": [
+    130.5,
+    262.8,
+    300.6,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Underwrite Loan",
+   "bbox_px": [
+    124.8,
+    353.5,
+    306.4,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Collateral on file?",
+   "bbox_px": [
+    101.6,
+    444.1,
+    329.5,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Loan Funded",
+   "bbox_px": [
+    43.9,
+    534.8,
+    179.2,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Collect Collateral",
+   "bbox_px": [
+    212.7,
+    534.8,
+    429.1,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Application Withdrawn",
+   "bbox_px": [
+    195.4,
+    625.5,
+    446.4,
+    649.7
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Loan Approval\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Submit Application\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Pull Credit Report\", shape=box, style=\"filled,rounded\", fillcolor=\"#FDF2E9\"];\n  n2 [label=\"Calculate Risk\", shape=box, style=\"filled,rounded\", fillcolor=\"#FDF2E9\"];\n  n3 [label=\"Underwrite Loan\", shape=box, style=\"filled,rounded\", fillcolor=\"#FDF2E9\"];\n  n4 [label=\"Collateral on file?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n5 [label=\"Loan Funded\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n6 [label=\"Collect Collateral\", shape=box, style=\"filled,rounded\", fillcolor=\"#FDF2E9\"];\n  n7 [label=\"Application Withdrawn\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4;\n  n4 -> n5 [xlabel=\"Yes\"];\n  n4 -> n6 [xlabel=\"No\"];\n  n6 -> n7;\n}"
+}

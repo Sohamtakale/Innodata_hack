@@ -8,11 +8,11 @@ _Generated automatically from `data/results/metrics.json`, `data/results/defect_
 |---|---|
 | base | {'PASS': 299, 'FLAGGED': 1} |
 | abstention | {'PASS': 120} |
-| metamorphic | {'PASS': 71, 'FLAGGED': 1} |
+| metamorphic | {'PASS': 72} |
 | perturbed | {'PASS': 173, 'FLAGGED': 37} |
 | defects | {'REJECTED': 197, 'FLAGGED': 3} |
 
-Generation throughput: **10.42 tasks/s**; validation throughput: **7.31 tasks/s** (8 workers, OCR on).
+Generation throughput: **10.2 tasks/s**; validation throughput: **7.09 tasks/s** (8 workers, OCR on).
 
 ## Benchmark self-validation: planted-defect experiment
 

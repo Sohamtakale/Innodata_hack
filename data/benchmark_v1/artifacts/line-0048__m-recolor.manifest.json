@@ -201,7 +201,7 @@
  "series": [
   {
    "name": "Wholesale",
-   "color": "#1f77b4",
+   "color": "#9467bd",
    "points": [
     {
      "period": "Q1-23",
@@ -255,7 +255,7 @@
   },
   {
    "name": "Online",
-   "color": "#9467bd",
+   "color": "#2ca02c",
    "points": [
     {
      "period": "Q1-23",

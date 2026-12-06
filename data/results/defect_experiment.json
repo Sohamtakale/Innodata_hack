@@ -379,7 +379,7 @@
    "missed": 0
   }
  },
- "validation_seconds": 28.35,
- "validation_throughput_tasks_per_s": 7.055,
+ "validation_seconds": 29.19,
+ "validation_throughput_tasks_per_s": 6.852,
  "note": "Detected = automated validator returned REJECTED or FLAGGED. No manual discoveries are counted. FLAGGED is reported separately from REJECTED."
 }

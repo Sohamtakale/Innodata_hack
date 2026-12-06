@@ -1,0 +1,188 @@
+{
+ "nodes": {
+  "n0": "Offer Accepted",
+  "n1": "Verify Work Permit",
+  "n2": "Create Accounts",
+  "n3": "Assign Laptop",
+  "n4": "Assign Mentor",
+  "n5": "Complete Training",
+  "n6": "Training passed?",
+  "n7": "Confirm Probation",
+  "n9": "Start Postponed",
+  "n8": "Onboarding Complete"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": "Yes"
+  },
+  {
+   "src": "n6",
+   "dst": "n9",
+   "label": "No"
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Employee Onboarding"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Employee Onboarding",
+   "bbox_px": [
+    889.0,
+    34.1,
+    1211.1,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Offer Accepted",
+   "bbox_px": [
+    36.3,
+    129.5,
+    206.3,
+    153.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Verify Work Permit",
+   "bbox_px": [
+    234.5,
+    129.5,
+    450.8,
+    153.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Create Accounts",
+   "bbox_px": [
+    457.9,
+    129.5,
+    639.5,
+    153.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Assign Laptop",
+   "bbox_px": [
+    656.9,
+    129.5,
+    815.4,
+    153.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Assign Mentor",
+   "bbox_px": [
+    835.9,
+    129.5,
+    994.4,
+    153.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Complete Training",
+   "bbox_px": [
+    1008.8,
+    129.5,
+    1213.5,
+    153.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Training passed?",
+   "bbox_px": [
+    1288.3,
+    129.5,
+    1481.5,
+    153.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Confirm Probation",
+   "bbox_px": [
+    1569.4,
+    81.5,
+    1774.1,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Start Postponed",
+   "bbox_px": [
+    1581.0,
+    177.5,
+    1762.6,
+    201.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Onboarding Complete",
+   "bbox_px": [
+    1827.7,
+    81.5,
+    2055.6,
+    105.7
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=LR, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Employee Onboarding\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Offer Accepted\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Verify Work Permit\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Create Accounts\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Assign Laptop\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n4 [label=\"Assign Mentor\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Complete Training\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Training passed?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n7 [label=\"Confirm Probation\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Onboarding Complete\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n9 [label=\"Start Postponed\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4;\n  n4 -> n5;\n  n5 -> n6;\n  n6 -> n7 [xlabel=\"Yes\"];\n  n7 -> n8;\n  n6 -> n9 [xlabel=\"No\"];\n}"
+}

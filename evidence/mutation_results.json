@@ -1341,7 +1341,7 @@
     "mutant": "unmutated_baseline",
     "file": null,
     "regression_tests_failed": false,
-    "pytest_summary": "959 passed, 1 skipped, 1 xfailed in 0.56s",
+    "pytest_summary": "959 passed, 1 skipped, 1 xfailed in 0.58s",
     "task_reward_implied": null,
     "expected": "pass",
     "as_expected": true
@@ -1350,7 +1350,7 @@
     "mutant": "parser_prefix_detection",
     "file": "src/click/parser.py",
     "regression_tests_failed": true,
-    "pytest_summary": "573 failed, 386 passed, 1 skipped, 1 xfailed in 12.08s",
+    "pytest_summary": "573 failed, 386 passed, 1 skipped, 1 xfailed in 12.32s",
     "task_reward_implied": 0.0,
     "expected": "fail",
     "as_expected": true
@@ -1359,7 +1359,7 @@
     "mutant": "intrange_min_boundary",
     "file": "src/click/types.py",
     "regression_tests_failed": true,
-    "pytest_summary": "6 failed, 953 passed, 1 skipped, 1 xfailed in 0.58s",
+    "pytest_summary": "6 failed, 953 passed, 1 skipped, 1 xfailed in 0.59s",
     "task_reward_implied": 0.0,
     "expected": "fail",
     "as_expected": true
@@ -1368,7 +1368,7 @@
     "mutant": "echo_newline",
     "file": "src/click/utils.py",
     "regression_tests_failed": true,
-    "pytest_summary": "482 failed, 477 passed, 1 skipped, 1 xfailed in 5.84s",
+    "pytest_summary": "482 failed, 477 passed, 1 skipped, 1 xfailed in 5.95s",
     "task_reward_implied": 0.0,
     "expected": "fail",
     "as_expected": true
