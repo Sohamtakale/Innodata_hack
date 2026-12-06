@@ -1,0 +1,176 @@
+{
+ "nodes": {
+  "n0": "Offer Accepted",
+  "n1": "Collect Documents",
+  "n2": "Verify Work Permit",
+  "n3": "Work permit valid?",
+  "n4": "Assign Laptop",
+  "n8": "Offer Rescinded",
+  "n5": "On-site role?",
+  "n6": "Schedule Orientation",
+  "n7": "Run Background Check"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": "Yes"
+  },
+  {
+   "src": "n3",
+   "dst": "n8",
+   "label": "No"
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": "Yes"
+  },
+  {
+   "src": "n5",
+   "dst": "n8",
+   "label": "No"
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Employee Onboarding"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Employee Onboarding",
+   "bbox_px": [
+    107.3,
+    34.1,
+    429.4,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Offer Accepted",
+   "bbox_px": [
+    230.5,
+    81.5,
+    400.5,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Collect Documents",
+   "bbox_px": [
+    213.1,
+    172.1,
+    417.9,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Verify Work Permit",
+   "bbox_px": [
+    207.3,
+    262.8,
+    423.7,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Work permit valid?",
+   "bbox_px": [
+    207.3,
+    353.5,
+    423.7,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Assign Laptop",
+   "bbox_px": [
+    165.6,
+    444.1,
+    324.1,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Offer Rescinded",
+   "bbox_px": [
+    318.0,
+    625.5,
+    499.6,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "On-site role?",
+   "bbox_px": [
+    141.6,
+    534.8,
+    300.1,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Schedule Orientation",
+   "bbox_px": [
+    46.4,
+    625.5,
+    285.9,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Run Background Check",
+   "bbox_px": [
+    46.4,
+    716.1,
+    285.9,
+    740.4
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Employee Onboarding\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Offer Accepted\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Collect Documents\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Verify Work Permit\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Work permit valid?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n4 [label=\"Assign Laptop\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"On-site role?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n6 [label=\"Schedule Orientation\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n7 [label=\"Run Background Check\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n8 [label=\"Offer Rescinded\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4 [xlabel=\"Yes\"];\n  n4 -> n5;\n  n5 -> n6 [xlabel=\"Yes\"];\n  n6 -> n7;\n  n3 -> n8 [xlabel=\"No\"];\n  n5 -> n8 [xlabel=\"No\"];\n}"
+}

@@ -1,0 +1,283 @@
+{
+ "nodes": {
+  "n0": "Merge Request",
+  "n1": "Run Unit Tests",
+  "n2": "Scan Dependencies",
+  "n3": "Security scan clean?",
+  "n4": "Approve Release",
+  "n12": "Release Deferred",
+  "n5": "Change approved?",
+  "n6": "Deploy Canary",
+  "n13": "Request Approval",
+  "n7": "Monitor Metrics",
+  "n8": "Canary healthy?",
+  "n9": "Full Rollout",
+  "n14": "Roll Back Canary",
+  "n10": "Tag Release",
+  "n11": "Release Live"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": "Yes"
+  },
+  {
+   "src": "n3",
+   "dst": "n12",
+   "label": "No"
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": "Yes"
+  },
+  {
+   "src": "n5",
+   "dst": "n13",
+   "label": "No"
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  },
+  {
+   "src": "n8",
+   "dst": "n9",
+   "label": "Yes"
+  },
+  {
+   "src": "n8",
+   "dst": "n14",
+   "label": "No"
+  },
+  {
+   "src": "n9",
+   "dst": "n10",
+   "label": ""
+  },
+  {
+   "src": "n10",
+   "dst": "n11",
+   "label": ""
+  },
+  {
+   "src": "n13",
+   "dst": "n7",
+   "label": ""
+  },
+  {
+   "src": "n14",
+   "dst": "n12",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Software Deployment"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Software Deployment",
+   "bbox_px": [
+    127.6,
+    34.1,
+    449.7,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Merge Request",
+   "bbox_px": [
+    297.1,
+    81.5,
+    455.5,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Run Unit Tests",
+   "bbox_px": [
+    291.3,
+    172.1,
+    461.3,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Scan Dependencies",
+   "bbox_px": [
+    273.9,
+    262.8,
+    478.7,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Security scan clean?",
+   "bbox_px": [
+    256.6,
+    353.5,
+    496.0,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Approve Release",
+   "bbox_px": [
+    209.5,
+    444.1,
+    391.1,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n12",
+   "text": "Release Deferred",
+   "bbox_px": [
+    335.7,
+    988.1,
+    528.9,
+    1012.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Change approved?",
+   "bbox_px": [
+    163.7,
+    534.8,
+    356.9,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Deploy Canary",
+   "bbox_px": [
+    19.7,
+    625.5,
+    178.2,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n13",
+   "text": "Request Approval",
+   "bbox_px": [
+    202.4,
+    625.5,
+    395.5,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Monitor Metrics",
+   "bbox_px": [
+    126.8,
+    716.1,
+    308.4,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Canary healthy?",
+   "bbox_px": [
+    126.8,
+    806.8,
+    308.4,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Full Rollout",
+   "bbox_px": [
+    82.9,
+    897.5,
+    229.7,
+    921.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n14",
+   "text": "Roll Back Canary",
+   "bbox_px": [
+    243.7,
+    897.5,
+    436.9,
+    921.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "Tag Release",
+   "bbox_px": [
+    88.6,
+    988.1,
+    223.9,
+    1012.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n11",
+   "text": "Release Live",
+   "bbox_px": [
+    82.9,
+    1078.8,
+    229.7,
+    1103.1
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Software Deployment\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Merge Request\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Run Unit Tests\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Scan Dependencies\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Security scan clean?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n4 [label=\"Approve Release\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Change approved?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n6 [label=\"Deploy Canary\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n7 [label=\"Monitor Metrics\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Canary healthy?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n9 [label=\"Full Rollout\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n10 [label=\"Tag Release\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n11 [label=\"Release Live\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n12 [label=\"Release Deferred\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n13 [label=\"Request Approval\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n14 [label=\"Roll Back Canary\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4 [xlabel=\"Yes\"];\n  n4 -> n5;\n  n5 -> n6 [xlabel=\"Yes\"];\n  n6 -> n7;\n  n7 -> n8;\n  n8 -> n9 [xlabel=\"Yes\"];\n  n9 -> n10;\n  n10 -> n11;\n  n3 -> n12 [xlabel=\"No\"];\n  n5 -> n13 [xlabel=\"No\"];\n  n13 -> n7;\n  n8 -> n14 [xlabel=\"No\"];\n  n14 -> n12;\n}"
+}

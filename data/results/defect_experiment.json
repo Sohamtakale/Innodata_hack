@@ -1,0 +1,385 @@
+{
+ "n_valid_tasks": 300,
+ "n_injected_defects": 200,
+ "defect_detection_rate": {
+  "k": 200,
+  "n": 200,
+  "rate": 1.0,
+  "ci95": [
+   0.9812,
+   1.0
+  ]
+ },
+ "defect_rejection_rate": {
+  "k": 197,
+  "n": 200,
+  "rate": 0.985,
+  "ci95": [
+   0.9568,
+   0.9949
+  ]
+ },
+ "defects_flagged_only": 3,
+ "defects_missed": 0,
+ "false_rejection_rate": {
+  "k": 0,
+  "n": 300,
+  "rate": 0.0,
+  "ci95": [
+   0.0,
+   0.0126
+  ]
+ },
+ "false_flag_rate": {
+  "k": 1,
+  "n": 300,
+  "rate": 0.0033333333333333335,
+  "ci95": [
+   0.0006,
+   0.0186
+  ]
+ },
+ "per_defect_type": {
+  "incorrect_answer_key": {
+   "n": 25,
+   "rejected": 25,
+   "flagged": 0,
+   "missed": 0,
+   "detection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "rejection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "by_level": {
+    "spec": {
+     "n": 25,
+     "rejected": 25,
+     "flagged": 0,
+     "missed": 0
+    }
+   },
+   "firing_checks": {
+    "L1:answer_key:reject": 25
+   }
+  },
+  "incorrect_axis_label": {
+   "n": 25,
+   "rejected": 22,
+   "flagged": 3,
+   "missed": 0,
+   "detection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "rejection_rate": {
+    "k": 22,
+    "n": 25,
+    "rate": 0.88,
+    "ci95": [
+     0.7004,
+     0.9583
+    ]
+   },
+   "by_level": {
+    "render": {
+     "n": 13,
+     "rejected": 13,
+     "flagged": 0,
+     "missed": 0
+    },
+    "pixel": {
+     "n": 12,
+     "rejected": 9,
+     "flagged": 3,
+     "missed": 0
+    }
+   },
+   "firing_checks": {
+    "L4:ocr_text_mismatch:reject": 22,
+    "L2:ylabel_matches_spec:reject": 13,
+    "L4:ocr_text_unconfirmed:flag": 3
+   }
+  },
+  "incorrect_axis_scale": {
+   "n": 25,
+   "rejected": 25,
+   "flagged": 0,
+   "missed": 0,
+   "detection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "rejection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "by_level": {
+    "render": {
+     "n": 25,
+     "rejected": 25,
+     "flagged": 0,
+     "missed": 0
+    }
+   },
+   "firing_checks": {
+    "L2:yaxis_scale:reject": 25,
+    "L4:ocr_text_mismatch:reject": 25
+   }
+  },
+  "missing_chart_element": {
+   "n": 25,
+   "rejected": 25,
+   "flagged": 0,
+   "missed": 0,
+   "detection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "rejection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "by_level": {
+    "render": {
+     "n": 4,
+     "rejected": 4,
+     "flagged": 0,
+     "missed": 0
+    },
+    "pixel": {
+     "n": 21,
+     "rejected": 21,
+     "flagged": 0,
+     "missed": 0
+    }
+   },
+   "firing_checks": {
+    "L4:pixel_line_points:reject": 8,
+    "L4:pixel_bars_present:reject": 5,
+    "L4:pixel_bar_height:reject": 4,
+    "L2:nodes_present:reject": 4,
+    "L2:edges_match_spec:reject": 4,
+    "L4:ocr_text_mismatch:reject": 4
+   }
+  },
+  "incorrect_flowchart_connection": {
+   "n": 25,
+   "rejected": 25,
+   "flagged": 0,
+   "missed": 0,
+   "detection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "rejection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "by_level": {
+    "render": {
+     "n": 25,
+     "rejected": 25,
+     "flagged": 0,
+     "missed": 0
+    }
+   },
+   "firing_checks": {
+    "L2:edges_match_spec:reject": 25
+   }
+  },
+  "altered_node_label": {
+   "n": 25,
+   "rejected": 25,
+   "flagged": 0,
+   "missed": 0,
+   "detection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "rejection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "by_level": {
+    "render": {
+     "n": 12,
+     "rejected": 12,
+     "flagged": 0,
+     "missed": 0
+    },
+    "pixel": {
+     "n": 13,
+     "rejected": 13,
+     "flagged": 0,
+     "missed": 0
+    }
+   },
+   "firing_checks": {
+    "L4:ocr_text_mismatch:reject": 24,
+    "L2:node_labels:reject": 12,
+    "L4:ocr_text_unconfirmed:flag": 1
+   }
+  },
+  "answer_leakage": {
+   "n": 25,
+   "rejected": 25,
+   "flagged": 0,
+   "missed": 0,
+   "detection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "rejection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "by_level": {
+    "render": {
+     "n": 11,
+     "rejected": 11,
+     "flagged": 0,
+     "missed": 0
+    },
+    "pixel": {
+     "n": 14,
+     "rejected": 14,
+     "flagged": 0,
+     "missed": 0
+    }
+   },
+   "firing_checks": {
+    "L4:ocr_answer_leakage:reject": 21,
+    "L2:answer_leakage:reject": 11
+   }
+  },
+  "nonexistent_reference": {
+   "n": 25,
+   "rejected": 25,
+   "flagged": 0,
+   "missed": 0,
+   "detection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "rejection_rate": {
+    "k": 25,
+    "n": 25,
+    "rate": 1.0,
+    "ci95": [
+     0.8668,
+     1.0
+    ]
+   },
+   "by_level": {
+    "spec": {
+     "n": 25,
+     "rejected": 25,
+     "flagged": 0,
+     "missed": 0
+    }
+   },
+   "firing_checks": {
+    "L1:question_refs:reject": 25,
+    "L1:answer_rederivation:reject": 23,
+    "L1:answerability_label:reject": 2,
+    "L3:answer_leakage_question:reject": 1
+   }
+  }
+ },
+ "by_injection_level": {
+  "spec": {
+   "n": 50,
+   "rejected": 50,
+   "flagged": 0,
+   "missed": 0
+  },
+  "render": {
+   "n": 90,
+   "rejected": 90,
+   "flagged": 0,
+   "missed": 0
+  },
+  "pixel": {
+   "n": 60,
+   "rejected": 57,
+   "flagged": 3,
+   "missed": 0
+  }
+ },
+ "validation_seconds": 28.35,
+ "validation_throughput_tasks_per_s": 7.055,
+ "note": "Detected = automated validator returned REJECTED or FLAGGED. No manual discoveries are counted. FLAGGED is reported separately from REJECTED."
+}

@@ -1,0 +1,320 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  73.6,
+  42.3,
+  782.0,
+  431.7
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 60.0,
+  "px_at_min": 431.66,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Support Tickets by Team",
+   "bbox_px": [
+    299.3,
+    18.0,
+    556.3,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Team",
+   "bbox_px": [
+    403.8,
+    463.9,
+    451.8,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Tickets",
+   "bbox_px": [
+    18.0,
+    206.1,
+    36.3,
+    267.9
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Payments",
+   "bbox_px": [
+    99.7,
+    441.4,
+    183.0,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Billing",
+   "bbox_px": [
+    228.9,
+    441.4,
+    282.9,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Identity",
+   "bbox_px": [
+    337.5,
+    441.4,
+    403.5,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Search",
+   "bbox_px": [
+    456.3,
+    441.4,
+    513.9,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Mobile",
+   "bbox_px": [
+    571.7,
+    441.4,
+    627.7,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Data",
+   "bbox_px": [
+    694.3,
+    441.4,
+    734.3,
+    458.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    52.9,
+    425.3,
+    63.9,
+    442.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "10",
+   "bbox_px": [
+    41.9,
+    360.4,
+    63.9,
+    377.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "20",
+   "bbox_px": [
+    41.9,
+    295.6,
+    63.9,
+    312.2
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "30",
+   "bbox_px": [
+    41.9,
+    230.7,
+    63.9,
+    247.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "40",
+   "bbox_px": [
+    41.9,
+    165.8,
+    63.9,
+    182.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "50",
+   "bbox_px": [
+    41.9,
+    100.9,
+    63.9,
+    117.6
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "60",
+   "bbox_px": [
+    41.9,
+    36.0,
+    63.9,
+    52.7
+   ]
+  },
+  {
+   "role": "occlusion",
+   "text": "no data",
+   "bbox_px": [
+    133.7,
+    208.0,
+    149.0,
+    266.0
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "39",
+   "bbox_px": [
+    245.9,
+    159.4,
+    265.9,
+    174.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "42",
+   "bbox_px": [
+    360.5,
+    140.0,
+    380.5,
+    155.2
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "20",
+   "bbox_px": [
+    475.1,
+    282.7,
+    495.1,
+    298.0
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "45",
+   "bbox_px": [
+    589.7,
+    120.5,
+    609.7,
+    135.8
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "49",
+   "bbox_px": [
+    704.3,
+    94.5,
+    724.3,
+    109.8
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Billing",
+   "value": 39,
+   "bbox_px": [
+    220.4,
+    178.6,
+    291.4,
+    431.7
+   ]
+  },
+  {
+   "category": "Identity",
+   "value": 42,
+   "bbox_px": [
+    335.0,
+    159.1,
+    406.0,
+    431.7
+   ]
+  },
+  {
+   "category": "Search",
+   "value": 20,
+   "bbox_px": [
+    449.6,
+    301.9,
+    520.6,
+    431.7
+   ]
+  },
+  {
+   "category": "Mobile",
+   "value": 45,
+   "bbox_px": [
+    564.2,
+    139.7,
+    635.2,
+    431.7
+   ]
+  },
+  {
+   "category": "Data",
+   "value": 49,
+   "bbox_px": [
+    678.8,
+    113.7,
+    749.8,
+    431.7
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Payments",
+   "x_px": 141.3
+  },
+  {
+   "label": "Billing",
+   "x_px": 255.9
+  },
+  {
+   "label": "Identity",
+   "x_px": 370.5
+  },
+  {
+   "label": "Search",
+   "x_px": 485.1
+  },
+  {
+   "label": "Mobile",
+   "x_px": 599.7
+  },
+  {
+   "label": "Data",
+   "x_px": 714.3
+  }
+ ],
+ "bar_color": "#CCB974"
+}

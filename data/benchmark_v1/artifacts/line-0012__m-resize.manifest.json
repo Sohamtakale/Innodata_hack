@@ -1,0 +1,231 @@
+{
+ "image_size": [
+  1040,
+  650
+ ],
+ "axes_bbox_px": [
+  73.6,
+  42.3,
+  1022.0,
+  581.4
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 80.0,
+  "px_at_min": 581.38,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Monthly Active Users",
+   "bbox_px": [
+    437.5,
+    18.0,
+    658.1,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Month",
+   "bbox_px": [
+    519.8,
+    613.7,
+    575.8,
+    632.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Users (thousands)",
+   "bbox_px": [
+    18.0,
+    231.9,
+    36.3,
+    391.9
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Jan",
+   "bbox_px": [
+    103.7,
+    591.1,
+    129.7,
+    607.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Feb",
+   "bbox_px": [
+    274.1,
+    591.1,
+    304.2,
+    608.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Mar",
+   "bbox_px": [
+    445.6,
+    591.1,
+    477.6,
+    607.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Apr",
+   "bbox_px": [
+    619.0,
+    591.1,
+    649.0,
+    607.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "May",
+   "bbox_px": [
+    789.0,
+    591.1,
+    824.0,
+    607.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Jun",
+   "bbox_px": [
+    965.4,
+    591.1,
+    992.4,
+    607.8
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    52.9,
+    575.0,
+    63.9,
+    591.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "20",
+   "bbox_px": [
+    41.9,
+    440.3,
+    63.9,
+    457.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "40",
+   "bbox_px": [
+    41.9,
+    305.5,
+    63.9,
+    322.2
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "60",
+   "bbox_px": [
+    41.9,
+    170.8,
+    63.9,
+    187.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "80",
+   "bbox_px": [
+    41.9,
+    36.0,
+    63.9,
+    52.7
+   ]
+  }
+ ],
+ "chart": "line",
+ "series": [
+  {
+   "name": "Android",
+   "color": "#d62728",
+   "points": [
+    {
+     "period": "Jan",
+     "value": 61,
+     "x_px": 116.7,
+     "y_px": 170.4
+    },
+    {
+     "period": "Feb",
+     "value": 56,
+     "x_px": 289.2,
+     "y_px": 204.0
+    },
+    {
+     "period": "Mar",
+     "value": 51,
+     "x_px": 461.6,
+     "y_px": 237.7
+    },
+    {
+     "period": "Apr",
+     "value": 47,
+     "x_px": 634.0,
+     "y_px": 264.7
+    },
+    {
+     "period": "May",
+     "value": 43,
+     "x_px": 806.5,
+     "y_px": 291.6
+    },
+    {
+     "period": "Jun",
+     "value": 40,
+     "x_px": 978.9,
+     "y_px": 311.9
+    }
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Jan",
+   "x_px": 116.7
+  },
+  {
+   "label": "Feb",
+   "x_px": 289.2
+  },
+  {
+   "label": "Mar",
+   "x_px": 461.6
+  },
+  {
+   "label": "Apr",
+   "x_px": 634.0
+  },
+  {
+   "label": "May",
+   "x_px": 806.5
+  },
+  {
+   "label": "Jun",
+   "x_px": 978.9
+  }
+ ]
+}

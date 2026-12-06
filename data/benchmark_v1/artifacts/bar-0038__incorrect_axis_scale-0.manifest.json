@@ -1,0 +1,284 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  95.6,
+  42.3,
+  782.0,
+  431.7
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 250.0,
+  "px_at_min": 431.66,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Headcount by Department",
+   "bbox_px": [
+    299.3,
+    18.0,
+    578.3,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Department",
+   "bbox_px": [
+    384.8,
+    463.9,
+    492.8,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Employees",
+   "bbox_px": [
+    18.0,
+    188.0,
+    36.3,
+    286.0
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Research",
+   "bbox_px": [
+    117.6,
+    441.4,
+    194.5,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Support",
+   "bbox_px": [
+    216.3,
+    441.4,
+    284.3,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Legal",
+   "bbox_px": [
+    322.2,
+    441.4,
+    366.9,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Operations",
+   "bbox_px": [
+    392.3,
+    441.4,
+    485.3,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Marketing",
+   "bbox_px": [
+    490.4,
+    441.4,
+    575.8,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Sales",
+   "bbox_px": [
+    604.8,
+    441.4,
+    649.8,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Finance",
+   "bbox_px": [
+    689.2,
+    441.4,
+    754.0,
+    458.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    74.9,
+    425.3,
+    85.9,
+    442.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "500",
+   "bbox_px": [
+    52.9,
+    347.5,
+    85.9,
+    364.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "1000",
+   "bbox_px": [
+    41.9,
+    269.6,
+    85.9,
+    286.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "1500",
+   "bbox_px": [
+    41.9,
+    191.7,
+    85.9,
+    208.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "2000",
+   "bbox_px": [
+    41.9,
+    113.9,
+    85.9,
+    130.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "2500",
+   "bbox_px": [
+    41.9,
+    36.0,
+    85.9,
+    52.7
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Research",
+   "value": 196,
+   "bbox_px": [
+    126.8,
+    126.4,
+    185.3,
+    431.7
+   ]
+  },
+  {
+   "category": "Support",
+   "value": 114,
+   "bbox_px": [
+    221.1,
+    254.1,
+    279.5,
+    431.7
+   ]
+  },
+  {
+   "category": "Legal",
+   "value": 182,
+   "bbox_px": [
+    315.3,
+    148.2,
+    373.8,
+    431.7
+   ]
+  },
+  {
+   "category": "Operations",
+   "value": 47,
+   "bbox_px": [
+    409.6,
+    358.5,
+    468.0,
+    431.7
+   ]
+  },
+  {
+   "category": "Marketing",
+   "value": 131,
+   "bbox_px": [
+    503.8,
+    227.7,
+    562.3,
+    431.7
+   ]
+  },
+  {
+   "category": "Sales",
+   "value": 102,
+   "bbox_px": [
+    598.1,
+    272.8,
+    656.5,
+    431.7
+   ]
+  },
+  {
+   "category": "Finance",
+   "value": 77,
+   "bbox_px": [
+    692.4,
+    311.7,
+    750.8,
+    431.7
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Research",
+   "x_px": 156.0
+  },
+  {
+   "label": "Support",
+   "x_px": 250.3
+  },
+  {
+   "label": "Legal",
+   "x_px": 344.5
+  },
+  {
+   "label": "Operations",
+   "x_px": 438.8
+  },
+  {
+   "label": "Marketing",
+   "x_px": 533.1
+  },
+  {
+   "label": "Sales",
+   "x_px": 627.3
+  },
+  {
+   "label": "Finance",
+   "x_px": 721.6
+  }
+ ],
+ "bar_color": "#4C72B0"
+}

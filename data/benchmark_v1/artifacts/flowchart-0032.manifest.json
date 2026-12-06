@@ -1,0 +1,300 @@
+{
+ "nodes": {
+  "n0": "Submit Application",
+  "n1": "Verify Identity",
+  "n2": "Identity confirmed?",
+  "n3": "Calculate Risk",
+  "n12": "Request Documents",
+  "n4": "Risk acceptable?",
+  "n5": "Underwrite Loan",
+  "n13": "Escalate Case",
+  "n6": "Collateral on file?",
+  "n7": "Prepare Contract",
+  "n15": "Collect Collateral",
+  "n8": "Sign Contract",
+  "n9": "Disburse Funds",
+  "n10": "Close File",
+  "n11": "Loan Funded",
+  "n14": "Application Declined"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": "Yes"
+  },
+  {
+   "src": "n2",
+   "dst": "n12",
+   "label": "No"
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": "Yes"
+  },
+  {
+   "src": "n4",
+   "dst": "n13",
+   "label": "No"
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": "Yes"
+  },
+  {
+   "src": "n6",
+   "dst": "n15",
+   "label": "No"
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  },
+  {
+   "src": "n8",
+   "dst": "n9",
+   "label": ""
+  },
+  {
+   "src": "n9",
+   "dst": "n10",
+   "label": ""
+  },
+  {
+   "src": "n10",
+   "dst": "n11",
+   "label": ""
+  },
+  {
+   "src": "n12",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n13",
+   "dst": "n14",
+   "label": ""
+  },
+  {
+   "src": "n15",
+   "dst": "n8",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Loan Approval"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Loan Approval",
+   "bbox_px": [
+    225.5,
+    34.1,
+    448.4,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Submit Application",
+   "bbox_px": [
+    258.5,
+    81.5,
+    474.8,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Verify Identity",
+   "bbox_px": [
+    275.8,
+    172.1,
+    457.4,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Identity confirmed?",
+   "bbox_px": [
+    252.7,
+    262.8,
+    480.6,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Calculate Risk",
+   "bbox_px": [
+    177.6,
+    353.5,
+    347.7,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n12",
+   "text": "Request Documents",
+   "bbox_px": [
+    369.6,
+    353.5,
+    574.3,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Risk acceptable?",
+   "bbox_px": [
+    270.1,
+    444.1,
+    463.2,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Underwrite Loan",
+   "bbox_px": [
+    179.8,
+    534.8,
+    361.4,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n13",
+   "text": "Escalate Case",
+   "bbox_px": [
+    415.4,
+    534.8,
+    573.9,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Collateral on file?",
+   "bbox_px": [
+    96.7,
+    625.5,
+    324.6,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Prepare Contract",
+   "bbox_px": [
+    11.4,
+    716.1,
+    204.6,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n15",
+   "text": "Collect Collateral",
+   "bbox_px": [
+    205.1,
+    716.1,
+    421.5,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Sign Contract",
+   "bbox_px": [
+    131.4,
+    806.8,
+    289.9,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Disburse Funds",
+   "bbox_px": [
+    125.6,
+    897.5,
+    295.7,
+    921.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "Close File",
+   "bbox_px": [
+    148.8,
+    988.1,
+    272.5,
+    1012.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n11",
+   "text": "Loan Funded",
+   "bbox_px": [
+    143.0,
+    1078.8,
+    278.3,
+    1103.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n14",
+   "text": "Application Declined",
+   "bbox_px": [
+    405.6,
+    625.5,
+    645.0,
+    649.7
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Loan Approval\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Submit Application\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Verify Identity\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Identity confirmed?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n3 [label=\"Calculate Risk\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n4 [label=\"Risk acceptable?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n5 [label=\"Underwrite Loan\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Collateral on file?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n7 [label=\"Prepare Contract\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Sign Contract\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n9 [label=\"Disburse Funds\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n10 [label=\"Close File\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n11 [label=\"Loan Funded\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n12 [label=\"Request Documents\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n13 [label=\"Escalate Case\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n14 [label=\"Application Declined\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n15 [label=\"Collect Collateral\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3 [xlabel=\"Yes\"];\n  n3 -> n4;\n  n4 -> n5 [xlabel=\"Yes\"];\n  n5 -> n6;\n  n6 -> n7 [xlabel=\"Yes\"];\n  n7 -> n8;\n  n8 -> n9;\n  n9 -> n10;\n  n10 -> n11;\n  n2 -> n12 [xlabel=\"No\"];\n  n12 -> n4;\n  n4 -> n13 [xlabel=\"No\"];\n  n13 -> n14;\n  n6 -> n15 [xlabel=\"No\"];\n  n15 -> n8;\n}"
+}

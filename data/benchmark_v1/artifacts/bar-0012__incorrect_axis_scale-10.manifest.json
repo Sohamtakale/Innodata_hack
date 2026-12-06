@@ -1,0 +1,212 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  84.6,
+  42.3,
+  782.0,
+  431.4
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 125.0,
+  "px_at_min": 431.38,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Monthly Signups",
+   "bbox_px": [
+    347.3,
+    18.0,
+    519.3,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Month",
+   "bbox_px": [
+    405.3,
+    463.7,
+    461.3,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "New signups",
+   "bbox_px": [
+    18.0,
+    180.9,
+    36.3,
+    292.9
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "May",
+   "bbox_px": [
+    153.1,
+    441.1,
+    188.1,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Jun",
+   "bbox_px": [
+    332.2,
+    441.1,
+    359.2,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Jul",
+   "bbox_px": [
+    510.4,
+    441.1,
+    531.4,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Aug",
+   "bbox_px": [
+    679.0,
+    441.1,
+    713.0,
+    457.8
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    63.9,
+    425.0,
+    74.9,
+    441.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "125",
+   "bbox_px": [
+    41.9,
+    347.2,
+    74.9,
+    363.9
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "250",
+   "bbox_px": [
+    41.9,
+    269.4,
+    74.9,
+    286.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "375",
+   "bbox_px": [
+    41.9,
+    191.6,
+    74.9,
+    208.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "500",
+   "bbox_px": [
+    41.9,
+    113.8,
+    74.9,
+    130.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "625",
+   "bbox_px": [
+    41.9,
+    36.0,
+    74.9,
+    52.7
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "May",
+   "value": 31,
+   "bbox_px": [
+    116.3,
+    334.9,
+    224.9,
+    431.4
+   ]
+  },
+  {
+   "category": "Jun",
+   "value": 55,
+   "bbox_px": [
+    291.4,
+    260.2,
+    400.0,
+    431.4
+   ]
+  },
+  {
+   "category": "Jul",
+   "value": 47,
+   "bbox_px": [
+    466.6,
+    285.1,
+    575.2,
+    431.4
+   ]
+  },
+  {
+   "category": "Aug",
+   "value": 113,
+   "bbox_px": [
+    641.7,
+    79.7,
+    750.3,
+    431.4
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "May",
+   "x_px": 170.6
+  },
+  {
+   "label": "Jun",
+   "x_px": 345.7
+  },
+  {
+   "label": "Jul",
+   "x_px": 520.9
+  },
+  {
+   "label": "Aug",
+   "x_px": 696.0
+  }
+ ],
+ "bar_color": "#CCB974"
+}

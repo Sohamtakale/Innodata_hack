@@ -1,0 +1,227 @@
+{
+ "nodes": {
+  "n0": "Submit Application",
+  "n1": "Verify Identity",
+  "n2": "Identity confirmed?",
+  "n3": "Assess Income",
+  "n10": "Application Declined",
+  "n4": "Calculate Risk",
+  "n5": "Risk acceptable?",
+  "n6": "Underwrite Loan",
+  "n11": "Escalate Case",
+  "n7": "Sign Contract",
+  "n8": "Close File",
+  "n9": "Loan Funded"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": "Yes"
+  },
+  {
+   "src": "n2",
+   "dst": "n10",
+   "label": "No"
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": "Yes"
+  },
+  {
+   "src": "n5",
+   "dst": "n11",
+   "label": "No"
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  },
+  {
+   "src": "n8",
+   "dst": "n9",
+   "label": ""
+  },
+  {
+   "src": "n11",
+   "dst": "n10",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Loan Approval"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Loan Approval",
+   "bbox_px": [
+    160.8,
+    34.1,
+    383.8,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Submit Application",
+   "bbox_px": [
+    247.4,
+    81.5,
+    463.7,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Verify Identity",
+   "bbox_px": [
+    264.8,
+    172.1,
+    446.4,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Identity confirmed?",
+   "bbox_px": [
+    241.6,
+    262.8,
+    469.5,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Assess Income",
+   "bbox_px": [
+    204.3,
+    353.5,
+    362.8,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "Application Declined",
+   "bbox_px": [
+    275.8,
+    716.1,
+    515.3,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Calculate Risk",
+   "bbox_px": [
+    162.5,
+    444.1,
+    332.6,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Risk acceptable?",
+   "bbox_px": [
+    132.3,
+    534.8,
+    325.5,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Underwrite Loan",
+   "bbox_px": [
+    20.8,
+    625.5,
+    202.4,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n11",
+   "text": "Escalate Case",
+   "bbox_px": [
+    225.7,
+    625.5,
+    384.1,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Sign Contract",
+   "bbox_px": [
+    32.3,
+    716.1,
+    190.8,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Close File",
+   "bbox_px": [
+    49.7,
+    806.8,
+    173.4,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Loan Funded",
+   "bbox_px": [
+    43.9,
+    897.5,
+    179.2,
+    921.7
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Loan Approval\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Submit Application\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Verify Identity\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Identity confirmed?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n3 [label=\"Assess Income\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n4 [label=\"Calculate Risk\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Risk acceptable?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n6 [label=\"Underwrite Loan\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n7 [label=\"Sign Contract\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Close File\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n9 [label=\"Loan Funded\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n10 [label=\"Application Declined\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n11 [label=\"Escalate Case\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3 [xlabel=\"Yes\"];\n  n3 -> n4;\n  n4 -> n5;\n  n5 -> n6 [xlabel=\"Yes\"];\n  n6 -> n7;\n  n7 -> n8;\n  n8 -> n9;\n  n2 -> n10 [xlabel=\"No\"];\n  n5 -> n11 [xlabel=\"No\"];\n  n11 -> n10;\n}"
+}

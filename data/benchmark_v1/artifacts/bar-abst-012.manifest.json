@@ -1,0 +1,226 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  84.6,
+  42.3,
+  782.0,
+  431.7
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 200.0,
+  "px_at_min": 431.66,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Headcount by Department",
+   "bbox_px": [
+    293.8,
+    18.0,
+    572.8,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Department",
+   "bbox_px": [
+    379.3,
+    463.9,
+    487.3,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Employees",
+   "bbox_px": [
+    18.0,
+    188.0,
+    36.3,
+    286.0
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Marketing",
+   "bbox_px": [
+    116.2,
+    441.4,
+    201.6,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Research",
+   "bbox_px": [
+    257.6,
+    441.4,
+    334.5,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Sales",
+   "bbox_px": [
+    410.8,
+    441.4,
+    455.8,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Operations",
+   "bbox_px": [
+    524.0,
+    441.4,
+    617.0,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Finance",
+   "bbox_px": [
+    675.4,
+    441.4,
+    740.2,
+    458.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    63.9,
+    425.3,
+    74.9,
+    442.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "50",
+   "bbox_px": [
+    52.9,
+    328.0,
+    74.9,
+    344.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "100",
+   "bbox_px": [
+    41.9,
+    230.7,
+    74.9,
+    247.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "150",
+   "bbox_px": [
+    41.9,
+    133.3,
+    74.9,
+    150.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "200",
+   "bbox_px": [
+    41.9,
+    36.0,
+    74.9,
+    52.7
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Marketing",
+   "value": 31,
+   "bbox_px": [
+    116.3,
+    371.3,
+    201.4,
+    431.7
+   ]
+  },
+  {
+   "category": "Research",
+   "value": 152,
+   "bbox_px": [
+    253.5,
+    135.8,
+    338.6,
+    431.7
+   ]
+  },
+  {
+   "category": "Sales",
+   "value": 181,
+   "bbox_px": [
+    390.8,
+    79.3,
+    475.8,
+    431.7
+   ]
+  },
+  {
+   "category": "Operations",
+   "value": 167,
+   "bbox_px": [
+    528.0,
+    106.6,
+    613.1,
+    431.7
+   ]
+  },
+  {
+   "category": "Finance",
+   "value": 144,
+   "bbox_px": [
+    665.2,
+    151.3,
+    750.3,
+    431.7
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Marketing",
+   "x_px": 158.9
+  },
+  {
+   "label": "Research",
+   "x_px": 296.1
+  },
+  {
+   "label": "Sales",
+   "x_px": 433.3
+  },
+  {
+   "label": "Operations",
+   "x_px": 570.5
+  },
+  {
+   "label": "Finance",
+   "x_px": 707.8
+  }
+ ],
+ "bar_color": "#CCB974"
+}

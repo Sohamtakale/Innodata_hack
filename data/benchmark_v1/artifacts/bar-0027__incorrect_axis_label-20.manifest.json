@@ -1,0 +1,286 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  73.6,
+  42.3,
+  782.0,
+  431.7
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 50.0,
+  "px_at_min": 431.66,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Support Tickets by Team",
+   "bbox_px": [
+    299.3,
+    18.0,
+    556.3,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Team",
+   "bbox_px": [
+    403.8,
+    463.9,
+    451.8,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Tickets",
+   "bbox_px": [
+    18.0,
+    206.1,
+    36.3,
+    267.9
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Identity",
+   "bbox_px": [
+    116.0,
+    441.4,
+    182.0,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Mobile",
+   "bbox_px": [
+    260.4,
+    441.4,
+    316.4,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Storage",
+   "bbox_px": [
+    394.8,
+    441.4,
+    460.8,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Search",
+   "bbox_px": [
+    538.4,
+    441.4,
+    596.0,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Network",
+   "bbox_px": [
+    671.1,
+    441.4,
+    742.1,
+    458.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    52.9,
+    425.3,
+    63.9,
+    442.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "10",
+   "bbox_px": [
+    41.9,
+    347.5,
+    63.9,
+    364.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "20",
+   "bbox_px": [
+    41.9,
+    269.6,
+    63.9,
+    286.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "30",
+   "bbox_px": [
+    41.9,
+    191.7,
+    63.9,
+    208.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "40",
+   "bbox_px": [
+    41.9,
+    113.9,
+    63.9,
+    130.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "50",
+   "bbox_px": [
+    41.9,
+    36.0,
+    63.9,
+    52.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "20",
+   "bbox_px": [
+    139.0,
+    256.8,
+    159.0,
+    272.0
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "44",
+   "bbox_px": [
+    278.4,
+    69.9,
+    298.4,
+    85.2
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "14",
+   "bbox_px": [
+    417.8,
+    303.5,
+    437.8,
+    318.8
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "33",
+   "bbox_px": [
+    557.2,
+    155.5,
+    577.2,
+    170.8
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "23",
+   "bbox_px": [
+    696.6,
+    233.4,
+    716.6,
+    248.7
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Identity",
+   "value": 20,
+   "bbox_px": [
+    105.8,
+    275.9,
+    192.2,
+    431.7
+   ]
+  },
+  {
+   "category": "Mobile",
+   "value": 44,
+   "bbox_px": [
+    245.2,
+    89.1,
+    331.6,
+    431.7
+   ]
+  },
+  {
+   "category": "Storage",
+   "value": 14,
+   "bbox_px": [
+    384.6,
+    322.7,
+    471.0,
+    431.7
+   ]
+  },
+  {
+   "category": "Search",
+   "value": 33,
+   "bbox_px": [
+    524.0,
+    174.7,
+    610.4,
+    431.7
+   ]
+  },
+  {
+   "category": "Network",
+   "value": 23,
+   "bbox_px": [
+    663.4,
+    252.6,
+    749.8,
+    431.7
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Identity",
+   "x_px": 149.0
+  },
+  {
+   "label": "Mobile",
+   "x_px": 288.4
+  },
+  {
+   "label": "Storage",
+   "x_px": 427.8
+  },
+  {
+   "label": "Search",
+   "x_px": 567.2
+  },
+  {
+   "label": "Network",
+   "x_px": 706.6
+  }
+ ],
+ "bar_color": "#8172B2"
+}

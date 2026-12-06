@@ -1,0 +1,296 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  95.6,
+  42.3,
+  782.0,
+  431.4
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 600.0,
+  "px_at_min": 431.38,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Units Sold by Product",
+   "bbox_px": [
+    326.7,
+    18.0,
+    550.9,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Product",
+   "bbox_px": [
+    405.2,
+    463.7,
+    472.5,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Units sold",
+   "bbox_px": [
+    18.0,
+    193.4,
+    36.3,
+    280.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Echo",
+   "bbox_px": [
+    148.2,
+    441.1,
+    189.2,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Granite",
+   "bbox_px": [
+    272.2,
+    441.1,
+    335.2,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Delta",
+   "bbox_px": [
+    416.3,
+    441.1,
+    461.3,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Helix",
+   "bbox_px": [
+    552.4,
+    441.1,
+    595.4,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Falcon",
+   "bbox_px": [
+    682.2,
+    441.1,
+    735.7,
+    458.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    74.9,
+    425.0,
+    85.9,
+    441.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "200",
+   "bbox_px": [
+    52.9,
+    360.2,
+    85.9,
+    376.9
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "400",
+   "bbox_px": [
+    52.9,
+    295.4,
+    85.9,
+    312.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "600",
+   "bbox_px": [
+    52.9,
+    230.5,
+    85.9,
+    247.2
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "800",
+   "bbox_px": [
+    52.9,
+    165.7,
+    85.9,
+    182.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "1000",
+   "bbox_px": [
+    41.9,
+    100.8,
+    85.9,
+    117.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "1200",
+   "bbox_px": [
+    41.9,
+    36.0,
+    85.9,
+    52.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "455",
+   "bbox_px": [
+    153.7,
+    117.2,
+    183.7,
+    132.5
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "434",
+   "bbox_px": [
+    288.7,
+    130.8,
+    318.7,
+    146.1
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "349",
+   "bbox_px": [
+    423.8,
+    185.9,
+    453.8,
+    201.2
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "291",
+   "bbox_px": [
+    558.9,
+    223.5,
+    588.9,
+    238.8
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "484",
+   "bbox_px": [
+    693.9,
+    98.4,
+    723.9,
+    113.7
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Echo",
+   "value": 455,
+   "bbox_px": [
+    126.8,
+    136.4,
+    210.6,
+    431.4
+   ]
+  },
+  {
+   "category": "Granite",
+   "value": 434,
+   "bbox_px": [
+    261.9,
+    150.0,
+    345.6,
+    431.4
+   ]
+  },
+  {
+   "category": "Delta",
+   "value": 349,
+   "bbox_px": [
+    396.9,
+    205.1,
+    480.7,
+    431.4
+   ]
+  },
+  {
+   "category": "Helix",
+   "value": 291,
+   "bbox_px": [
+    532.0,
+    242.7,
+    615.7,
+    431.4
+   ]
+  },
+  {
+   "category": "Falcon",
+   "value": 484,
+   "bbox_px": [
+    667.1,
+    117.5,
+    750.8,
+    431.4
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Echo",
+   "x_px": 168.7
+  },
+  {
+   "label": "Granite",
+   "x_px": 303.7
+  },
+  {
+   "label": "Delta",
+   "x_px": 438.8
+  },
+  {
+   "label": "Helix",
+   "x_px": 573.9
+  },
+  {
+   "label": "Falcon",
+   "x_px": 708.9
+  }
+ ],
+ "bar_color": "#55A868"
+}

@@ -1,0 +1,171 @@
+{
+ "nodes": {
+  "n0": "Merge Request",
+  "n1": "Run Unit Tests",
+  "n2": "Tests passing?",
+  "n3": "Scan Dependencies",
+  "n7": "Fix Build",
+  "n4": "Deploy to Staging",
+  "n5": "Tag Release",
+  "n6": "Release Live",
+  "n8": "Release Deferred"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": "Yes"
+  },
+  {
+   "src": "n2",
+   "dst": "n7",
+   "label": "No"
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Software Deployment"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Software Deployment",
+   "bbox_px": [
+    78.7,
+    34.1,
+    400.8,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Merge Request",
+   "bbox_px": [
+    147.2,
+    81.5,
+    305.7,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Run Unit Tests",
+   "bbox_px": [
+    141.5,
+    172.1,
+    311.5,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Tests passing?",
+   "bbox_px": [
+    141.5,
+    262.8,
+    311.5,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Scan Dependencies",
+   "bbox_px": [
+    20.1,
+    353.5,
+    224.8,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Fix Build",
+   "bbox_px": [
+    275.7,
+    353.5,
+    387.9,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Deploy to Staging",
+   "bbox_px": [
+    8.1,
+    444.1,
+    212.8,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Tag Release",
+   "bbox_px": [
+    42.8,
+    534.8,
+    178.1,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Release Live",
+   "bbox_px": [
+    37.0,
+    625.5,
+    183.9,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Release Deferred",
+   "bbox_px": [
+    248.5,
+    444.1,
+    441.7,
+    468.4
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Software Deployment\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Merge Request\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Run Unit Tests\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Tests passing?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n3 [label=\"Scan Dependencies\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n4 [label=\"Deploy to Staging\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Tag Release\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Release Live\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n7 [label=\"Fix Build\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Release Deferred\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3 [xlabel=\"Yes\"];\n  n3 -> n4;\n  n4 -> n5;\n  n5 -> n6;\n  n2 -> n7 [xlabel=\"No\"];\n  n7 -> n8;\n}"
+}

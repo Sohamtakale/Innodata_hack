@@ -1,0 +1,159 @@
+{
+ "nodes": {
+  "n0": "Submit Application",
+  "n1": "Pull Credit Report",
+  "n2": "Underwrite Loan",
+  "n3": "Collateral on file?",
+  "n4": "Disburse Funds",
+  "n7": "Collect Collateral",
+  "n5": "Close File",
+  "n6": "Verify Identity"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": "Yes"
+  },
+  {
+   "src": "n3",
+   "dst": "n7",
+   "label": "No"
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n4",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Loan Approval"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Loan Approval",
+   "bbox_px": [
+    68.3,
+    34.1,
+    291.3,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Submit Application",
+   "bbox_px": [
+    68.0,
+    81.5,
+    284.3,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Pull Credit Report",
+   "bbox_px": [
+    68.0,
+    172.1,
+    284.3,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Underwrite Loan",
+   "bbox_px": [
+    85.4,
+    262.8,
+    267.0,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Collateral on file?",
+   "bbox_px": [
+    62.2,
+    353.5,
+    290.1,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Disburse Funds",
+   "bbox_px": [
+    91.2,
+    534.8,
+    261.2,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Collect Collateral",
+   "bbox_px": [
+    144.0,
+    444.1,
+    360.3,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Close File",
+   "bbox_px": [
+    114.3,
+    625.5,
+    238.0,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Verify Identity",
+   "bbox_px": [
+    85.4,
+    716.1,
+    267.0,
+    740.4
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Loan Approval\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Submit Application\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Pull Credit Report\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Underwrite Loan\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Collateral on file?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n4 [label=\"Disburse Funds\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Close File\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Verify Identity\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n7 [label=\"Collect Collateral\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4 [xlabel=\"Yes\"];\n  n4 -> n5;\n  n5 -> n6;\n  n3 -> n7 [xlabel=\"No\"];\n  n7 -> n4;\n}"
+}

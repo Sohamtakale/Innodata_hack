@@ -1,0 +1,171 @@
+{
+ "nodes": {
+  "n0": "Merge Request",
+  "n1": "Scan Dependencies",
+  "n2": "Security scan clean?",
+  "n3": "Deploy to Staging",
+  "n7": "Patch Dependency",
+  "n4": "Deploy Canary",
+  "n5": "Full Rollout",
+  "n6": "Release Live",
+  "n8": "Release Aborted"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": "Yes"
+  },
+  {
+   "src": "n2",
+   "dst": "n7",
+   "label": "No"
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Software Deployment"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Software Deployment",
+   "bbox_px": [
+    68.4,
+    34.1,
+    390.5,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Merge Request",
+   "bbox_px": [
+    139.2,
+    81.5,
+    297.7,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Scan Dependencies",
+   "bbox_px": [
+    116.1,
+    172.1,
+    320.8,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Security scan clean?",
+   "bbox_px": [
+    98.7,
+    262.8,
+    338.2,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Deploy to Staging",
+   "bbox_px": [
+    8.1,
+    353.5,
+    212.8,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Patch Dependency",
+   "bbox_px": [
+    231.2,
+    353.5,
+    424.4,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Deploy Canary",
+   "bbox_px": [
+    31.2,
+    444.1,
+    189.7,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Full Rollout",
+   "bbox_px": [
+    37.0,
+    534.8,
+    183.9,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Release Live",
+   "bbox_px": [
+    37.0,
+    625.5,
+    183.9,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Release Aborted",
+   "bbox_px": [
+    238.3,
+    444.1,
+    419.9,
+    468.4
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Software Deployment\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Merge Request\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Scan Dependencies\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Security scan clean?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n3 [label=\"Deploy to Staging\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n4 [label=\"Deploy Canary\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Full Rollout\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Release Live\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n7 [label=\"Patch Dependency\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Release Aborted\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3 [xlabel=\"Yes\"];\n  n3 -> n4;\n  n4 -> n5;\n  n5 -> n6;\n  n2 -> n7 [xlabel=\"No\"];\n  n7 -> n8;\n}"
+}

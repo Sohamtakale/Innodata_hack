@@ -1,0 +1,210 @@
+{
+ "nodes": {
+  "n0": "Receive Order",
+  "n1": "Screen for Fraud",
+  "n2": "Fraud check clear?",
+  "n3": "Charge Payment",
+  "n8": "Manual Review",
+  "n4": "Payment approved?",
+  "n5": "Verify Address",
+  "n9": "Retry Payment",
+  "n6": "Ship Order",
+  "n7": "Order Complete",
+  "n10": "Order On Hold"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": "Yes"
+  },
+  {
+   "src": "n2",
+   "dst": "n8",
+   "label": "No"
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": "Yes"
+  },
+  {
+   "src": "n4",
+   "dst": "n9",
+   "label": "No"
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  },
+  {
+   "src": "n8",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n9",
+   "dst": "n10",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Order Processing"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Order Processing",
+   "bbox_px": [
+    84.0,
+    34.1,
+    356.5,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Receive Order",
+   "bbox_px": [
+    143.9,
+    81.5,
+    302.4,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Screen for Fraud",
+   "bbox_px": [
+    126.6,
+    172.1,
+    319.7,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Fraud check clear?",
+   "bbox_px": [
+    115.0,
+    262.8,
+    331.3,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Charge Payment",
+   "bbox_px": [
+    38.1,
+    353.5,
+    208.2,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Manual Review",
+   "bbox_px": [
+    243.9,
+    353.5,
+    402.4,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Payment approved?",
+   "bbox_px": [
+    120.8,
+    444.1,
+    325.5,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Verify Address",
+   "bbox_px": [
+    44.8,
+    534.8,
+    214.8,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Retry Payment",
+   "bbox_px": [
+    239.9,
+    534.8,
+    398.4,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Ship Order",
+   "bbox_px": [
+    65.3,
+    625.5,
+    189.0,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Order Complete",
+   "bbox_px": [
+    42.1,
+    716.1,
+    212.2,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "Order On Hold",
+   "bbox_px": [
+    241.3,
+    625.5,
+    399.7,
+    649.7
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Order Processing\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Receive Order\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Screen for Fraud\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Fraud check clear?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n3 [label=\"Charge Payment\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n4 [label=\"Payment approved?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n5 [label=\"Verify Address\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Ship Order\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n7 [label=\"Order Complete\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n8 [label=\"Manual Review\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n9 [label=\"Retry Payment\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n10 [label=\"Order On Hold\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3 [xlabel=\"Yes\"];\n  n3 -> n4;\n  n4 -> n5 [xlabel=\"Yes\"];\n  n5 -> n6;\n  n6 -> n7;\n  n2 -> n8 [xlabel=\"No\"];\n  n8 -> n4;\n  n4 -> n9 [xlabel=\"No\"];\n  n9 -> n10;\n}"
+}

@@ -1,0 +1,236 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  73.6,
+  42.3,
+  782.0,
+  431.7
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 50.0,
+  "px_at_min": 431.66,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Support Tickets by Team",
+   "bbox_px": [
+    299.3,
+    18.0,
+    556.3,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Team",
+   "bbox_px": [
+    403.8,
+    463.9,
+    451.8,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Tickets",
+   "bbox_px": [
+    18.0,
+    206.1,
+    36.3,
+    267.9
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Billing",
+   "bbox_px": [
+    122.0,
+    441.4,
+    176.0,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Identity",
+   "bbox_px": [
+    255.4,
+    441.4,
+    321.4,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Data",
+   "bbox_px": [
+    407.8,
+    441.4,
+    447.8,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Mobile",
+   "bbox_px": [
+    539.2,
+    441.4,
+    595.2,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Network",
+   "bbox_px": [
+    671.1,
+    441.4,
+    742.1,
+    458.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    52.9,
+    425.3,
+    63.9,
+    442.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "10",
+   "bbox_px": [
+    41.9,
+    347.5,
+    63.9,
+    364.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "20",
+   "bbox_px": [
+    41.9,
+    269.6,
+    63.9,
+    286.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "30",
+   "bbox_px": [
+    41.9,
+    191.7,
+    63.9,
+    208.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "40",
+   "bbox_px": [
+    41.9,
+    113.9,
+    63.9,
+    130.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "50",
+   "bbox_px": [
+    41.9,
+    36.0,
+    63.9,
+    52.7
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Billing",
+   "value": 39,
+   "bbox_px": [
+    105.8,
+    128.0,
+    192.2,
+    431.7
+   ]
+  },
+  {
+   "category": "Identity",
+   "value": 45,
+   "bbox_px": [
+    245.2,
+    81.3,
+    331.6,
+    431.7
+   ]
+  },
+  {
+   "category": "Data",
+   "value": 35,
+   "bbox_px": [
+    384.6,
+    159.1,
+    471.0,
+    431.7
+   ]
+  },
+  {
+   "category": "Mobile",
+   "value": 43,
+   "bbox_px": [
+    524.0,
+    96.8,
+    610.4,
+    431.7
+   ]
+  },
+  {
+   "category": "Network",
+   "value": 14,
+   "bbox_px": [
+    663.4,
+    322.7,
+    749.8,
+    431.7
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Billing",
+   "x_px": 149.0
+  },
+  {
+   "label": "Identity",
+   "x_px": 288.4
+  },
+  {
+   "label": "Data",
+   "x_px": 427.8
+  },
+  {
+   "label": "Mobile",
+   "x_px": 567.2
+  },
+  {
+   "label": "Network",
+   "x_px": 706.6
+  }
+ ],
+ "bar_color": "#8172B2"
+}

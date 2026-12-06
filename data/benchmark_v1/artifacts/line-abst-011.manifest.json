@@ -1,0 +1,455 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  84.6,
+  42.3,
+  654.5,
+  431.4
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 600.0,
+  "px_at_min": 431.38,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Monthly Active Users",
+   "bbox_px": [
+    259.2,
+    18.0,
+    479.9,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Month",
+   "bbox_px": [
+    341.6,
+    463.7,
+    397.6,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Users (thousands)",
+   "bbox_px": [
+    18.0,
+    156.9,
+    36.3,
+    316.9
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Jan",
+   "bbox_px": [
+    97.5,
+    441.1,
+    123.5,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Feb",
+   "bbox_px": [
+    160.2,
+    441.1,
+    190.3,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Mar",
+   "bbox_px": [
+    224.0,
+    441.1,
+    256.0,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Apr",
+   "bbox_px": [
+    289.8,
+    441.1,
+    319.8,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "May",
+   "bbox_px": [
+    352.1,
+    441.1,
+    387.1,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Jun",
+   "bbox_px": [
+    420.8,
+    441.1,
+    447.8,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Jul",
+   "bbox_px": [
+    488.6,
+    441.1,
+    509.6,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Aug",
+   "bbox_px": [
+    546.8,
+    441.1,
+    580.8,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Sep",
+   "bbox_px": [
+    612.6,
+    441.1,
+    644.6,
+    457.8
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    63.9,
+    425.0,
+    74.9,
+    441.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "100",
+   "bbox_px": [
+    41.9,
+    360.2,
+    74.9,
+    376.9
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "200",
+   "bbox_px": [
+    41.9,
+    295.4,
+    74.9,
+    312.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "300",
+   "bbox_px": [
+    41.9,
+    230.5,
+    74.9,
+    247.2
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "400",
+   "bbox_px": [
+    41.9,
+    165.7,
+    74.9,
+    182.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "500",
+   "bbox_px": [
+    41.9,
+    100.8,
+    74.9,
+    117.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "600",
+   "bbox_px": [
+    41.9,
+    36.0,
+    74.9,
+    52.7
+   ]
+  },
+  {
+   "role": "legend",
+   "text": "Android",
+   "bbox_px": [
+    716.7,
+    56.1,
+    775.4,
+    71.4
+   ]
+  },
+  {
+   "role": "legend",
+   "text": "iOS",
+   "bbox_px": [
+    716.7,
+    79.0,
+    742.7,
+    94.3
+   ]
+  },
+  {
+   "role": "legend",
+   "text": "Web",
+   "bbox_px": [
+    716.7,
+    101.9,
+    749.8,
+    117.2
+   ]
+  }
+ ],
+ "chart": "line",
+ "series": [
+  {
+   "name": "Android",
+   "color": "#ff7f0e",
+   "points": [
+    {
+     "period": "Jan",
+     "value": 295,
+     "x_px": 110.5,
+     "y_px": 240.1
+    },
+    {
+     "period": "Feb",
+     "value": 330,
+     "x_px": 175.3,
+     "y_px": 217.4
+    },
+    {
+     "period": "Mar",
+     "value": 332,
+     "x_px": 240.0,
+     "y_px": 216.1
+    },
+    {
+     "period": "Apr",
+     "value": 347,
+     "x_px": 304.8,
+     "y_px": 206.4
+    },
+    {
+     "period": "May",
+     "value": 329,
+     "x_px": 369.6,
+     "y_px": 218.1
+    },
+    {
+     "period": "Jun",
+     "value": 303,
+     "x_px": 434.3,
+     "y_px": 234.9
+    },
+    {
+     "period": "Jul",
+     "value": 286,
+     "x_px": 499.1,
+     "y_px": 245.9
+    },
+    {
+     "period": "Aug",
+     "value": 312,
+     "x_px": 563.8,
+     "y_px": 229.1
+    },
+    {
+     "period": "Sep",
+     "value": 283,
+     "x_px": 628.6,
+     "y_px": 247.9
+    }
+   ]
+  },
+  {
+   "name": "iOS",
+   "color": "#d62728",
+   "points": [
+    {
+     "period": "Jan",
+     "value": 302,
+     "x_px": 110.5,
+     "y_px": 235.6
+    },
+    {
+     "period": "Feb",
+     "value": 283,
+     "x_px": 175.3,
+     "y_px": 247.9
+    },
+    {
+     "period": "Mar",
+     "value": 265,
+     "x_px": 240.0,
+     "y_px": 259.6
+    },
+    {
+     "period": "Apr",
+     "value": 250,
+     "x_px": 304.8,
+     "y_px": 269.3
+    },
+    {
+     "period": "May",
+     "value": 235,
+     "x_px": 369.6,
+     "y_px": 279.0
+    },
+    {
+     "period": "Jul",
+     "value": 204,
+     "x_px": 499.1,
+     "y_px": 299.1
+    },
+    {
+     "period": "Aug",
+     "value": 184,
+     "x_px": 563.8,
+     "y_px": 312.1
+    },
+    {
+     "period": "Sep",
+     "value": 176,
+     "x_px": 628.6,
+     "y_px": 317.3
+    }
+   ]
+  },
+  {
+   "name": "Web",
+   "color": "#2ca02c",
+   "points": [
+    {
+     "period": "Jan",
+     "value": 306,
+     "x_px": 110.5,
+     "y_px": 233.0
+    },
+    {
+     "period": "Feb",
+     "value": 338,
+     "x_px": 175.3,
+     "y_px": 212.2
+    },
+    {
+     "period": "Mar",
+     "value": 353,
+     "x_px": 240.0,
+     "y_px": 202.5
+    },
+    {
+     "period": "Apr",
+     "value": 393,
+     "x_px": 304.8,
+     "y_px": 176.6
+    },
+    {
+     "period": "May",
+     "value": 419,
+     "x_px": 369.6,
+     "y_px": 159.7
+    },
+    {
+     "period": "Jun",
+     "value": 455,
+     "x_px": 434.3,
+     "y_px": 136.4
+    },
+    {
+     "period": "Jul",
+     "value": 387,
+     "x_px": 499.1,
+     "y_px": 180.4
+    },
+    {
+     "period": "Aug",
+     "value": 434,
+     "x_px": 563.8,
+     "y_px": 150.0
+    },
+    {
+     "period": "Sep",
+     "value": 492,
+     "x_px": 628.6,
+     "y_px": 112.4
+    }
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Jan",
+   "x_px": 110.5
+  },
+  {
+   "label": "Feb",
+   "x_px": 175.3
+  },
+  {
+   "label": "Mar",
+   "x_px": 240.0
+  },
+  {
+   "label": "Apr",
+   "x_px": 304.8
+  },
+  {
+   "label": "May",
+   "x_px": 369.6
+  },
+  {
+   "label": "Jun",
+   "x_px": 434.3
+  },
+  {
+   "label": "Jul",
+   "x_px": 499.1
+  },
+  {
+   "label": "Aug",
+   "x_px": 563.8
+  },
+  {
+   "label": "Sep",
+   "x_px": 628.6
+  }
+ ]
+}

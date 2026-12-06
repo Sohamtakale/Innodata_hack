@@ -1,0 +1,330 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  95.6,
+  42.3,
+  782.0,
+  431.4
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 1200.0,
+  "px_at_min": 431.38,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Revenue by Region",
+   "bbox_px": [
+    337.7,
+    18.0,
+    539.9,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Region",
+   "bbox_px": [
+    408.2,
+    463.7,
+    469.4,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Revenue (USD thousands)",
+   "bbox_px": [
+    18.0,
+    120.3,
+    36.3,
+    353.5
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Pacific",
+   "bbox_px": [
+    134.6,
+    441.1,
+    187.9,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Atlantic",
+   "bbox_px": [
+    239.4,
+    441.1,
+    305.1,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "West",
+   "bbox_px": [
+    362.3,
+    441.1,
+    404.3,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "South",
+   "bbox_px": [
+    469.3,
+    441.1,
+    519.3,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "East",
+   "bbox_px": [
+    586.9,
+    441.1,
+    623.9,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Mountain",
+   "bbox_px": [
+    676.4,
+    441.1,
+    756.4,
+    458.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    74.9,
+    425.0,
+    85.9,
+    441.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "200",
+   "bbox_px": [
+    52.9,
+    360.2,
+    85.9,
+    376.9
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "400",
+   "bbox_px": [
+    52.9,
+    295.4,
+    85.9,
+    312.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "600",
+   "bbox_px": [
+    52.9,
+    230.5,
+    85.9,
+    247.2
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "800",
+   "bbox_px": [
+    52.9,
+    165.7,
+    85.9,
+    182.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "1000",
+   "bbox_px": [
+    41.9,
+    100.8,
+    85.9,
+    117.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "1200",
+   "bbox_px": [
+    41.9,
+    36.0,
+    85.9,
+    52.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "540",
+   "bbox_px": [
+    146.2,
+    237.1,
+    176.2,
+    252.4
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "995",
+   "bbox_px": [
+    257.3,
+    89.6,
+    287.3,
+    104.9
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "595",
+   "bbox_px": [
+    368.3,
+    219.3,
+    398.3,
+    234.6
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "452",
+   "bbox_px": [
+    479.3,
+    265.7,
+    509.3,
+    280.9
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "229",
+   "bbox_px": [
+    590.4,
+    338.0,
+    620.4,
+    353.2
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "722",
+   "bbox_px": [
+    701.4,
+    178.1,
+    731.4,
+    193.4
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Pacific",
+   "value": 540,
+   "bbox_px": [
+    126.8,
+    256.3,
+    195.7,
+    431.4
+   ]
+  },
+  {
+   "category": "Atlantic",
+   "value": 995,
+   "bbox_px": [
+    237.8,
+    108.8,
+    306.7,
+    431.4
+   ]
+  },
+  {
+   "category": "West",
+   "value": 595,
+   "bbox_px": [
+    348.9,
+    238.5,
+    417.7,
+    431.4
+   ]
+  },
+  {
+   "category": "South",
+   "value": 452,
+   "bbox_px": [
+    459.9,
+    284.8,
+    528.7,
+    431.4
+   ]
+  },
+  {
+   "category": "East",
+   "value": 229,
+   "bbox_px": [
+    570.9,
+    357.1,
+    639.8,
+    431.4
+   ]
+  },
+  {
+   "category": "Mountain",
+   "value": 722,
+   "bbox_px": [
+    682.0,
+    197.3,
+    750.8,
+    431.4
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Pacific",
+   "x_px": 161.2
+  },
+  {
+   "label": "Atlantic",
+   "x_px": 272.3
+  },
+  {
+   "label": "West",
+   "x_px": 383.3
+  },
+  {
+   "label": "South",
+   "x_px": 494.3
+  },
+  {
+   "label": "East",
+   "x_px": 605.4
+  },
+  {
+   "label": "Mountain",
+   "x_px": 716.4
+  }
+ ],
+ "bar_color": "#8172B2"
+}

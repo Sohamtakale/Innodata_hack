@@ -1,0 +1,300 @@
+{
+ "nodes": {
+  "n0": "Alert Triggered",
+  "n1": "Classify Severity",
+  "n2": "Gather Logs",
+  "n3": "Known issue?",
+  "n4": "Identify Root Cause",
+  "n12": "Page On-call Lead",
+  "n5": "Hotfix possible?",
+  "n6": "Apply Fix",
+  "n13": "Roll Back Release",
+  "n7": "Verify Recovery",
+  "n8": "Fix successful?",
+  "n9": "Notify Stakeholders",
+  "n14": "Reopen Investigation",
+  "n10": "Write Postmortem",
+  "n11": "Incident Resolved",
+  "n15": "Incident Escalated"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": "Yes"
+  },
+  {
+   "src": "n3",
+   "dst": "n12",
+   "label": "No"
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": "Yes"
+  },
+  {
+   "src": "n5",
+   "dst": "n13",
+   "label": "No"
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  },
+  {
+   "src": "n8",
+   "dst": "n9",
+   "label": "Yes"
+  },
+  {
+   "src": "n8",
+   "dst": "n14",
+   "label": "No"
+  },
+  {
+   "src": "n9",
+   "dst": "n10",
+   "label": ""
+  },
+  {
+   "src": "n10",
+   "dst": "n11",
+   "label": ""
+  },
+  {
+   "src": "n12",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n13",
+   "dst": "n15",
+   "label": ""
+  },
+  {
+   "src": "n14",
+   "dst": "n15",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Incident Response"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Incident Response",
+   "bbox_px": [
+    179.8,
+    34.1,
+    468.8,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Alert Triggered",
+   "bbox_px": [
+    340.8,
+    81.5,
+    522.4,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Classify Severity",
+   "bbox_px": [
+    329.2,
+    172.1,
+    534.0,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Gather Logs",
+   "bbox_px": [
+    364.0,
+    262.8,
+    499.3,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Known issue?",
+   "bbox_px": [
+    358.2,
+    353.5,
+    505.1,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Identify Root Cause",
+   "bbox_px": [
+    317.7,
+    534.8,
+    545.6,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n12",
+   "text": "Page On-call Lead",
+   "bbox_px": [
+    409.2,
+    444.1,
+    614.0,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Hotfix possible?",
+   "bbox_px": [
+    335.0,
+    625.5,
+    528.2,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Apply Fix",
+   "bbox_px": [
+    315.5,
+    716.1,
+    427.7,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n13",
+   "text": "Roll Back Release",
+   "bbox_px": [
+    433.2,
+    806.8,
+    638.0,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Verify Recovery",
+   "bbox_px": [
+    238.1,
+    806.8,
+    419.7,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Fix successful?",
+   "bbox_px": [
+    238.1,
+    897.5,
+    419.7,
+    921.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Notify Stakeholders",
+   "bbox_px": [
+    21.7,
+    988.1,
+    249.6,
+    1012.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n14",
+   "text": "Reopen Investigation",
+   "bbox_px": [
+    247.9,
+    988.1,
+    487.3,
+    1012.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "Write Postmortem",
+   "bbox_px": [
+    39.0,
+    1078.8,
+    232.2,
+    1103.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n11",
+   "text": "Incident Resolved",
+   "bbox_px": [
+    33.2,
+    1169.5,
+    238.0,
+    1193.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n15",
+   "text": "Incident Escalated",
+   "bbox_px": [
+    347.5,
+    1078.8,
+    563.8,
+    1103.1
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Incident Response\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Alert Triggered\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Classify Severity\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Gather Logs\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Known issue?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n4 [label=\"Identify Root Cause\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Hotfix possible?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n6 [label=\"Apply Fix\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n7 [label=\"Verify Recovery\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Fix successful?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n9 [label=\"Notify Stakeholders\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n10 [label=\"Write Postmortem\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n11 [label=\"Incident Resolved\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n12 [label=\"Page On-call Lead\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n13 [label=\"Roll Back Release\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n14 [label=\"Reopen Investigation\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n15 [label=\"Incident Escalated\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4 [xlabel=\"Yes\"];\n  n4 -> n5;\n  n5 -> n6 [xlabel=\"Yes\"];\n  n6 -> n7;\n  n7 -> n8;\n  n8 -> n9 [xlabel=\"Yes\"];\n  n9 -> n10;\n  n10 -> n11;\n  n3 -> n12 [xlabel=\"No\"];\n  n12 -> n4;\n  n5 -> n13 [xlabel=\"No\"];\n  n13 -> n15;\n  n8 -> n14 [xlabel=\"No\"];\n  n14 -> n15;\n}"
+}

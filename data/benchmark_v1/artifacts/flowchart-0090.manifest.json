@@ -1,0 +1,317 @@
+{
+ "nodes": {
+  "n0": "Alert Triggered",
+  "n1": "Acknowledge Alert",
+  "n2": "Assess Impact",
+  "n3": "Impact contained?",
+  "n4": "Classify Severity",
+  "n13": "Update Status Page",
+  "n5": "Severity low?",
+  "n6": "Gather Logs",
+  "n14": "Escalate to Director",
+  "n7": "Identify Root Cause",
+  "n8": "Hotfix possible?",
+  "n9": "Notify Stakeholders",
+  "n16": "Roll Back Release",
+  "n10": "Write Postmortem",
+  "n11": "Close Incident",
+  "n12": "Incident Resolved",
+  "n15": "False Alarm Closed"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": "Yes"
+  },
+  {
+   "src": "n3",
+   "dst": "n13",
+   "label": "No"
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": "Yes"
+  },
+  {
+   "src": "n5",
+   "dst": "n14",
+   "label": "No"
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  },
+  {
+   "src": "n8",
+   "dst": "n9",
+   "label": "Yes"
+  },
+  {
+   "src": "n8",
+   "dst": "n16",
+   "label": "No"
+  },
+  {
+   "src": "n9",
+   "dst": "n10",
+   "label": ""
+  },
+  {
+   "src": "n10",
+   "dst": "n11",
+   "label": ""
+  },
+  {
+   "src": "n11",
+   "dst": "n12",
+   "label": ""
+  },
+  {
+   "src": "n13",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n14",
+   "dst": "n15",
+   "label": ""
+  },
+  {
+   "src": "n16",
+   "dst": "n9",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Incident Response"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Incident Response",
+   "bbox_px": [
+    138.1,
+    34.1,
+    427.1,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Alert Triggered",
+   "bbox_px": [
+    201.0,
+    81.5,
+    382.6,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Acknowledge Alert",
+   "bbox_px": [
+    189.4,
+    172.1,
+    394.2,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Assess Impact",
+   "bbox_px": [
+    212.6,
+    262.8,
+    371.0,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Impact contained?",
+   "bbox_px": [
+    189.4,
+    353.5,
+    394.2,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Classify Severity",
+   "bbox_px": [
+    81.4,
+    444.1,
+    286.2,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n13",
+   "text": "Update Status Page",
+   "bbox_px": [
+    291.7,
+    444.1,
+    508.0,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Severity low?",
+   "bbox_px": [
+    212.6,
+    534.8,
+    371.0,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Gather Logs",
+   "bbox_px": [
+    125.5,
+    625.5,
+    260.8,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n14",
+   "text": "Escalate to Director",
+   "bbox_px": [
+    285.4,
+    625.5,
+    524.9,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Identify Root Cause",
+   "bbox_px": [
+    51.2,
+    716.1,
+    279.1,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Hotfix possible?",
+   "bbox_px": [
+    68.6,
+    806.8,
+    261.7,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Notify Stakeholders",
+   "bbox_px": [
+    51.2,
+    988.1,
+    279.1,
+    1012.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n16",
+   "text": "Roll Back Release",
+   "bbox_px": [
+    141.4,
+    897.5,
+    346.2,
+    921.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "Write Postmortem",
+   "bbox_px": [
+    68.6,
+    1078.8,
+    261.7,
+    1103.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n11",
+   "text": "Close Incident",
+   "bbox_px": [
+    80.1,
+    1169.5,
+    250.2,
+    1193.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n12",
+   "text": "Incident Resolved",
+   "bbox_px": [
+    62.8,
+    1260.1,
+    267.5,
+    1284.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n15",
+   "text": "False Alarm Closed",
+   "bbox_px": [
+    311.7,
+    716.1,
+    528.0,
+    740.4
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Incident Response\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Alert Triggered\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Acknowledge Alert\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Assess Impact\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Impact contained?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n4 [label=\"Classify Severity\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Severity low?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n6 [label=\"Gather Logs\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n7 [label=\"Identify Root Cause\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Hotfix possible?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n9 [label=\"Notify Stakeholders\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n10 [label=\"Write Postmortem\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n11 [label=\"Close Incident\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n12 [label=\"Incident Resolved\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n13 [label=\"Update Status Page\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n14 [label=\"Escalate to Director\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n15 [label=\"False Alarm Closed\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n16 [label=\"Roll Back Release\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4 [xlabel=\"Yes\"];\n  n4 -> n5;\n  n5 -> n6 [xlabel=\"Yes\"];\n  n6 -> n7;\n  n7 -> n8;\n  n8 -> n9 [xlabel=\"Yes\"];\n  n9 -> n10;\n  n10 -> n11;\n  n11 -> n12;\n  n3 -> n13 [xlabel=\"No\"];\n  n13 -> n5;\n  n5 -> n14 [xlabel=\"No\"];\n  n14 -> n15;\n  n8 -> n16 [xlabel=\"No\"];\n  n16 -> n9;\n}"
+}

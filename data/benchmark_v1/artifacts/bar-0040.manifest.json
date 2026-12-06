@@ -1,0 +1,276 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  84.6,
+  42.3,
+  782.0,
+  431.4
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 200.0,
+  "px_at_min": 431.38,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Warehouse Shipments",
+   "bbox_px": [
+    316.2,
+    18.0,
+    550.4,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Warehouse",
+   "bbox_px": [
+    384.1,
+    463.7,
+    482.5,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Shipments",
+   "bbox_px": [
+    18.0,
+    189.9,
+    36.3,
+    283.9
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Austin",
+   "bbox_px": [
+    131.4,
+    441.1,
+    186.4,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Tampa",
+   "bbox_px": [
+    268.5,
+    441.1,
+    323.7,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Omaha",
+   "bbox_px": [
+    402.8,
+    441.1,
+    463.8,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Denver",
+   "bbox_px": [
+    540.0,
+    441.1,
+    601.0,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Boston",
+   "bbox_px": [
+    678.3,
+    441.1,
+    737.3,
+    457.8
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    63.9,
+    425.0,
+    74.9,
+    441.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "50",
+   "bbox_px": [
+    52.9,
+    327.8,
+    74.9,
+    344.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "100",
+   "bbox_px": [
+    41.9,
+    230.5,
+    74.9,
+    247.2
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "150",
+   "bbox_px": [
+    41.9,
+    133.3,
+    74.9,
+    149.9
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "200",
+   "bbox_px": [
+    41.9,
+    36.0,
+    74.9,
+    52.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "116",
+   "bbox_px": [
+    143.9,
+    186.6,
+    173.9,
+    201.8
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "96",
+   "bbox_px": [
+    286.1,
+    225.5,
+    306.1,
+    240.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "157",
+   "bbox_px": [
+    418.3,
+    106.8,
+    448.3,
+    122.1
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "140",
+   "bbox_px": [
+    555.5,
+    139.9,
+    585.5,
+    155.2
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "177",
+   "bbox_px": [
+    692.8,
+    67.9,
+    722.8,
+    83.2
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Austin",
+   "value": 116,
+   "bbox_px": [
+    116.3,
+    205.7,
+    201.4,
+    431.4
+   ]
+  },
+  {
+   "category": "Tampa",
+   "value": 96,
+   "bbox_px": [
+    253.5,
+    244.6,
+    338.6,
+    431.4
+   ]
+  },
+  {
+   "category": "Omaha",
+   "value": 157,
+   "bbox_px": [
+    390.8,
+    126.0,
+    475.8,
+    431.4
+   ]
+  },
+  {
+   "category": "Denver",
+   "value": 140,
+   "bbox_px": [
+    528.0,
+    159.0,
+    613.1,
+    431.4
+   ]
+  },
+  {
+   "category": "Boston",
+   "value": 177,
+   "bbox_px": [
+    665.2,
+    87.1,
+    750.3,
+    431.4
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Austin",
+   "x_px": 158.9
+  },
+  {
+   "label": "Tampa",
+   "x_px": 296.1
+  },
+  {
+   "label": "Omaha",
+   "x_px": 433.3
+  },
+  {
+   "label": "Denver",
+   "x_px": 570.5
+  },
+  {
+   "label": "Boston",
+   "x_px": 707.8
+  }
+ ],
+ "bar_color": "#55A868"
+}

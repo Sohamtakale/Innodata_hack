@@ -1,0 +1,244 @@
+{
+ "nodes": {
+  "n0": "Offer Accepted",
+  "n1": "Collect Documents",
+  "n2": "Verify Work Permit",
+  "n3": "Run Background Check",
+  "n4": "Background clear?",
+  "n5": "Schedule Orientation",
+  "n10": "HR Escalation",
+  "n6": "Assign Mentor",
+  "n7": "Complete Training",
+  "n8": "Training passed?",
+  "n9": "Onboarding Complete",
+  "n11": "Repeat Training",
+  "n12": "Start Postponed"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": "Yes"
+  },
+  {
+   "src": "n4",
+   "dst": "n10",
+   "label": "No"
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  },
+  {
+   "src": "n8",
+   "dst": "n9",
+   "label": "Yes"
+  },
+  {
+   "src": "n8",
+   "dst": "n11",
+   "label": "No"
+  },
+  {
+   "src": "n10",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n11",
+   "dst": "n12",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Employee Onboarding"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Employee Onboarding",
+   "bbox_px": [
+    107.4,
+    34.1,
+    429.5,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Offer Accepted",
+   "bbox_px": [
+    198.7,
+    81.5,
+    368.7,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Collect Documents",
+   "bbox_px": [
+    181.3,
+    172.1,
+    386.1,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Verify Work Permit",
+   "bbox_px": [
+    175.5,
+    262.8,
+    391.9,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Run Background Check",
+   "bbox_px": [
+    164.0,
+    353.5,
+    403.4,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Background clear?",
+   "bbox_px": [
+    181.3,
+    444.1,
+    386.1,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Schedule Orientation",
+   "bbox_px": [
+    58.6,
+    534.8,
+    298.1,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "HR Escalation",
+   "bbox_px": [
+    309.8,
+    534.8,
+    468.3,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Assign Mentor",
+   "bbox_px": [
+    204.5,
+    625.5,
+    362.9,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Complete Training",
+   "bbox_px": [
+    181.3,
+    716.1,
+    386.1,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Training passed?",
+   "bbox_px": [
+    187.1,
+    806.8,
+    380.3,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Onboarding Complete",
+   "bbox_px": [
+    44.4,
+    897.5,
+    272.3,
+    921.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n11",
+   "text": "Repeat Training",
+   "bbox_px": [
+    319.6,
+    897.5,
+    501.2,
+    921.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n12",
+   "text": "Start Postponed",
+   "bbox_px": [
+    319.6,
+    988.1,
+    501.2,
+    1012.4
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Employee Onboarding\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Offer Accepted\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Collect Documents\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Verify Work Permit\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Run Background Check\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n4 [label=\"Background clear?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n5 [label=\"Schedule Orientation\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Assign Mentor\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n7 [label=\"Complete Training\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Training passed?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n9 [label=\"Onboarding Complete\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n10 [label=\"HR Escalation\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n11 [label=\"Repeat Training\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n12 [label=\"Start Postponed\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4;\n  n4 -> n5 [xlabel=\"Yes\"];\n  n5 -> n6;\n  n6 -> n7;\n  n7 -> n8;\n  n8 -> n9 [xlabel=\"Yes\"];\n  n4 -> n10 [xlabel=\"No\"];\n  n10 -> n6;\n  n8 -> n11 [xlabel=\"No\"];\n  n11 -> n12;\n}"
+}

@@ -1,0 +1,159 @@
+{
+ "nodes": {
+  "n0": "Offer Accepted",
+  "n1": "Run Background Check",
+  "n2": "Background clear?",
+  "n3": "Assign Mentor",
+  "n7": "HR Escalation",
+  "n4": "First Review",
+  "n5": "Confirm Probation",
+  "n6": "Onboarding Complete"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": "Yes"
+  },
+  {
+   "src": "n2",
+   "dst": "n7",
+   "label": "No"
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n4",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Employee Onboarding"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Employee Onboarding",
+   "bbox_px": [
+    27.9,
+    34.1,
+    350.0,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Offer Accepted",
+   "bbox_px": [
+    104.5,
+    81.5,
+    274.5,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Run Background Check",
+   "bbox_px": [
+    69.7,
+    172.1,
+    309.2,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Background clear?",
+   "bbox_px": [
+    87.1,
+    262.8,
+    291.8,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Assign Mentor",
+   "bbox_px": [
+    18.2,
+    353.5,
+    176.7,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "HR Escalation",
+   "bbox_px": [
+    202.2,
+    353.5,
+    360.7,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "First Review",
+   "bbox_px": [
+    116.0,
+    444.1,
+    262.9,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Confirm Probation",
+   "bbox_px": [
+    87.1,
+    534.8,
+    291.8,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Onboarding Complete",
+   "bbox_px": [
+    75.5,
+    625.5,
+    303.4,
+    649.7
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Employee Onboarding\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Offer Accepted\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Run Background Check\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Background clear?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n3 [label=\"Assign Mentor\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n4 [label=\"First Review\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Confirm Probation\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Onboarding Complete\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n7 [label=\"HR Escalation\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3 [xlabel=\"Yes\"];\n  n3 -> n4;\n  n4 -> n5;\n  n5 -> n6;\n  n2 -> n7 [xlabel=\"No\"];\n  n7 -> n4;\n}"
+}

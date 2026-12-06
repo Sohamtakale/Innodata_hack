@@ -1,0 +1,210 @@
+{
+ "nodes": {
+  "n0": "Alert Triggered",
+  "n1": "Acknowledge Alert",
+  "n2": "Classify Severity",
+  "n3": "Severity low?",
+  "n4": "Gather Logs",
+  "n9": "Escalate to Director",
+  "n5": "Known issue?",
+  "n6": "Apply Fix",
+  "n10": "False Alarm Closed",
+  "n7": "Verify Recovery",
+  "n8": "Incident Resolved"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": "Yes"
+  },
+  {
+   "src": "n3",
+   "dst": "n9",
+   "label": "No"
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": "Yes"
+  },
+  {
+   "src": "n5",
+   "dst": "n10",
+   "label": "No"
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  },
+  {
+   "src": "n9",
+   "dst": "n4",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Incident Response"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Incident Response",
+   "bbox_px": [
+    101.9,
+    34.1,
+    391.0,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Alert Triggered",
+   "bbox_px": [
+    150.1,
+    81.5,
+    331.7,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Acknowledge Alert",
+   "bbox_px": [
+    138.6,
+    172.1,
+    343.3,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Classify Severity",
+   "bbox_px": [
+    138.6,
+    262.8,
+    343.3,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Severity low?",
+   "bbox_px": [
+    161.7,
+    353.5,
+    320.2,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Gather Logs",
+   "bbox_px": [
+    173.3,
+    534.8,
+    308.6,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Escalate to Director",
+   "bbox_px": [
+    202.5,
+    444.1,
+    442.0,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Known issue?",
+   "bbox_px": [
+    167.5,
+    625.5,
+    314.4,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Apply Fix",
+   "bbox_px": [
+    79.5,
+    716.1,
+    191.7,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "False Alarm Closed",
+   "bbox_px": [
+    239.5,
+    716.1,
+    455.8,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Verify Recovery",
+   "bbox_px": [
+    44.8,
+    806.8,
+    226.4,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Incident Resolved",
+   "bbox_px": [
+    33.2,
+    897.5,
+    238.0,
+    921.7
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Incident Response\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Alert Triggered\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Acknowledge Alert\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Classify Severity\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Severity low?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n4 [label=\"Gather Logs\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Known issue?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n6 [label=\"Apply Fix\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n7 [label=\"Verify Recovery\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Incident Resolved\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n9 [label=\"Escalate to Director\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n10 [label=\"False Alarm Closed\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4 [xlabel=\"Yes\"];\n  n4 -> n5;\n  n5 -> n6 [xlabel=\"Yes\"];\n  n6 -> n7;\n  n7 -> n8;\n  n3 -> n9 [xlabel=\"No\"];\n  n9 -> n4;\n  n5 -> n10 [xlabel=\"No\"];\n}"
+}

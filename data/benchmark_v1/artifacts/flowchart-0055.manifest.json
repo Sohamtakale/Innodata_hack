@@ -1,0 +1,159 @@
+{
+ "nodes": {
+  "n0": "Receive Order",
+  "n1": "Validate Order",
+  "n2": "Check Inventory",
+  "n3": "In stock?",
+  "n4": "Print Label",
+  "n7": "Backorder Item",
+  "n5": "Ship Order",
+  "n6": "Order Complete"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": "Yes"
+  },
+  {
+   "src": "n3",
+   "dst": "n7",
+   "label": "No"
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n5",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Order Processing"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Order Processing",
+   "bbox_px": [
+    42.1,
+    34.1,
+    314.7,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Receive Order",
+   "bbox_px": [
+    89.9,
+    81.5,
+    248.4,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Validate Order",
+   "bbox_px": [
+    84.1,
+    172.1,
+    254.1,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Check Inventory",
+   "bbox_px": [
+    78.3,
+    262.8,
+    259.9,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "In stock?",
+   "bbox_px": [
+    113.1,
+    353.5,
+    225.2,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Print Label",
+   "bbox_px": [
+    14.8,
+    444.1,
+    150.1,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Backorder Item",
+   "bbox_px": [
+    170.8,
+    444.1,
+    340.8,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Ship Order",
+   "bbox_px": [
+    107.3,
+    534.8,
+    231.0,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Order Complete",
+   "bbox_px": [
+    84.1,
+    625.5,
+    254.1,
+    649.7
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Order Processing\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Receive Order\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Validate Order\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Check Inventory\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"In stock?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n4 [label=\"Print Label\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Ship Order\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Order Complete\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n7 [label=\"Backorder Item\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4 [xlabel=\"Yes\"];\n  n4 -> n5;\n  n5 -> n6;\n  n3 -> n7 [xlabel=\"No\"];\n  n7 -> n5;\n}"
+}

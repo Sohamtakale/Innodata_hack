@@ -1,0 +1,201 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  84.6,
+  42.3,
+  782.0,
+  431.7
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 150.0,
+  "px_at_min": 431.72,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Average Response Time",
+   "bbox_px": [
+    307.2,
+    18.0,
+    559.4,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Week",
+   "bbox_px": [
+    408.8,
+    463.7,
+    457.8,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Response time (ms)",
+   "bbox_px": [
+    18.0,
+    147.4,
+    36.3,
+    326.6
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "W1",
+   "bbox_px": [
+    102.3,
+    441.4,
+    130.3,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "W2",
+   "bbox_px": [
+    260.8,
+    441.4,
+    288.8,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "W3",
+   "bbox_px": [
+    419.3,
+    441.4,
+    447.3,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "W4",
+   "bbox_px": [
+    577.8,
+    441.4,
+    605.8,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "W5",
+   "bbox_px": [
+    736.3,
+    441.4,
+    764.3,
+    458.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    63.9,
+    425.4,
+    74.9,
+    442.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "50",
+   "bbox_px": [
+    52.9,
+    295.6,
+    74.9,
+    312.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "100",
+   "bbox_px": [
+    41.9,
+    165.8,
+    74.9,
+    182.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "150",
+   "bbox_px": [
+    41.9,
+    36.0,
+    74.9,
+    52.7
+   ]
+  }
+ ],
+ "chart": "line",
+ "series": [
+  {
+   "name": "API",
+   "color": "#ff7f0e",
+   "points": [
+    {
+     "period": "W1",
+     "value": 91,
+     "x_px": 116.3,
+     "y_px": 195.5
+    },
+    {
+     "period": "W2",
+     "value": 97,
+     "x_px": 274.8,
+     "y_px": 179.9
+    },
+    {
+     "period": "W3",
+     "value": 109,
+     "x_px": 433.3,
+     "y_px": 148.8
+    },
+    {
+     "period": "W4",
+     "value": 120,
+     "x_px": 591.8,
+     "y_px": 120.2
+    },
+    {
+     "period": "W5",
+     "value": 134,
+     "x_px": 750.3,
+     "y_px": 83.9
+    }
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "W1",
+   "x_px": 116.3
+  },
+  {
+   "label": "W2",
+   "x_px": 274.8
+  },
+  {
+   "label": "W3",
+   "x_px": 433.3
+  },
+  {
+   "label": "W4",
+   "x_px": 591.8
+  },
+  {
+   "label": "W5",
+   "x_px": 750.3
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  84.6,
+  42.3,
+  782.0,
+  431.7
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 200.0,
+  "px_at_min": 431.66,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Headcount by Department",
+   "bbox_px": [
+    293.8,
+    18.0,
+    572.8,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Department",
+   "bbox_px": [
+    379.3,
+    463.9,
+    487.3,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Employees",
+   "bbox_px": [
+    18.0,
+    188.0,
+    36.3,
+    286.0
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Research",
+   "bbox_px": [
+    112.8,
+    441.4,
+    189.7,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Legal",
+   "bbox_px": [
+    241.7,
+    441.4,
+    286.4,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Sales",
+   "bbox_px": [
+    354.4,
+    441.4,
+    399.4,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Support",
+   "bbox_px": [
+    455.7,
+    441.4,
+    523.7,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Operations",
+   "bbox_px": [
+    556.0,
+    441.4,
+    649.0,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Design",
+   "bbox_px": [
+    685.8,
+    441.4,
+    744.8,
+    458.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    63.9,
+    425.3,
+    74.9,
+    442.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "50",
+   "bbox_px": [
+    52.9,
+    328.0,
+    74.9,
+    344.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "100",
+   "bbox_px": [
+    41.9,
+    230.7,
+    74.9,
+    247.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "150",
+   "bbox_px": [
+    41.9,
+    133.3,
+    74.9,
+    150.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "200",
+   "bbox_px": [
+    41.9,
+    36.0,
+    74.9,
+    52.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "47",
+   "bbox_px": [
+    141.3,
+    321.0,
+    161.3,
+    336.3
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "135",
+   "bbox_px": [
+    249.1,
+    149.7,
+    279.1,
+    165.0
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "109",
+   "bbox_px": [
+    361.9,
+    200.3,
+    391.9,
+    215.6
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "72",
+   "bbox_px": [
+    479.7,
+    272.3,
+    499.7,
+    287.6
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "184",
+   "bbox_px": [
+    587.5,
+    54.3,
+    617.5,
+    69.6
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "91",
+   "bbox_px": [
+    705.3,
+    235.3,
+    725.3,
+    250.6
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Research",
+   "value": 47,
+   "bbox_px": [
+    116.3,
+    340.2,
+    186.3,
+    431.7
+   ]
+  },
+  {
+   "category": "Legal",
+   "value": 135,
+   "bbox_px": [
+    229.1,
+    168.9,
+    299.1,
+    431.7
+   ]
+  },
+  {
+   "category": "Sales",
+   "value": 109,
+   "bbox_px": [
+    341.9,
+    219.5,
+    411.9,
+    431.7
+   ]
+  },
+  {
+   "category": "Support",
+   "value": 72,
+   "bbox_px": [
+    454.7,
+    291.5,
+    524.7,
+    431.7
+   ]
+  },
+  {
+   "category": "Operations",
+   "value": 184,
+   "bbox_px": [
+    567.6,
+    73.5,
+    637.5,
+    431.7
+   ]
+  },
+  {
+   "category": "Design",
+   "value": 91,
+   "bbox_px": [
+    680.4,
+    254.5,
+    750.3,
+    431.7
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Research",
+   "x_px": 151.3
+  },
+  {
+   "label": "Legal",
+   "x_px": 264.1
+  },
+  {
+   "label": "Sales",
+   "x_px": 376.9
+  },
+  {
+   "label": "Support",
+   "x_px": 489.7
+  },
+  {
+   "label": "Operations",
+   "x_px": 602.5
+  },
+  {
+   "label": "Design",
+   "x_px": 715.3
+  }
+ ],
+ "bar_color": "#8172B2"
+}

@@ -1,0 +1,320 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  95.6,
+  42.3,
+  782.0,
+  431.4
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 1000.0,
+  "px_at_min": 431.38,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Units Sold by Product",
+   "bbox_px": [
+    326.7,
+    18.0,
+    550.9,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Product",
+   "bbox_px": [
+    405.2,
+    463.7,
+    472.5,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Units sold",
+   "bbox_px": [
+    18.0,
+    193.4,
+    36.3,
+    280.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Bravo",
+   "bbox_px": [
+    136.7,
+    441.1,
+    185.7,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Helix",
+   "bbox_px": [
+    250.8,
+    441.1,
+    293.8,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Alpha",
+   "bbox_px": [
+    358.8,
+    441.1,
+    407.8,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Cobalt",
+   "bbox_px": [
+    466.8,
+    441.1,
+    521.8,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Echo",
+   "bbox_px": [
+    584.9,
+    441.1,
+    625.9,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Falcon",
+   "bbox_px": [
+    689.6,
+    441.1,
+    743.1,
+    458.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    74.9,
+    425.0,
+    85.9,
+    441.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "200",
+   "bbox_px": [
+    52.9,
+    347.2,
+    85.9,
+    363.9
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "400",
+   "bbox_px": [
+    52.9,
+    269.4,
+    85.9,
+    286.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "600",
+   "bbox_px": [
+    52.9,
+    191.6,
+    85.9,
+    208.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "800",
+   "bbox_px": [
+    52.9,
+    113.8,
+    85.9,
+    130.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "1000",
+   "bbox_px": [
+    41.9,
+    36.0,
+    85.9,
+    52.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "334",
+   "bbox_px": [
+    146.2,
+    282.3,
+    176.2,
+    297.5
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "543",
+   "bbox_px": [
+    257.3,
+    201.0,
+    287.3,
+    216.2
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "661",
+   "bbox_px": [
+    368.3,
+    155.1,
+    398.3,
+    170.3
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "581",
+   "bbox_px": [
+    479.3,
+    186.2,
+    509.3,
+    201.5
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "854",
+   "bbox_px": [
+    590.4,
+    80.0,
+    620.4,
+    95.2
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "919",
+   "bbox_px": [
+    701.4,
+    54.7,
+    731.4,
+    70.0
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Bravo",
+   "value": 334,
+   "bbox_px": [
+    126.8,
+    301.4,
+    195.7,
+    431.4
+   ]
+  },
+  {
+   "category": "Helix",
+   "value": 543,
+   "bbox_px": [
+    237.8,
+    220.1,
+    306.7,
+    431.4
+   ]
+  },
+  {
+   "category": "Alpha",
+   "value": 661,
+   "bbox_px": [
+    348.9,
+    174.2,
+    417.7,
+    431.4
+   ]
+  },
+  {
+   "category": "Cobalt",
+   "value": 581,
+   "bbox_px": [
+    459.9,
+    205.3,
+    528.7,
+    431.4
+   ]
+  },
+  {
+   "category": "Echo",
+   "value": 854,
+   "bbox_px": [
+    570.9,
+    99.1,
+    639.8,
+    431.4
+   ]
+  },
+  {
+   "category": "Falcon",
+   "value": 919,
+   "bbox_px": [
+    682.0,
+    73.8,
+    750.8,
+    431.4
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Bravo",
+   "x_px": 161.2
+  },
+  {
+   "label": "Helix",
+   "x_px": 272.3
+  },
+  {
+   "label": "Alpha",
+   "x_px": 383.3
+  },
+  {
+   "label": "Cobalt",
+   "x_px": 494.3
+  },
+  {
+   "label": "Echo",
+   "x_px": 605.4
+  },
+  {
+   "label": "Falcon",
+   "x_px": 716.4
+  }
+ ],
+ "bar_color": "#55A868"
+}

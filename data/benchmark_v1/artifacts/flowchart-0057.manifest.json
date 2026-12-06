@@ -1,0 +1,171 @@
+{
+ "nodes": {
+  "n0": "Offer Accepted",
+  "n1": "Run Background Check",
+  "n2": "Assign Laptop",
+  "n3": "On-site role?",
+  "n4": "Assign Mentor",
+  "n7": "Ship Equipment",
+  "n5": "First Review",
+  "n6": "Onboarding Complete",
+  "n8": "Offer Rescinded"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": "Yes"
+  },
+  {
+   "src": "n3",
+   "dst": "n7",
+   "label": "No"
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Employee Onboarding"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Employee Onboarding",
+   "bbox_px": [
+    85.3,
+    34.1,
+    407.5,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Offer Accepted",
+   "bbox_px": [
+    176.0,
+    81.5,
+    346.0,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Run Background Check",
+   "bbox_px": [
+    141.3,
+    172.1,
+    380.8,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Assign Laptop",
+   "bbox_px": [
+    181.8,
+    262.8,
+    340.3,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "On-site role?",
+   "bbox_px": [
+    181.8,
+    353.5,
+    340.3,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Assign Mentor",
+   "bbox_px": [
+    85.8,
+    444.1,
+    244.3,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Ship Equipment",
+   "bbox_px": [
+    276.0,
+    444.1,
+    446.0,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "First Review",
+   "bbox_px": [
+    84.9,
+    534.8,
+    231.8,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Onboarding Complete",
+   "bbox_px": [
+    44.4,
+    625.5,
+    272.3,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Offer Rescinded",
+   "bbox_px": [
+    274.2,
+    534.8,
+    455.8,
+    559.1
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Employee Onboarding\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Offer Accepted\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Run Background Check\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Assign Laptop\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"On-site role?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n4 [label=\"Assign Mentor\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"First Review\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Onboarding Complete\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n7 [label=\"Ship Equipment\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Offer Rescinded\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4 [xlabel=\"Yes\"];\n  n4 -> n5;\n  n5 -> n6;\n  n3 -> n7 [xlabel=\"No\"];\n  n7 -> n8;\n}"
+}

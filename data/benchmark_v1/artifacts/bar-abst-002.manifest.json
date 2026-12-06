@@ -1,0 +1,296 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  95.6,
+  42.3,
+  782.0,
+  431.4
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 1200.0,
+  "px_at_min": 431.38,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Revenue by Region",
+   "bbox_px": [
+    337.7,
+    18.0,
+    539.9,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Region",
+   "bbox_px": [
+    408.2,
+    463.7,
+    469.4,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Revenue (USD thousands)",
+   "bbox_px": [
+    18.0,
+    120.3,
+    36.3,
+    353.5
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Mountain",
+   "bbox_px": [
+    128.7,
+    441.1,
+    208.7,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "North",
+   "bbox_px": [
+    279.7,
+    441.1,
+    327.7,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Atlantic",
+   "bbox_px": [
+    406.0,
+    441.1,
+    471.7,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "West",
+   "bbox_px": [
+    552.9,
+    441.1,
+    594.9,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "East",
+   "bbox_px": [
+    690.4,
+    441.1,
+    727.4,
+    457.8
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    74.9,
+    425.0,
+    85.9,
+    441.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "200",
+   "bbox_px": [
+    52.9,
+    360.2,
+    85.9,
+    376.9
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "400",
+   "bbox_px": [
+    52.9,
+    295.4,
+    85.9,
+    312.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "600",
+   "bbox_px": [
+    52.9,
+    230.5,
+    85.9,
+    247.2
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "800",
+   "bbox_px": [
+    52.9,
+    165.7,
+    85.9,
+    182.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "1000",
+   "bbox_px": [
+    41.9,
+    100.8,
+    85.9,
+    117.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "1200",
+   "bbox_px": [
+    41.9,
+    36.0,
+    85.9,
+    52.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "428",
+   "bbox_px": [
+    153.7,
+    273.5,
+    183.7,
+    288.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "650",
+   "bbox_px": [
+    288.7,
+    201.5,
+    318.7,
+    216.8
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "271",
+   "bbox_px": [
+    423.8,
+    324.4,
+    453.8,
+    339.6
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "584",
+   "bbox_px": [
+    558.9,
+    222.9,
+    588.9,
+    238.2
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "988",
+   "bbox_px": [
+    693.9,
+    91.9,
+    723.9,
+    107.2
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Mountain",
+   "value": 428,
+   "bbox_px": [
+    126.8,
+    292.6,
+    210.6,
+    431.4
+   ]
+  },
+  {
+   "category": "North",
+   "value": 650,
+   "bbox_px": [
+    261.9,
+    220.6,
+    345.6,
+    431.4
+   ]
+  },
+  {
+   "category": "Atlantic",
+   "value": 271,
+   "bbox_px": [
+    396.9,
+    343.5,
+    480.7,
+    431.4
+   ]
+  },
+  {
+   "category": "West",
+   "value": 584,
+   "bbox_px": [
+    532.0,
+    242.0,
+    615.7,
+    431.4
+   ]
+  },
+  {
+   "category": "East",
+   "value": 988,
+   "bbox_px": [
+    667.1,
+    111.1,
+    750.8,
+    431.4
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Mountain",
+   "x_px": 168.7
+  },
+  {
+   "label": "North",
+   "x_px": 303.7
+  },
+  {
+   "label": "Atlantic",
+   "x_px": 438.8
+  },
+  {
+   "label": "West",
+   "x_px": 573.9
+  },
+  {
+   "label": "East",
+   "x_px": 708.9
+  }
+ ],
+ "bar_color": "#DD8452"
+}

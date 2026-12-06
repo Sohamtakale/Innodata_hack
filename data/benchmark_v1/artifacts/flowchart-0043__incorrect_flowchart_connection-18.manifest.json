@@ -1,0 +1,171 @@
+{
+ "nodes": {
+  "n0": "Alert Triggered",
+  "n1": "Acknowledge Alert",
+  "n2": "Classify Severity",
+  "n3": "Gather Logs",
+  "n8": "Incident Escalated",
+  "n4": "Known issue?",
+  "n5": "Apply Fix",
+  "n7": "Page On-call Lead",
+  "n6": "Incident Resolved"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n8",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": "Yes"
+  },
+  {
+   "src": "n4",
+   "dst": "n7",
+   "label": "No"
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Incident Response"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Incident Response",
+   "bbox_px": [
+    171.3,
+    34.1,
+    460.3,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Alert Triggered",
+   "bbox_px": [
+    29.2,
+    81.5,
+    210.8,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Acknowledge Alert",
+   "bbox_px": [
+    17.6,
+    172.1,
+    222.4,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Classify Severity",
+   "bbox_px": [
+    17.6,
+    262.8,
+    222.4,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Gather Logs",
+   "bbox_px": [
+    52.4,
+    353.5,
+    187.7,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Incident Escalated",
+   "bbox_px": [
+    67.9,
+    444.1,
+    284.2,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Known issue?",
+   "bbox_px": [
+    358.6,
+    262.8,
+    505.5,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Apply Fix",
+   "bbox_px": [
+    439.9,
+    353.5,
+    552.1,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Page On-call Lead",
+   "bbox_px": [
+    212.3,
+    353.5,
+    417.1,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Incident Resolved",
+   "bbox_px": [
+    393.6,
+    444.1,
+    598.4,
+    468.4
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Incident Response\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Alert Triggered\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Acknowledge Alert\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Classify Severity\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Gather Logs\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n4 [label=\"Known issue?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n5 [label=\"Apply Fix\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Incident Resolved\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n7 [label=\"Page On-call Lead\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Incident Escalated\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n8;\n  n4 -> n5 [xlabel=\"Yes\"];\n  n5 -> n6;\n  n4 -> n7 [xlabel=\"No\"];\n  n7 -> n8;\n}"
+}

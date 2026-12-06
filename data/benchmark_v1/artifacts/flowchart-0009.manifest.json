@@ -1,0 +1,222 @@
+{
+ "nodes": {
+  "n0": "Receive Order",
+  "n1": "Validate Order",
+  "n2": "Order valid?",
+  "n3": "Screen for Fraud",
+  "n8": "Notify Customer",
+  "n4": "Reserve Stock",
+  "n5": "Verify Address",
+  "n6": "Address verified?",
+  "n7": "Order Complete",
+  "n10": "Request Address",
+  "n9": "Order On Hold",
+  "n11": "Order Cancelled"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": "Yes"
+  },
+  {
+   "src": "n2",
+   "dst": "n8",
+   "label": "No"
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": "Yes"
+  },
+  {
+   "src": "n6",
+   "dst": "n10",
+   "label": "No"
+  },
+  {
+   "src": "n8",
+   "dst": "n9",
+   "label": ""
+  },
+  {
+   "src": "n10",
+   "dst": "n11",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Order Processing"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Order Processing",
+   "bbox_px": [
+    148.0,
+    34.1,
+    420.5,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Receive Order",
+   "bbox_px": [
+    263.9,
+    81.5,
+    422.4,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Validate Order",
+   "bbox_px": [
+    258.1,
+    172.1,
+    428.2,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Order valid?",
+   "bbox_px": [
+    269.7,
+    262.8,
+    416.6,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Screen for Fraud",
+   "bbox_px": [
+    146.6,
+    353.5,
+    339.7,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Notify Customer",
+   "bbox_px": [
+    355.0,
+    353.5,
+    536.6,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Reserve Stock",
+   "bbox_px": [
+    161.3,
+    444.1,
+    319.7,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Verify Address",
+   "bbox_px": [
+    155.5,
+    534.8,
+    325.5,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Address verified?",
+   "bbox_px": [
+    138.1,
+    625.5,
+    342.9,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Order Complete",
+   "bbox_px": [
+    42.1,
+    716.1,
+    212.2,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "Request Address",
+   "bbox_px": [
+    263.0,
+    716.1,
+    444.6,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Order On Hold",
+   "bbox_px": [
+    369.3,
+    444.1,
+    527.7,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n11",
+   "text": "Order Cancelled",
+   "bbox_px": [
+    263.0,
+    806.8,
+    444.6,
+    831.1
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Order Processing\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Receive Order\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Validate Order\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Order valid?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n3 [label=\"Screen for Fraud\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n4 [label=\"Reserve Stock\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Verify Address\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Address verified?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n7 [label=\"Order Complete\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n8 [label=\"Notify Customer\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n9 [label=\"Order On Hold\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n10 [label=\"Request Address\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n11 [label=\"Order Cancelled\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3 [xlabel=\"Yes\"];\n  n3 -> n4;\n  n4 -> n5;\n  n5 -> n6;\n  n6 -> n7 [xlabel=\"Yes\"];\n  n2 -> n8 [xlabel=\"No\"];\n  n8 -> n9;\n  n6 -> n10 [xlabel=\"No\"];\n  n10 -> n11;\n}"
+}

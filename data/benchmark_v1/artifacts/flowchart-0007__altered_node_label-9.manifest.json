@@ -1,0 +1,317 @@
+{
+ "nodes": {
+  "n0": "Receive Order",
+  "n1": "Validate Order",
+  "n2": "Order valid?",
+  "n3": "Screen for Fraud",
+  "n13": "Notify Customer",
+  "n4": "Check Inventory",
+  "n5": "In stock?",
+  "n6": "Reserve Stock",
+  "n14": "Backorder Item",
+  "n7": "Charge Payment",
+  "n8": "Pack Items",
+  "n9": "Verify Address",
+  "n10": "Address verified?",
+  "n11": "Ship Order",
+  "n16": "Request Address",
+  "n12": "Order Complete",
+  "n15": "Order Cancelled"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": "Yes"
+  },
+  {
+   "src": "n2",
+   "dst": "n13",
+   "label": "No"
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": "Yes"
+  },
+  {
+   "src": "n5",
+   "dst": "n14",
+   "label": "No"
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  },
+  {
+   "src": "n8",
+   "dst": "n9",
+   "label": ""
+  },
+  {
+   "src": "n9",
+   "dst": "n10",
+   "label": ""
+  },
+  {
+   "src": "n10",
+   "dst": "n11",
+   "label": "Yes"
+  },
+  {
+   "src": "n10",
+   "dst": "n16",
+   "label": "No"
+  },
+  {
+   "src": "n11",
+   "dst": "n12",
+   "label": ""
+  },
+  {
+   "src": "n13",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n14",
+   "dst": "n15",
+   "label": ""
+  },
+  {
+   "src": "n16",
+   "dst": "n15",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Order Processing"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Order Processing",
+   "bbox_px": [
+    145.1,
+    34.1,
+    417.7,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Receive Order",
+   "bbox_px": [
+    279.9,
+    81.5,
+    438.4,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Validate Order",
+   "bbox_px": [
+    274.1,
+    172.1,
+    444.2,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Order valid?",
+   "bbox_px": [
+    285.7,
+    262.8,
+    432.6,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Screen for Fraud",
+   "bbox_px": [
+    262.6,
+    444.1,
+    455.7,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n13",
+   "text": "Notify Customer",
+   "bbox_px": [
+    343.0,
+    353.5,
+    524.6,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Check Inventory",
+   "bbox_px": [
+    268.4,
+    534.8,
+    450.0,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "In stock?",
+   "bbox_px": [
+    303.1,
+    625.5,
+    415.2,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Reserve Stock",
+   "bbox_px": [
+    209.3,
+    716.1,
+    367.7,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n14",
+   "text": "Backorder Item",
+   "bbox_px": [
+    376.8,
+    806.8,
+    546.8,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Charge Payment",
+   "bbox_px": [
+    175.5,
+    806.8,
+    345.5,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Pack Items",
+   "bbox_px": [
+    196.0,
+    897.5,
+    319.7,
+    921.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Verify Address",
+   "bbox_px": [
+    162.1,
+    988.1,
+    332.2,
+    1012.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "Address verified?",
+   "bbox_px": [
+    139.5,
+    1078.8,
+    344.2,
+    1103.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n11",
+   "text": "Ship Order",
+   "bbox_px": [
+    65.3,
+    1169.5,
+    189.0,
+    1193.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n16",
+   "text": "Request Address",
+   "bbox_px": [
+    219.0,
+    1169.5,
+    400.6,
+    1193.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n12",
+   "text": "Order Complete",
+   "bbox_px": [
+    42.1,
+    1260.1,
+    212.2,
+    1284.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n15",
+   "text": "Order Cancelled",
+   "bbox_px": [
+    327.0,
+    1260.1,
+    508.6,
+    1284.4
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Order Processing\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Receive Order\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Validate Order\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Order valid?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n3 [label=\"Screen for Fraud\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n4 [label=\"Check Inventory\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"In stock?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n6 [label=\"Reserve Stock\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n7 [label=\"Charge Payment\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Pack Items\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n9 [label=\"Verify Address\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n10 [label=\"Address verified?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n11 [label=\"Ship Order\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n12 [label=\"Order Complete\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n13 [label=\"Notify Customer\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n14 [label=\"Backorder Item\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n15 [label=\"Order Cancelled\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n16 [label=\"Request Address\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3 [xlabel=\"Yes\"];\n  n3 -> n4;\n  n4 -> n5;\n  n5 -> n6 [xlabel=\"Yes\"];\n  n6 -> n7;\n  n7 -> n8;\n  n8 -> n9;\n  n9 -> n10;\n  n10 -> n11 [xlabel=\"Yes\"];\n  n11 -> n12;\n  n2 -> n13 [xlabel=\"No\"];\n  n13 -> n3;\n  n5 -> n14 [xlabel=\"No\"];\n  n14 -> n15;\n  n10 -> n16 [xlabel=\"No\"];\n  n16 -> n15;\n}"
+}

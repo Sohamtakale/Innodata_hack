@@ -1,0 +1,193 @@
+{
+ "nodes": {
+  "n0": "Merge Request",
+  "n1": "Run Unit Tests",
+  "n2": "Tests passing?",
+  "n3": "Scan Dependencies",
+  "n9": "Fix Build",
+  "n4": "Deploy to Staging",
+  "n5": "Run Smoke Tests",
+  "n6": "Monitor Metrics",
+  "n7": "Tag Release",
+  "n8": "Release Live"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": "Yes"
+  },
+  {
+   "src": "n2",
+   "dst": "n9",
+   "label": "No"
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  },
+  {
+   "src": "n9",
+   "dst": "n3",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Software Deployment"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Software Deployment",
+   "bbox_px": [
+    5.4,
+    34.1,
+    327.5,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Merge Request",
+   "bbox_px": [
+    87.2,
+    81.5,
+    245.7,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Run Unit Tests",
+   "bbox_px": [
+    81.5,
+    172.1,
+    251.5,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Tests passing?",
+   "bbox_px": [
+    81.5,
+    262.8,
+    251.5,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Scan Dependencies",
+   "bbox_px": [
+    64.1,
+    444.1,
+    268.8,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Fix Build",
+   "bbox_px": [
+    170.4,
+    353.5,
+    282.5,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Deploy to Staging",
+   "bbox_px": [
+    64.1,
+    534.8,
+    268.8,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Run Smoke Tests",
+   "bbox_px": [
+    75.7,
+    625.5,
+    257.3,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Monitor Metrics",
+   "bbox_px": [
+    75.7,
+    716.1,
+    257.3,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Tag Release",
+   "bbox_px": [
+    98.8,
+    806.8,
+    234.1,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Release Live",
+   "bbox_px": [
+    93.0,
+    897.5,
+    239.9,
+    921.7
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Software Deployment\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Merge Request\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Run Unit Tests\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Tests passing?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n3 [label=\"Scan Dependencies\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n4 [label=\"Deploy to Staging\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Run Smoke Tests\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Monitor Metrics\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n7 [label=\"Tag Release\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Release Live\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n9 [label=\"Fix Build\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3 [xlabel=\"Yes\"];\n  n3 -> n4;\n  n4 -> n5;\n  n5 -> n6;\n  n6 -> n7;\n  n7 -> n8;\n  n2 -> n9 [xlabel=\"No\"];\n  n9 -> n3;\n}"
+}

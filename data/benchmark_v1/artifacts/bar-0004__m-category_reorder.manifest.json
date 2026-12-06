@@ -1,0 +1,364 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  73.6,
+  42.3,
+  782.0,
+  431.7
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 60.0,
+  "px_at_min": 431.66,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Support Tickets by Team",
+   "bbox_px": [
+    299.3,
+    18.0,
+    556.3,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Team",
+   "bbox_px": [
+    403.8,
+    463.9,
+    451.8,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Tickets",
+   "bbox_px": [
+    18.0,
+    206.1,
+    36.3,
+    267.9
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Payments",
+   "bbox_px": [
+    94.3,
+    441.4,
+    177.6,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Data",
+   "bbox_px": [
+    213.2,
+    441.4,
+    253.2,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Search",
+   "bbox_px": [
+    301.7,
+    441.4,
+    359.3,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Network",
+   "bbox_px": [
+    392.3,
+    441.4,
+    463.3,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Identity",
+   "bbox_px": [
+    492.1,
+    441.4,
+    558.1,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Storage",
+   "bbox_px": [
+    589.4,
+    441.4,
+    655.4,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Mobile",
+   "bbox_px": [
+    691.6,
+    441.4,
+    747.6,
+    458.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    52.9,
+    425.3,
+    63.9,
+    442.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "10",
+   "bbox_px": [
+    41.9,
+    360.4,
+    63.9,
+    377.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "20",
+   "bbox_px": [
+    41.9,
+    295.6,
+    63.9,
+    312.2
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "30",
+   "bbox_px": [
+    41.9,
+    230.7,
+    63.9,
+    247.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "40",
+   "bbox_px": [
+    41.9,
+    165.8,
+    63.9,
+    182.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "50",
+   "bbox_px": [
+    41.9,
+    100.9,
+    63.9,
+    117.6
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "60",
+   "bbox_px": [
+    41.9,
+    36.0,
+    63.9,
+    52.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "36",
+   "bbox_px": [
+    126.0,
+    178.9,
+    146.0,
+    194.2
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "19",
+   "bbox_px": [
+    223.2,
+    289.2,
+    243.2,
+    304.5
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "31",
+   "bbox_px": [
+    320.5,
+    211.3,
+    340.5,
+    226.6
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "29",
+   "bbox_px": [
+    417.8,
+    224.3,
+    437.8,
+    239.6
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "48",
+   "bbox_px": [
+    515.1,
+    101.0,
+    535.1,
+    116.3
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "13",
+   "bbox_px": [
+    612.4,
+    328.1,
+    632.4,
+    343.4
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "33",
+   "bbox_px": [
+    709.6,
+    198.4,
+    729.6,
+    213.6
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Payments",
+   "value": 36,
+   "bbox_px": [
+    105.8,
+    198.1,
+    166.1,
+    431.7
+   ]
+  },
+  {
+   "category": "Data",
+   "value": 19,
+   "bbox_px": [
+    203.1,
+    308.4,
+    263.4,
+    431.7
+   ]
+  },
+  {
+   "category": "Search",
+   "value": 31,
+   "bbox_px": [
+    300.4,
+    230.5,
+    360.7,
+    431.7
+   ]
+  },
+  {
+   "category": "Network",
+   "value": 29,
+   "bbox_px": [
+    397.7,
+    243.5,
+    458.0,
+    431.7
+   ]
+  },
+  {
+   "category": "Identity",
+   "value": 48,
+   "bbox_px": [
+    494.9,
+    120.2,
+    555.2,
+    431.7
+   ]
+  },
+  {
+   "category": "Storage",
+   "value": 13,
+   "bbox_px": [
+    592.2,
+    347.3,
+    652.5,
+    431.7
+   ]
+  },
+  {
+   "category": "Mobile",
+   "value": 33,
+   "bbox_px": [
+    689.5,
+    217.5,
+    749.8,
+    431.7
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Payments",
+   "x_px": 136.0
+  },
+  {
+   "label": "Data",
+   "x_px": 233.2
+  },
+  {
+   "label": "Search",
+   "x_px": 330.5
+  },
+  {
+   "label": "Network",
+   "x_px": 427.8
+  },
+  {
+   "label": "Identity",
+   "x_px": 525.1
+  },
+  {
+   "label": "Storage",
+   "x_px": 622.4
+  },
+  {
+   "label": "Mobile",
+   "x_px": 719.6
+  }
+ ],
+ "bar_color": "#64B5CD"
+}

@@ -1,0 +1,260 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  84.6,
+  42.3,
+  782.0,
+  431.7
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 100.0,
+  "px_at_min": 431.66,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Support Tickets by Team",
+   "bbox_px": [
+    304.8,
+    18.0,
+    561.8,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Team",
+   "bbox_px": [
+    409.3,
+    463.9,
+    457.3,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Tickets",
+   "bbox_px": [
+    18.0,
+    206.1,
+    36.3,
+    267.9
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Search",
+   "bbox_px": [
+    122.5,
+    441.4,
+    180.1,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Billing",
+   "bbox_px": [
+    237.1,
+    441.4,
+    291.1,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Mobile",
+   "bbox_px": [
+    348.9,
+    441.4,
+    404.9,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Storage",
+   "bbox_px": [
+    456.7,
+    441.4,
+    522.7,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Payments",
+   "bbox_px": [
+    560.9,
+    441.4,
+    644.1,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Network",
+   "bbox_px": [
+    679.8,
+    441.4,
+    750.8,
+    458.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    63.9,
+    425.3,
+    74.9,
+    442.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "20",
+   "bbox_px": [
+    52.9,
+    347.5,
+    74.9,
+    364.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "40",
+   "bbox_px": [
+    52.9,
+    269.6,
+    74.9,
+    286.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "60",
+   "bbox_px": [
+    52.9,
+    191.7,
+    74.9,
+    208.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "80",
+   "bbox_px": [
+    52.9,
+    113.9,
+    74.9,
+    130.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "100",
+   "bbox_px": [
+    41.9,
+    36.0,
+    74.9,
+    52.7
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Search",
+   "value": 52,
+   "bbox_px": [
+    116.3,
+    229.2,
+    186.3,
+    431.7
+   ]
+  },
+  {
+   "category": "Billing",
+   "value": 40,
+   "bbox_px": [
+    229.1,
+    275.9,
+    299.1,
+    431.7
+   ]
+  },
+  {
+   "category": "Mobile",
+   "value": 60,
+   "bbox_px": [
+    341.9,
+    198.1,
+    411.9,
+    431.7
+   ]
+  },
+  {
+   "category": "Storage",
+   "value": 80,
+   "bbox_px": [
+    454.7,
+    120.2,
+    524.7,
+    431.7
+   ]
+  },
+  {
+   "category": "Payments",
+   "value": 36,
+   "bbox_px": [
+    567.6,
+    291.5,
+    637.5,
+    431.7
+   ]
+  },
+  {
+   "category": "Network",
+   "value": 25,
+   "bbox_px": [
+    680.4,
+    334.3,
+    750.3,
+    431.7
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Search",
+   "x_px": 151.3
+  },
+  {
+   "label": "Billing",
+   "x_px": 264.1
+  },
+  {
+   "label": "Mobile",
+   "x_px": 376.9
+  },
+  {
+   "label": "Storage",
+   "x_px": 489.7
+  },
+  {
+   "label": "Payments",
+   "x_px": 602.5
+  },
+  {
+   "label": "Network",
+   "x_px": 715.3
+  }
+ ],
+ "bar_color": "#55A868"
+}

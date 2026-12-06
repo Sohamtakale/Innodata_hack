@@ -1,0 +1,227 @@
+{
+ "nodes": {
+  "n0": "Alert Triggered",
+  "n1": "Acknowledge Alert",
+  "n2": "Assess Impact",
+  "n3": "Impact contained?",
+  "n4": "Gather Logs",
+  "n10": "False Alarm Closed",
+  "n5": "Verify Recovery",
+  "n6": "Fix successful?",
+  "n7": "Notify Stakeholders",
+  "n11": "Reopen Investigation",
+  "n8": "Close Incident",
+  "n9": "Incident Resolved"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": "Yes"
+  },
+  {
+   "src": "n3",
+   "dst": "n10",
+   "label": "No"
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": "Yes"
+  },
+  {
+   "src": "n6",
+   "dst": "n11",
+   "label": "No"
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  },
+  {
+   "src": "n8",
+   "dst": "n9",
+   "label": ""
+  },
+  {
+   "src": "n11",
+   "dst": "n7",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Incident Response"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Incident Response",
+   "bbox_px": [
+    121.5,
+    34.1,
+    410.6,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Alert Triggered",
+   "bbox_px": [
+    182.7,
+    81.5,
+    364.3,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Acknowledge Alert",
+   "bbox_px": [
+    171.1,
+    172.1,
+    375.8,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Assess Impact",
+   "bbox_px": [
+    194.2,
+    262.8,
+    352.7,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Impact contained?",
+   "bbox_px": [
+    171.1,
+    353.5,
+    375.8,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Gather Logs",
+   "bbox_px": [
+    93.8,
+    444.1,
+    229.1,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "False Alarm Closed",
+   "bbox_px": [
+    278.6,
+    444.1,
+    495.0,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Verify Recovery",
+   "bbox_px": [
+    70.7,
+    534.8,
+    252.3,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Fix successful?",
+   "bbox_px": [
+    70.7,
+    625.5,
+    252.3,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Notify Stakeholders",
+   "bbox_px": [
+    47.5,
+    806.8,
+    275.4,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n11",
+   "text": "Reopen Investigation",
+   "bbox_px": [
+    125.7,
+    716.1,
+    365.2,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Close Incident",
+   "bbox_px": [
+    76.5,
+    897.5,
+    246.5,
+    921.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Incident Resolved",
+   "bbox_px": [
+    59.1,
+    988.1,
+    263.8,
+    1012.4
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Incident Response\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Alert Triggered\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Acknowledge Alert\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Assess Impact\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Impact contained?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n4 [label=\"Gather Logs\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Verify Recovery\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n6 [label=\"Fix successful?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n7 [label=\"Notify Stakeholders\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Close Incident\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n9 [label=\"Incident Resolved\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n10 [label=\"False Alarm Closed\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n11 [label=\"Reopen Investigation\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4 [xlabel=\"Yes\"];\n  n4 -> n5;\n  n5 -> n6;\n  n6 -> n7 [xlabel=\"Yes\"];\n  n7 -> n8;\n  n8 -> n9;\n  n3 -> n10 [xlabel=\"No\"];\n  n6 -> n11 [xlabel=\"No\"];\n  n11 -> n7;\n}"
+}

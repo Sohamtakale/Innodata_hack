@@ -1,0 +1,149 @@
+{
+ "nodes": {
+  "n0": "Merge Request",
+  "n1": "Run Unit Tests",
+  "n2": "Deploy to Staging",
+  "n3": "Approve Release",
+  "n5": "Canary healthy?",
+  "n6": "Release Live",
+  "n7": "Roll Back Canary",
+  "n8": "Release Aborted"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": "Yes"
+  },
+  {
+   "src": "n5",
+   "dst": "n7",
+   "label": "No"
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Software Deployment"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Software Deployment",
+   "bbox_px": [
+    206.1,
+    34.1,
+    528.2,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Merge Request",
+   "bbox_px": [
+    44.0,
+    81.5,
+    202.5,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Run Unit Tests",
+   "bbox_px": [
+    38.2,
+    172.1,
+    208.3,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Deploy to Staging",
+   "bbox_px": [
+    20.9,
+    262.8,
+    225.6,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Approve Release",
+   "bbox_px": [
+    32.5,
+    353.5,
+    214.1,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Canary healthy?",
+   "bbox_px": [
+    377.8,
+    81.5,
+    559.4,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Release Live",
+   "bbox_px": [
+    321.8,
+    172.1,
+    468.7,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Roll Back Canary",
+   "bbox_px": [
+    508.0,
+    172.1,
+    701.2,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Release Aborted",
+   "bbox_px": [
+    513.8,
+    262.8,
+    695.4,
+    287.1
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Software Deployment\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Merge Request\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Run Unit Tests\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Deploy to Staging\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Approve Release\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Canary healthy?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n6 [label=\"Release Live\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n7 [label=\"Roll Back Canary\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Release Aborted\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n5 -> n6 [xlabel=\"Yes\"];\n  n5 -> n7 [xlabel=\"No\"];\n  n7 -> n8;\n}"
+}

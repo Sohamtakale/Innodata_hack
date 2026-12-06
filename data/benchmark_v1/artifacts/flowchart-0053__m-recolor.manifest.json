@@ -1,0 +1,171 @@
+{
+ "nodes": {
+  "n0": "Offer Accepted",
+  "n1": "Collect Documents",
+  "n2": "Documents complete?",
+  "n3": "Run Background Check",
+  "n8": "Offer Rescinded",
+  "n4": "Assign Laptop",
+  "n5": "Assign Mentor",
+  "n6": "First Review",
+  "n7": "Onboarding Complete"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": "Yes"
+  },
+  {
+   "src": "n2",
+   "dst": "n8",
+   "label": "No"
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": ""
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Employee Onboarding"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Employee Onboarding",
+   "bbox_px": [
+    108.7,
+    34.1,
+    430.8,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Offer Accepted",
+   "bbox_px": [
+    200.0,
+    81.5,
+    370.0,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Collect Documents",
+   "bbox_px": [
+    182.7,
+    172.1,
+    387.4,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Documents complete?",
+   "bbox_px": [
+    171.1,
+    262.8,
+    399.0,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Run Background Check",
+   "bbox_px": [
+    38.6,
+    353.5,
+    278.1,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Offer Rescinded",
+   "bbox_px": [
+    320.9,
+    353.5,
+    502.5,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Assign Laptop",
+   "bbox_px": [
+    79.1,
+    444.1,
+    237.6,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Assign Mentor",
+   "bbox_px": [
+    79.1,
+    534.8,
+    237.6,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "First Review",
+   "bbox_px": [
+    84.9,
+    625.5,
+    231.8,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Onboarding Complete",
+   "bbox_px": [
+    44.4,
+    716.1,
+    272.3,
+    740.4
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Employee Onboarding\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Offer Accepted\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Collect Documents\", shape=box, style=\"filled,rounded\", fillcolor=\"#FDF2E9\"];\n  n2 [label=\"Documents complete?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n3 [label=\"Run Background Check\", shape=box, style=\"filled,rounded\", fillcolor=\"#FDF2E9\"];\n  n4 [label=\"Assign Laptop\", shape=box, style=\"filled,rounded\", fillcolor=\"#FDF2E9\"];\n  n5 [label=\"Assign Mentor\", shape=box, style=\"filled,rounded\", fillcolor=\"#FDF2E9\"];\n  n6 [label=\"First Review\", shape=box, style=\"filled,rounded\", fillcolor=\"#FDF2E9\"];\n  n7 [label=\"Onboarding Complete\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n8 [label=\"Offer Rescinded\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3 [xlabel=\"Yes\"];\n  n3 -> n4;\n  n4 -> n5;\n  n5 -> n6;\n  n6 -> n7;\n  n2 -> n8 [xlabel=\"No\"];\n}"
+}

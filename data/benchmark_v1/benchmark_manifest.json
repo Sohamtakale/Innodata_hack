@@ -1,0 +1,127 @@
+{
+ "benchmark_version": "vs-bench-1.0",
+ "generator_version": "gen-1.0",
+ "validator_version": "val-1.0",
+ "perturbation_version": "pert-1.0",
+ "seed": 42,
+ "config": {
+  "benchmark_version": "vs-bench-1.0",
+  "seed": 42,
+  "output_dir": "data/benchmark_v1",
+  "base": {
+   "per_family": {
+    "bar": 100,
+    "line": 100,
+    "flowchart": 100
+   },
+   "difficulty_mix": {
+    "easy": 0.3,
+    "medium": 0.45,
+    "hard": 0.25
+   }
+  },
+  "abstention": {
+   "per_family": 20
+  },
+  "perturbation": {
+   "per_family": 10,
+   "ops": [
+    "blur",
+    "noise",
+    "low_resolution",
+    "label_degradation",
+    "contrast",
+    "rotation",
+    "clutter"
+   ]
+  },
+  "metamorphic": {
+   "per_family": 12,
+   "transforms_per_task": 2
+  },
+  "defects": {
+   "per_type": 25
+  },
+  "validation": {
+   "use_ocr": true
+  }
+ },
+ "created_at": "2026-12-06T14:20:06+00:00",
+ "counts": {
+  "base": {
+   "PASS": 299,
+   "FLAGGED": 1
+  },
+  "abstention": {
+   "PASS": 120
+  },
+  "metamorphic": {
+   "PASS": 71,
+   "FLAGGED": 1
+  },
+  "perturbed": {
+   "PASS": 173,
+   "FLAGGED": 37
+  },
+  "defects": {
+   "REJECTED": 197,
+   "FLAGGED": 3
+  },
+  "base_by_family": {
+   "bar": {
+    "PASS": 100
+   },
+   "line": {
+    "PASS": 99,
+    "FLAGGED": 1
+   },
+   "flowchart": {
+    "PASS": 100
+   }
+  },
+  "base_by_category": {
+   "bar:value_extraction": 17,
+   "bar:max_min": 17,
+   "bar:comparison": 17,
+   "bar:difference": 17,
+   "bar:percentage_change": 16,
+   "bar:ranking": 16,
+   "line:value_extraction": 16,
+   "line:trend_period": 16,
+   "line:rate_of_change": 17,
+   "line:series_comparison": 17,
+   "line:peak_detection": 17,
+   "line:trend_reasoning": 16,
+   "flowchart:next_step": 17,
+   "flowchart:decision_branch": 17,
+   "flowchart:connectivity": 17,
+   "flowchart:structural": 16,
+   "flowchart:path_trace": 17,
+   "flowchart:predecessor": 16
+  }
+ },
+ "timings_s": {
+  "generate_base_s": 28.8,
+  "validate_base_s": 41.04,
+  "abstention_s": 23.28,
+  "metamorphic_s": 20.03,
+  "perturbation_s": 64.04,
+  "defect_experiment_s": 40.22
+ },
+ "throughput": {
+  "generation_tasks_per_s": 10.42,
+  "validation_tasks_per_s": 7.31,
+  "validation_workers": 8
+ },
+ "tools": {
+  "python": "3.12.16",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "click": "8.3.3",
+  "matplotlib": "3.11.2",
+  "opencv": "5.1.0",
+  "numpy": "2.5.5",
+  "networkx": "3.7",
+  "graphviz": "dot - graphviz version 16.1.2 (20261121.0218)",
+  "tesseract": "tesseract 5.5.5"
+ }
+}

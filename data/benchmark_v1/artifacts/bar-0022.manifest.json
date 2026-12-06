@@ -1,0 +1,246 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  95.6,
+  42.3,
+  782.0,
+  431.4
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 1200.0,
+  "px_at_min": 431.38,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Monthly Signups",
+   "bbox_px": [
+    352.8,
+    18.0,
+    524.8,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Month",
+   "bbox_px": [
+    410.8,
+    463.7,
+    466.8,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "New signups",
+   "bbox_px": [
+    18.0,
+    180.9,
+    36.3,
+    292.9
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Feb",
+   "bbox_px": [
+    153.6,
+    441.1,
+    183.7,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Mar",
+   "bbox_px": [
+    287.7,
+    441.1,
+    319.7,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Apr",
+   "bbox_px": [
+    423.8,
+    441.1,
+    453.8,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "May",
+   "bbox_px": [
+    556.4,
+    441.1,
+    591.4,
+    457.8
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Jun",
+   "bbox_px": [
+    695.4,
+    441.1,
+    722.4,
+    457.8
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    74.9,
+    425.0,
+    85.9,
+    441.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "200",
+   "bbox_px": [
+    52.9,
+    360.2,
+    85.9,
+    376.9
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "400",
+   "bbox_px": [
+    52.9,
+    295.4,
+    85.9,
+    312.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "600",
+   "bbox_px": [
+    52.9,
+    230.5,
+    85.9,
+    247.2
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "800",
+   "bbox_px": [
+    52.9,
+    165.7,
+    85.9,
+    182.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "1000",
+   "bbox_px": [
+    41.9,
+    100.8,
+    85.9,
+    117.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "1200",
+   "bbox_px": [
+    41.9,
+    36.0,
+    85.9,
+    52.7
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Feb",
+   "value": 330,
+   "bbox_px": [
+    126.8,
+    324.4,
+    210.6,
+    431.4
+   ]
+  },
+  {
+   "category": "Mar",
+   "value": 596,
+   "bbox_px": [
+    261.9,
+    238.2,
+    345.6,
+    431.4
+   ]
+  },
+  {
+   "category": "Apr",
+   "value": 992,
+   "bbox_px": [
+    396.9,
+    109.8,
+    480.7,
+    431.4
+   ]
+  },
+  {
+   "category": "May",
+   "value": 805,
+   "bbox_px": [
+    532.0,
+    170.4,
+    615.7,
+    431.4
+   ]
+  },
+  {
+   "category": "Jun",
+   "value": 411,
+   "bbox_px": [
+    667.1,
+    298.1,
+    750.8,
+    431.4
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Feb",
+   "x_px": 168.7
+  },
+  {
+   "label": "Mar",
+   "x_px": 303.7
+  },
+  {
+   "label": "Apr",
+   "x_px": 438.8
+  },
+  {
+   "label": "May",
+   "x_px": 573.9
+  },
+  {
+   "label": "Jun",
+   "x_px": 708.9
+  }
+ ],
+ "bar_color": "#DD8452"
+}

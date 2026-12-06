@@ -1,0 +1,210 @@
+{
+ "nodes": {
+  "n0": "Submit Application",
+  "n1": "Verify Identity",
+  "n2": "Pull Credit Report",
+  "n3": "Credit score OK?",
+  "n4": "Assess Income",
+  "n8": "Senior Review",
+  "n5": "Income sufficient?",
+  "n6": "Schedule Payments",
+  "n7": "Loan Funded",
+  "n9": "Application Withdrawn",
+  "n10": "Offer Lower Amount"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": "Yes"
+  },
+  {
+   "src": "n3",
+   "dst": "n8",
+   "label": "No"
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": "Yes"
+  },
+  {
+   "src": "n5",
+   "dst": "n7",
+   "label": "No"
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  },
+  {
+   "src": "n8",
+   "dst": "n9",
+   "label": ""
+  },
+  {
+   "src": "n10",
+   "dst": "n9",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Loan Approval"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Loan Approval",
+   "bbox_px": [
+    251.3,
+    34.1,
+    474.3,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Submit Application",
+   "bbox_px": [
+    187.8,
+    81.5,
+    404.1,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Verify Identity",
+   "bbox_px": [
+    205.2,
+    172.1,
+    386.8,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Pull Credit Report",
+   "bbox_px": [
+    187.8,
+    262.8,
+    404.1,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Credit score OK?",
+   "bbox_px": [
+    199.4,
+    353.5,
+    392.6,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Assess Income",
+   "bbox_px": [
+    122.1,
+    444.1,
+    280.5,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Senior Review",
+   "bbox_px": [
+    311.4,
+    444.1,
+    469.9,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Income sufficient?",
+   "bbox_px": [
+    93.1,
+    534.8,
+    309.5,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Schedule Payments",
+   "bbox_px": [
+    17.6,
+    625.5,
+    222.3,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Loan Funded",
+   "bbox_px": [
+    133.7,
+    716.1,
+    269.0,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Application Withdrawn",
+   "bbox_px": [
+    441.1,
+    534.8,
+    692.2,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "Offer Lower Amount",
+   "bbox_px": [
+    491.8,
+    444.1,
+    708.1,
+    468.4
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Loan Approval\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Submit Application\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Verify Identity\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Pull Credit Report\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Credit score OK?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n4 [label=\"Assess Income\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Income sufficient?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n6 [label=\"Schedule Payments\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n7 [label=\"Loan Funded\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n8 [label=\"Senior Review\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n9 [label=\"Application Withdrawn\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n10 [label=\"Offer Lower Amount\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4 [xlabel=\"Yes\"];\n  n4 -> n5;\n  n5 -> n6 [xlabel=\"Yes\"];\n  n6 -> n7;\n  n3 -> n8 [xlabel=\"No\"];\n  n8 -> n9;\n  n5 -> n7 [xlabel=\"No\"];\n  n10 -> n9;\n}"
+}

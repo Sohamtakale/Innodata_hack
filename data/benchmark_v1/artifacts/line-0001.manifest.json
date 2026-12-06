@@ -1,0 +1,301 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  84.6,
+  42.3,
+  782.0,
+  431.7
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 500.0,
+  "px_at_min": 431.72,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Average Response Time",
+   "bbox_px": [
+    307.2,
+    18.0,
+    559.4,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Week",
+   "bbox_px": [
+    408.8,
+    463.7,
+    457.8,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Response time (ms)",
+   "bbox_px": [
+    18.0,
+    147.4,
+    36.3,
+    326.6
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "W3",
+   "bbox_px": [
+    102.3,
+    441.4,
+    130.3,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "W4",
+   "bbox_px": [
+    229.1,
+    441.4,
+    257.1,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "W5",
+   "bbox_px": [
+    355.9,
+    441.4,
+    383.9,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "W6",
+   "bbox_px": [
+    482.7,
+    441.4,
+    510.7,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "W7",
+   "bbox_px": [
+    609.5,
+    441.4,
+    637.5,
+    458.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "W8",
+   "bbox_px": [
+    736.3,
+    441.4,
+    764.3,
+    458.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    63.9,
+    425.4,
+    74.9,
+    442.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "100",
+   "bbox_px": [
+    41.9,
+    347.5,
+    74.9,
+    364.2
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "200",
+   "bbox_px": [
+    41.9,
+    269.6,
+    74.9,
+    286.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "300",
+   "bbox_px": [
+    41.9,
+    191.8,
+    74.9,
+    208.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "400",
+   "bbox_px": [
+    41.9,
+    113.9,
+    74.9,
+    130.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "500",
+   "bbox_px": [
+    41.9,
+    36.0,
+    74.9,
+    52.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "413",
+   "bbox_px": [
+    102.8,
+    86.5,
+    129.8,
+    100.4
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "454",
+   "bbox_px": [
+    229.6,
+    54.5,
+    256.6,
+    68.4
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "444",
+   "bbox_px": [
+    356.4,
+    62.3,
+    383.4,
+    76.2
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "390",
+   "bbox_px": [
+    483.2,
+    104.4,
+    510.2,
+    118.3
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "395",
+   "bbox_px": [
+    610.0,
+    100.5,
+    637.0,
+    114.4
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "352",
+   "bbox_px": [
+    736.8,
+    134.0,
+    763.8,
+    147.9
+   ]
+  }
+ ],
+ "chart": "line",
+ "series": [
+  {
+   "name": "Search",
+   "color": "#2ca02c",
+   "points": [
+    {
+     "period": "W3",
+     "value": 413,
+     "x_px": 116.3,
+     "y_px": 110.1
+    },
+    {
+     "period": "W4",
+     "value": 454,
+     "x_px": 243.1,
+     "y_px": 78.2
+    },
+    {
+     "period": "W5",
+     "value": 444,
+     "x_px": 369.9,
+     "y_px": 85.9
+    },
+    {
+     "period": "W6",
+     "value": 390,
+     "x_px": 496.7,
+     "y_px": 128.0
+    },
+    {
+     "period": "W7",
+     "value": 395,
+     "x_px": 623.5,
+     "y_px": 124.1
+    },
+    {
+     "period": "W8",
+     "value": 352,
+     "x_px": 750.3,
+     "y_px": 157.6
+    }
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "W3",
+   "x_px": 116.3
+  },
+  {
+   "label": "W4",
+   "x_px": 243.1
+  },
+  {
+   "label": "W5",
+   "x_px": 369.9
+  },
+  {
+   "label": "W6",
+   "x_px": 496.7
+  },
+  {
+   "label": "W7",
+   "x_px": 623.5
+  },
+  {
+   "label": "W8",
+   "x_px": 750.3
+  }
+ ]
+}

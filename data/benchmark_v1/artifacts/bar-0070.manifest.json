@@ -1,0 +1,320 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  84.6,
+  42.3,
+  782.0,
+  431.7
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 100.0,
+  "px_at_min": 431.66,
+  "px_at_max": 42.33
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Headcount by Department",
+   "bbox_px": [
+    293.8,
+    18.0,
+    572.8,
+    39.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Department",
+   "bbox_px": [
+    379.3,
+    463.9,
+    487.3,
+    482.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Employees",
+   "bbox_px": [
+    18.0,
+    188.0,
+    36.3,
+    286.0
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Finance",
+   "bbox_px": [
+    118.9,
+    441.4,
+    183.7,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Marketing",
+   "bbox_px": [
+    221.4,
+    441.4,
+    306.8,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Sales",
+   "bbox_px": [
+    354.4,
+    441.4,
+    399.4,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Design",
+   "bbox_px": [
+    460.2,
+    441.4,
+    519.2,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Research",
+   "bbox_px": [
+    564.1,
+    441.4,
+    641.0,
+    458.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Support",
+   "bbox_px": [
+    681.3,
+    441.4,
+    749.3,
+    458.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    63.9,
+    425.3,
+    74.9,
+    442.0
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "20",
+   "bbox_px": [
+    52.9,
+    347.5,
+    74.9,
+    364.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "40",
+   "bbox_px": [
+    52.9,
+    269.6,
+    74.9,
+    286.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "60",
+   "bbox_px": [
+    52.9,
+    191.7,
+    74.9,
+    208.4
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "80",
+   "bbox_px": [
+    52.9,
+    113.9,
+    74.9,
+    130.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "100",
+   "bbox_px": [
+    41.9,
+    36.0,
+    74.9,
+    52.7
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "83",
+   "bbox_px": [
+    141.3,
+    89.3,
+    161.3,
+    104.6
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "31",
+   "bbox_px": [
+    254.1,
+    291.8,
+    274.1,
+    307.1
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "45",
+   "bbox_px": [
+    366.9,
+    237.3,
+    386.9,
+    252.6
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "35",
+   "bbox_px": [
+    479.7,
+    276.2,
+    499.7,
+    291.5
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "77",
+   "bbox_px": [
+    592.5,
+    112.7,
+    612.5,
+    128.0
+   ]
+  },
+  {
+   "role": "value_label",
+   "text": "90",
+   "bbox_px": [
+    705.3,
+    62.1,
+    725.3,
+    77.4
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Finance",
+   "value": 83,
+   "bbox_px": [
+    116.3,
+    108.5,
+    186.3,
+    431.7
+   ]
+  },
+  {
+   "category": "Marketing",
+   "value": 31,
+   "bbox_px": [
+    229.1,
+    311.0,
+    299.1,
+    431.7
+   ]
+  },
+  {
+   "category": "Sales",
+   "value": 45,
+   "bbox_px": [
+    341.9,
+    256.5,
+    411.9,
+    431.7
+   ]
+  },
+  {
+   "category": "Design",
+   "value": 35,
+   "bbox_px": [
+    454.7,
+    295.4,
+    524.7,
+    431.7
+   ]
+  },
+  {
+   "category": "Research",
+   "value": 77,
+   "bbox_px": [
+    567.6,
+    131.9,
+    637.5,
+    431.7
+   ]
+  },
+  {
+   "category": "Support",
+   "value": 90,
+   "bbox_px": [
+    680.4,
+    81.3,
+    750.3,
+    431.7
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Finance",
+   "x_px": 151.3
+  },
+  {
+   "label": "Marketing",
+   "x_px": 264.1
+  },
+  {
+   "label": "Sales",
+   "x_px": 376.9
+  },
+  {
+   "label": "Design",
+   "x_px": 489.7
+  },
+  {
+   "label": "Research",
+   "x_px": 602.5
+  },
+  {
+   "label": "Support",
+   "x_px": 715.3
+  }
+ ],
+ "bar_color": "#DD8452"
+}

@@ -1,0 +1,295 @@
+{
+ "nodes": {
+  "n0": "Submit Application",
+  "n1": "Verify Identity",
+  "n2": "Pull Credit Report",
+  "n3": "Credit score OK?",
+  "n4": "Assess Income",
+  "n11": "Senior Review",
+  "n5": "Income sufficient?",
+  "n6": "Calculate Risk",
+  "n13": "Offer Lower Amount",
+  "n7": "Underwrite Loan",
+  "n8": "Collateral on file?",
+  "n9": "Schedule Payments",
+  "n14": "Collect Collateral",
+  "n10": "Loan Funded",
+  "n12": "Application Declined",
+  "n15": "Application Withdrawn"
+ },
+ "edges": [
+  {
+   "src": "n0",
+   "dst": "n1",
+   "label": ""
+  },
+  {
+   "src": "n1",
+   "dst": "n2",
+   "label": ""
+  },
+  {
+   "src": "n2",
+   "dst": "n3",
+   "label": ""
+  },
+  {
+   "src": "n3",
+   "dst": "n4",
+   "label": "Yes"
+  },
+  {
+   "src": "n3",
+   "dst": "n11",
+   "label": "No"
+  },
+  {
+   "src": "n4",
+   "dst": "n5",
+   "label": ""
+  },
+  {
+   "src": "n5",
+   "dst": "n6",
+   "label": "Yes"
+  },
+  {
+   "src": "n5",
+   "dst": "n13",
+   "label": "No"
+  },
+  {
+   "src": "n6",
+   "dst": "n7",
+   "label": ""
+  },
+  {
+   "src": "n7",
+   "dst": "n8",
+   "label": ""
+  },
+  {
+   "src": "n8",
+   "dst": "n9",
+   "label": "Yes"
+  },
+  {
+   "src": "n8",
+   "dst": "n14",
+   "label": "No"
+  },
+  {
+   "src": "n9",
+   "dst": "n10",
+   "label": ""
+  },
+  {
+   "src": "n11",
+   "dst": "n12",
+   "label": ""
+  },
+  {
+   "src": "n13",
+   "dst": "n6",
+   "label": ""
+  },
+  {
+   "src": "n14",
+   "dst": "n15",
+   "label": ""
+  }
+ ],
+ "graph_text": [
+  "Loan Approval"
+ ],
+ "texts": [
+  {
+   "role": "title",
+   "text": "Loan Approval",
+   "bbox_px": [
+    243.9,
+    34.1,
+    466.9,
+    68.8
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n0",
+   "text": "Submit Application",
+   "bbox_px": [
+    292.7,
+    81.5,
+    509.1,
+    105.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n1",
+   "text": "Verify Identity",
+   "bbox_px": [
+    310.1,
+    172.1,
+    491.7,
+    196.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n2",
+   "text": "Pull Credit Report",
+   "bbox_px": [
+    292.7,
+    262.8,
+    509.1,
+    287.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n3",
+   "text": "Credit score OK?",
+   "bbox_px": [
+    304.3,
+    353.5,
+    497.5,
+    377.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n4",
+   "text": "Assess Income",
+   "bbox_px": [
+    227.0,
+    444.1,
+    385.5,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n11",
+   "text": "Senior Review",
+   "bbox_px": [
+    449.7,
+    444.1,
+    608.1,
+    468.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n5",
+   "text": "Income sufficient?",
+   "bbox_px": [
+    132.7,
+    534.8,
+    349.1,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n6",
+   "text": "Calculate Risk",
+   "bbox_px": [
+    155.9,
+    716.1,
+    325.9,
+    740.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n13",
+   "text": "Offer Lower Amount",
+   "bbox_px": [
+    215.4,
+    625.5,
+    431.7,
+    649.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n7",
+   "text": "Underwrite Loan",
+   "bbox_px": [
+    150.1,
+    806.8,
+    331.7,
+    831.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n8",
+   "text": "Collateral on file?",
+   "bbox_px": [
+    126.9,
+    897.5,
+    354.8,
+    921.7
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n9",
+   "text": "Schedule Payments",
+   "bbox_px": [
+    30.5,
+    988.1,
+    235.3,
+    1012.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n14",
+   "text": "Collect Collateral",
+   "bbox_px": [
+    252.7,
+    988.1,
+    469.1,
+    1012.4
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n10",
+   "text": "Loan Funded",
+   "bbox_px": [
+    43.9,
+    1078.8,
+    179.2,
+    1103.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n12",
+   "text": "Application Declined",
+   "bbox_px": [
+    442.5,
+    534.8,
+    682.0,
+    559.1
+   ]
+  },
+  {
+   "role": "node",
+   "node": "n15",
+   "text": "Application Withdrawn",
+   "bbox_px": [
+    247.4,
+    1078.8,
+    498.4,
+    1103.1
+   ]
+  }
+ ],
+ "chart": "flowchart",
+ "dot": "digraph G {\n  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.45, label=\"Loan Approval\", labelloc=t, fontsize=20, fontname=\"DejaVu Sans\", pad=0.3, bgcolor=white];\n  node [fontname=\"DejaVu Sans\", fontsize=14, style=\"filled,rounded\", penwidth=1.4];\n  edge [fontname=\"DejaVu Sans\", fontsize=13, penwidth=1.3, arrowsize=0.9];\n  n0 [label=\"Submit Application\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#D5F5E3\"];\n  n1 [label=\"Verify Identity\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n2 [label=\"Pull Credit Report\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n3 [label=\"Credit score OK?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n4 [label=\"Assess Income\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n5 [label=\"Income sufficient?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n6 [label=\"Calculate Risk\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n7 [label=\"Underwrite Loan\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n8 [label=\"Collateral on file?\", shape=diamond, style=\"filled\", fillcolor=\"#FEF9E7\"];\n  n9 [label=\"Schedule Payments\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n10 [label=\"Loan Funded\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n11 [label=\"Senior Review\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n12 [label=\"Application Declined\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n13 [label=\"Offer Lower Amount\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n14 [label=\"Collect Collateral\", shape=box, style=\"filled,rounded\", fillcolor=\"#EAF2FB\"];\n  n15 [label=\"Application Withdrawn\", shape=ellipse, style=\"filled,rounded\", fillcolor=\"#FADBD8\"];\n  n0 -> n1;\n  n1 -> n2;\n  n2 -> n3;\n  n3 -> n4 [xlabel=\"Yes\"];\n  n4 -> n5;\n  n5 -> n6 [xlabel=\"Yes\"];\n  n6 -> n7;\n  n7 -> n8;\n  n8 -> n9 [xlabel=\"Yes\"];\n  n9 -> n10;\n  n3 -> n11 [xlabel=\"No\"];\n  n11 -> n12;\n  n5 -> n13 [xlabel=\"No\"];\n  n13 -> n6;\n  n8 -> n14 [xlabel=\"No\"];\n  n14 -> n15;\n}"
+}

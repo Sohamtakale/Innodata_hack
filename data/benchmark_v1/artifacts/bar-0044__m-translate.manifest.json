@@ -1,0 +1,260 @@
+{
+ "image_size": [
+  800,
+  500
+ ],
+ "axes_bbox_px": [
+  146.6,
+  135.3,
+  844.0,
+  524.4
+ ],
+ "y_axis": {
+  "data_min": 0.0,
+  "data_max": 100.0,
+  "px_at_min": 524.38,
+  "px_at_max": 135.32999999999998
+ },
+ "texts": [
+  {
+   "role": "title",
+   "text": "Units Sold by Product",
+   "bbox_px": [
+    383.2,
+    111.0,
+    607.4,
+    132.0
+   ]
+  },
+  {
+   "role": "xlabel",
+   "text": "Product",
+   "bbox_px": [
+    461.7,
+    556.7,
+    529.0,
+    575.0
+   ]
+  },
+  {
+   "role": "ylabel",
+   "text": "Units sold",
+   "bbox_px": [
+    80.0,
+    286.4,
+    98.3,
+    373.4
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Cobalt",
+   "bbox_px": [
+    185.8,
+    534.1,
+    240.8,
+    551.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Helix",
+   "bbox_px": [
+    304.6,
+    534.1,
+    347.6,
+    551.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Granite",
+   "bbox_px": [
+    407.4,
+    534.1,
+    470.4,
+    551.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Delta",
+   "bbox_px": [
+    529.2,
+    534.1,
+    574.2,
+    551.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Alpha",
+   "bbox_px": [
+    640.0,
+    534.1,
+    689.0,
+    551.1
+   ]
+  },
+  {
+   "role": "xtick",
+   "text": "Falcon",
+   "bbox_px": [
+    750.6,
+    534.1,
+    804.1,
+    551.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "0",
+   "bbox_px": [
+    125.9,
+    518.0,
+    136.9,
+    534.7
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "20",
+   "bbox_px": [
+    114.9,
+    440.2,
+    136.9,
+    456.9
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "40",
+   "bbox_px": [
+    114.9,
+    362.4,
+    136.9,
+    379.1
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "60",
+   "bbox_px": [
+    114.9,
+    284.6,
+    136.9,
+    301.3
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "80",
+   "bbox_px": [
+    114.9,
+    206.8,
+    136.9,
+    223.5
+   ]
+  },
+  {
+   "role": "ytick",
+   "text": "100",
+   "bbox_px": [
+    103.9,
+    129.0,
+    136.9,
+    145.7
+   ]
+  }
+ ],
+ "chart": "bar",
+ "bars": [
+  {
+   "category": "Cobalt",
+   "value": 59,
+   "bbox_px": [
+    178.3,
+    294.8,
+    248.3,
+    524.4
+   ]
+  },
+  {
+   "category": "Helix",
+   "value": 15,
+   "bbox_px": [
+    291.1,
+    466.0,
+    361.1,
+    524.4
+   ]
+  },
+  {
+   "category": "Granite",
+   "value": 42,
+   "bbox_px": [
+    403.9,
+    361.0,
+    473.9,
+    524.4
+   ]
+  },
+  {
+   "category": "Delta",
+   "value": 48,
+   "bbox_px": [
+    516.7,
+    337.6,
+    586.7,
+    524.4
+   ]
+  },
+  {
+   "category": "Alpha",
+   "value": 89,
+   "bbox_px": [
+    629.6,
+    178.1,
+    699.5,
+    524.4
+   ]
+  },
+  {
+   "category": "Falcon",
+   "value": 38,
+   "bbox_px": [
+    742.4,
+    376.5,
+    812.3,
+    524.4
+   ]
+  }
+ ],
+ "x_categories": [
+  {
+   "label": "Cobalt",
+   "x_px": 213.3
+  },
+  {
+   "label": "Helix",
+   "x_px": 326.1
+  },
+  {
+   "label": "Granite",
+   "x_px": 438.9
+  },
+  {
+   "label": "Delta",
+   "x_px": 551.7
+  },
+  {
+   "label": "Alpha",
+   "x_px": 664.5
+  },
+  {
+   "label": "Falcon",
+   "x_px": 777.3
+  }
+ ],
+ "bar_color": "#DD8452"
+}
