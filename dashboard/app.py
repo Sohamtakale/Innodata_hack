@@ -88,7 +88,7 @@ with tab_over:
                          "hallucination (A)": pct(p["abstention"]["A"]["hallucination_rate"]),
                          "hallucination (B)": pct(p["abstention"]["B"]["hallucination_rate"]),
                          "metamorphic consistency": pct(p["metamorphic"].get("ALL", {}).get("consistency"))})
-        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     if bman.get("throughput"):
         st.caption(f"Throughput: {bman['throughput']}")
 
@@ -154,7 +154,7 @@ with tab_fail:
                 q = q[q[col].isin(sel)]
         st.caption(f"{len(q)} failures")
         st.dataframe(q[["task_id", "model_id", "condition", "group", "task_category", "failure_category",
-                        "expected_answer", "model_answer"]], hide_index=True, use_container_width=True, height=260)
+                        "expected_answer", "model_answer"]], hide_index=True, width="stretch", height=260)
         if len(q):
             pick = st.selectbox("inspect", q.index, format_func=lambda i: f"{q.loc[i, 'task_id']} | {q.loc[i, 'model_id']}")
             r = q.loc[pick]
@@ -219,7 +219,7 @@ with tab_harbor:
         br = idx["base_repo"]
         st.markdown(f"Base repository **{br['name']}** @ `{br['tag']}` - base_commit `{br['base_commit']}`; "
                     f"{idx['pass_to_pass_tests']} pass_to_pass regression tests per task.")
-        st.dataframe(pd.DataFrame(idx["tasks"]), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(idx["tasks"]), hide_index=True, width="stretch")
     if harbor_summary:
         st.subheader("Harbor validation matrix (nop -> 0.0, oracle -> 1.0)")
         st.markdown(f"{harbor_summary['as_expected']}/{harbor_summary['runs']} runs as expected; "

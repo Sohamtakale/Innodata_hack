@@ -156,7 +156,7 @@ def run_repo_mutation(click_dir: Path, p2p_files: list[str], log=print) -> dict:
             tail = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else out.stderr[-200:]
             failed = out.returncode != 0
             results.append({"mutant": name, "file": rel, "regression_tests_failed": failed, "pytest_summary": tail,
-                            "task_reward_implied": 0.0 if failed else "unchanged",
+                            "task_reward_implied": 0.0 if failed else None,  # None = reward unaffected
                             "expected": "pass" if rel is None else "fail",
                             "as_expected": (not failed) if rel is None else failed})
             log(f"[mutation] repo {name}: {tail}")
