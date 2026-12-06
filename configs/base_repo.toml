@@ -1,0 +1,12 @@
+# Pinned base repository (organiser-mandated list: pallets/click, colinhacks/zod, open-source-parsers/jsoncpp).
+# VisionStress uses pallets/click: its CLI is built on this exact checkout and every exported
+# Harbor task environment installs it at this commit.
+[base_repo]
+name = "pallets/click"
+url = "https://github.com/pallets/click"
+tag = "8.3.3"
+base_commit = "c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0"
+license = "BSD-3-Clause"
+language = "Python"
+test_runner = "pytest"
+setup_commands = ["pip install -e .", "pytest"]

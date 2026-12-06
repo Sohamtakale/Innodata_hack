@@ -22,7 +22,6 @@ from .generate import render_spec
 from .generators.domains import BAR_COLORS, LINE_COLORS
 from .schema import G_METAMORPHIC, PENDING, Task
 from .seeding import rng_for
-from .validation.engine import validate_task
 
 TRANSFORMS = {
     "bar": ["resize", "translate", "recolor", "label_reposition", "category_reorder"],
@@ -130,7 +129,7 @@ def make_pair(src: Task, transform: str, root: Path, rng) -> Task:
 
 
 def build_metamorphic(valid_tasks: list[Task], root: Path, seed: int, per_family: int, transforms_per_task: int = 2,
-                      use_ocr: bool = True, log=print) -> list[Task]:
+                      log=print) -> list[Task]:
     out: list[Task] = []
     for fam in ("bar", "line", "flowchart"):
         ts = [t for t in valid_tasks if t.image_type == fam]
@@ -139,8 +138,6 @@ def build_metamorphic(valid_tasks: list[Task], root: Path, seed: int, per_family
         for src in picked:
             trng = rng_for(seed, "meta", src.task_id)
             for tr in trng.choice(TRANSFORMS[fam], size=transforms_per_task, replace=False):
-                t = make_pair(src, str(tr), root, trng)
-                validate_task(t, root, use_ocr=use_ocr)
-                out.append(t)
+                out.append(make_pair(src, str(tr), root, trng))  # validated by the caller
         log(f"[metamorphic] {fam}: {len(picked)} tasks x {transforms_per_task} transforms")
     return out

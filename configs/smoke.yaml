@@ -1,0 +1,12 @@
+# Small configuration for a fast end-to-end smoke run (~3 minutes).
+benchmark_version: vs-bench-1.0
+seed: 42
+output_dir: data/smoke_benchmark
+base:
+  per_family: {bar: 8, line: 8, flowchart: 8}
+  difficulty_mix: {easy: 0.3, medium: 0.45, hard: 0.25}
+abstention: {per_family: 4}
+perturbation: {per_family: 2, ops: [blur, noise, low_resolution, label_degradation, contrast, rotation, clutter]}
+metamorphic: {per_family: 3, transforms_per_task: 2}
+defects: {per_type: 5}
+validation: {use_ocr: true}

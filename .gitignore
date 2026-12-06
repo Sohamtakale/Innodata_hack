@@ -9,3 +9,5 @@ jobs/
 *.egg-info/
 .DS_Store
 .streamlit/secrets.toml
+data/smoke_benchmark/
+data/results_mock/

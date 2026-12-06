@@ -1,0 +1,13 @@
+# Model registry. API keys are read from environment variables (see .env.example), never from files.
+# rpm = client-side request-per-minute cap (set it to your account's rate limit).
+models:
+  - provider: gemini
+    model_id: gemini-2.5-flash
+    api_key_env: GEMINI_API_KEY
+    rpm: 10
+    params: {max_output_tokens: 2048}
+  - provider: groq
+    model_id: meta-llama/llama-4-scout-17b-16e-instruct
+    api_key_env: GROQ_API_KEY
+    rpm: 25
+    params: {max_output_tokens: 1024, json_mode: true}

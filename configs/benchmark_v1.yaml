@@ -1,0 +1,25 @@
+# VisionStress benchmark configuration (versioned; every run stores a copy of the config it used)
+benchmark_version: vs-bench-1.0
+seed: 42
+output_dir: data/benchmark_v1
+
+base:
+  per_family: {bar: 100, line: 100, flowchart: 100}
+  difficulty_mix: {easy: 0.3, medium: 0.45, hard: 0.25}
+
+abstention:
+  per_family: 20            # -> 20 unanswerable + 20 answerable controls per family
+
+perturbation:
+  per_family: 10            # tasks per family; each gets all 7 perturbations
+  ops: [blur, noise, low_resolution, label_degradation, contrast, rotation, clutter]
+
+metamorphic:
+  per_family: 12
+  transforms_per_task: 2
+
+defects:
+  per_type: 25              # planted defects per defect type
+
+validation:
+  use_ocr: true

@@ -22,7 +22,8 @@ from .injectors import DEFECT_TYPES, applicable, inject
 
 
 def run_defect_experiment(valid_tasks: list[Task], all_clean_tasks: list[Task], root: Path, seed: int,
-                          per_type: int = 20, use_ocr: bool = True, log=print) -> tuple[list[Task], dict]:
+                          per_type: int = 20, use_ocr: bool = True, log=print,
+                          validate_fn=None) -> tuple[list[Task], dict]:
     corrupted: list[Task] = []
     for d in DEFECT_TYPES:
         pool = [t for t in valid_tasks if applicable(d, t)]
@@ -43,8 +44,11 @@ def run_defect_experiment(valid_tasks: list[Task], all_clean_tasks: list[Task], 
         log(f"[defects] {d}: injected {len(picked)}")
 
     t0 = time.perf_counter()
-    for t in corrupted:
-        validate_task(t, root, use_ocr=use_ocr)
+    if validate_fn is not None:
+        corrupted = validate_fn(corrupted)
+    else:
+        for t in corrupted:
+            validate_task(t, root, use_ocr=use_ocr)
     val_secs = time.perf_counter() - t0
 
     # ---------------- metrics
