@@ -52,6 +52,20 @@ def test_oracle_scores_one_and_nop_scores_zero(packages, tmp_path):
         assert _run_feature_tests(d, {"status": "NOT_ANSWERED"}, tmp_path) == 0.0
 
 
+def test_mutation_harness_accepts_oracle_with_relative_paths(packages, tmp_path, monkeypatch):
+    """Regression: the CLI passes package paths relative to the repo root; the harness must resolve them
+    (a broken harness would make every mutant look 'killed' and the oracle look rejected)."""
+    import os
+
+    from visionstress.harbor_export.mutation import run_answer_mutation
+
+    pkgs, _ = packages
+    monkeypatch.chdir(pkgs[0].parent)
+    res = run_answer_mutation([Path(os.path.relpath(pkgs[0]))], {}, log=lambda *a: None)
+    assert res["accepted"] == res["equivalent_mutants_and_oracle"] > 0
+    assert res["killed"] == res["non_equivalent_mutants"] > 0
+
+
 def test_harbor_lint_if_installed(packages):
     lint = pytest.importorskip("harbor.lint.task")
     pkgs, _ = packages

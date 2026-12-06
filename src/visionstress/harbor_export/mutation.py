@@ -80,6 +80,7 @@ def answer_mutants(exp: dict, labels: list[str]) -> list[tuple[str, object, bool
 
 
 def _run_feature_tests(pkg: Path, submission, work: Path) -> float:
+    pkg, work = Path(pkg).resolve(), Path(work).resolve()
     ans_path = work / "answer.json"
     logs = work / "logs"
     if logs.exists():
@@ -90,9 +91,15 @@ def _run_feature_tests(pkg: Path, submission, work: Path) -> float:
     if submission != "__MISSING__":
         ans_path.write_text(submission if isinstance(submission, str) else json.dumps(submission))
     env = {**os.environ, "VS_ANSWER_PATH": str(ans_path), "VS_LOGS_DIR": str(logs)}
-    subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-q", "--rootdir", str(pkg / "tests"),
-                    "--ctrf", str(logs / "ctrf_fail_to_pass.json"), str(pkg / "tests" / "test_answer.py")],
-                   env=env, capture_output=True, text=True, cwd=pkg / "tests")
+    out = subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-q", "--rootdir",
+                          str(pkg / "tests"), "--ctrf", str(logs / "ctrf_fail_to_pass.json"),
+                          str(pkg / "tests" / "test_answer.py")],
+                         env=env, capture_output=True, text=True, cwd=pkg / "tests")
+    # pytest exit codes 0 (all passed) and 1 (some failed) are legitimate outcomes; anything else
+    # (usage error, no tests collected, internal error) means the harness itself is broken.
+    if out.returncode not in (0, 1):
+        raise RuntimeError(f"feature tests did not run for {pkg.name} (pytest exit {out.returncode}):\n"
+                           f"{out.stdout[-800:]}{out.stderr[-800:]}")
     # regression tests are exercised separately (repository mutants); here they are taken as passing
     p2p = json.loads((pkg / "tests" / "pass_to_pass.json").read_text())
     (logs / "ctrf_pass_to_pass.json").write_text(json.dumps(
