@@ -167,15 +167,7 @@ There is no LLM judge. The normaliser handles:
 - list formats (JSON arrays, `A -> B`, `A, B`, `Mar-Apr`)
 - yes/no/true/false
 
-Every failure is assigned a category:
-
-- `numerical_extraction_error`
-- `axis_scale_misunderstanding` (answer off by ×10, ×100 or ×2)
-- `percentage_calculation_error`, `sign_error`
-- `trend_misinterpretation`, `series_confusion`
-- `flowchart_path_error`, `decision_branch_error`, `node_connectivity_error`
-- `hallucinated_answer`, `incorrect_abstention`
-- `format_error`
+Every failure is assigned one of 16 categories: `numerical_extraction_error`, `axis_scale_misunderstanding`, `percentage_calculation_error`, `sign_error`, `arithmetic_error`, `incorrect_comparison`, `ranking_error`, `trend_misinterpretation`, `series_confusion`, `flowchart_path_error`, `decision_branch_error`, `node_connectivity_error`, `structural_counting_error`, `hallucinated_answer`, `incorrect_abstention`, `format_error` (+ `other_error`).
 
 ### 3.9 Statistics
 
