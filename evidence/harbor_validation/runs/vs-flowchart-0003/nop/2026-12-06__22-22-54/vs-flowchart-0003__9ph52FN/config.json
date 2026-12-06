@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "harbor_tasks/vs-flowchart-0003"
+    },
+    "trial_name": "vs-flowchart-0003__9ph52FN",
+    "trials_dir": "evidence/harbor_validation/runs/vs-flowchart-0003/nop/2026-12-06__22-22-54",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "9cbcbbba-1c69-43d0-8e9e-88fb694eaa0f"
+}

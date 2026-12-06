@@ -1,0 +1,38 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+____________________ test_answer_file_is_valid_json_object _____________________
+
+submitted = {'status': 'NOT_ANSWERED'}
+
+>   ???
+E   AssertionError: assert {'status'} >= {'answer', 'status'}
+E     
+E     Extra items in the right set:
+E     'answer'
+
+/Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-line-0002/tests/test_answer.py:28: AssertionError
+______________________ test_status_matches_answerability _______________________
+
+submitted = {'status': 'NOT_ANSWERED'}
+
+>   ???
+E   AssertionError: assert 'NOT_ANSWERED' == 'ANSWERED'
+E     
+E     - ANSWERED
+E     + NOT_ANSWERED
+E     ? ++++
+
+/Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-line-0002/tests/test_answer.py:33: AssertionError
+_________________________ test_answer_value_is_correct _________________________
+
+submitted = {'status': 'NOT_ANSWERED'}
+
+>   ???
+E   KeyError: 'answer'
+
+/Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-line-0002/tests/test_answer.py:40: KeyError
+=========================== short test summary info ============================
+FAILED test_answer.py::test_answer_file_is_valid_json_object - AssertionError...
+FAILED test_answer.py::test_status_matches_answerability - AssertionError: as...
+FAILED test_answer.py::test_answer_value_is_correct - KeyError: 'answer'
+3 failed in 0.01s

@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-06__22-16-33",
+    "jobs_dir": "evidence/harbor_validation/runs/vs-bar-0001/nop",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "harbor_tasks/vs-bar-0001"
+        }
+    ]
+}

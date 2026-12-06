@@ -1,0 +1,4 @@
+regression tests against /app/click
+pass_to_pass exit code: 0
+fail_to_pass exit code: 1
+{"reward": 0.0, "fail_to_pass_passed": 0, "fail_to_pass_total": 3, "pass_to_pass_failed": 0, "pass_to_pass_total": 961, "pass_to_pass_failed_examples": []}

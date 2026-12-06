@@ -1,0 +1,36 @@
+{
+ "run_id": "run-20261206T194311Z",
+ "mode": "offline (cached responses only)",
+ "benchmark_version": "vs-bench-1.0",
+ "prompt_version": "prompt-1.0",
+ "scoring_version": "score-1.0",
+ "generator_version": "gen-1.0",
+ "models": [
+  {
+   "provider": "gemini",
+   "model_id": "gemini-3.5-flash",
+   "max_output_tokens": 8192
+  },
+  {
+   "provider": "groq",
+   "model_id": "qwen/qwen3.8-27b",
+   "max_output_tokens": 1024,
+   "json_mode": true
+  }
+ ],
+ "n_tasks": 702,
+ "n_records": 1568,
+ "sources": {
+  "cache": 80,
+  "missing": 1488
+ },
+ "outcomes": {
+  "correct": 74,
+  "missing": 1488,
+  "correct_abstention": 1,
+  "hallucination": 5
+ },
+ "timestamp": "2026-12-06T19:43:11+00:00",
+ "cache_file": "data/cache/responses.jsonl",
+ "cached_responses": 81
+}

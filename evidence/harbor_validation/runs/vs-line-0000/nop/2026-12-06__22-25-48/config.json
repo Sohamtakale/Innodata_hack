@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "evidence/harbor_validation/runs/vs-line-0000/nop",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "harbor_tasks/vs-line-0000"
+        }
+    ]
+}

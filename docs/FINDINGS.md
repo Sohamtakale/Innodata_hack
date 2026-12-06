@@ -55,14 +55,34 @@ All of these were internally consistent, so no validator layer could flag them. 
 ## 3. Model behaviour
 
 <!-- MODEL-FINDINGS:START -->
-*Pending the live evaluation run.* The live run needs `GEMINI_API_KEY` and `GROQ_API_KEY` in `.env`: `vstress eval --online && vstress report`. This section will be written from `data/results/metrics.json` and the failure catalogue, covering:
+> **Preliminary sample.** The full run (784 prompts per model) was cut short when both free-tier API keys reached their daily quotas. Everything below comes from the **80 real model responses** in `data/cache/responses.jsonl`: Qwen 58, Gemini 22. Each one can be re-scored offline with `vstress eval --offline`. The sample sizes are small and the confidence intervals are wide. The full run will replace this section once quota allows.
 
-- accuracy by format and category with Wilson CIs;
-- the paired Gemini vs Qwen comparison (McNemar);
-- robustness retention per perturbation on matched pairs;
-- hallucination rate on unanswerable tasks, condition A vs condition B;
-- metamorphic consistency, consistent-and-correct vs consistent-but-wrong;
-- the dominant failure categories with concrete examples.
+**Finding 6. On the answerable tasks scored so far, both models were correct on every one.**
+
+| Model | Answerable tasks scored | Correct | 95% Wilson CI |
+|---|---|---|---|
+| Gemini `gemini-3.5-flash` | 22 (all bar) | 22 | 85.1–100% |
+| Qwen `qwen/qwen3.8-27b` | 51 (45 bar, 3 line, 3 flowchart) | 51 | 93.0–100% |
+
+- Both models answered the same 22 bar tasks, and both got all 22 right. The paired comparison is therefore uninformative: McNemar p = 1.0, no discordant pairs.
+- Bar-chart reading worked whether value labels were shown or not. It also covered difference, percentage-change and ranking questions.
+- No answerable task was refused (false abstention 0/51 for Qwen and 0/22 for Gemini).
+- With these sample sizes the result is an *upper bound*. It does not yet show where the models fail on line charts, flowcharts, perturbations or metamorphic variants.
+
+**Finding 7. Qwen made up answers to unanswerable questions, even when it was allowed to abstain.**
+
+| Condition | Unanswerable prompts | Hallucinated answer | Correct abstention |
+|---|---|---|---|
+| A (CANNOT_DETERMINE offered) | 3 | 2 | 1 |
+| B (no abstention option) | 3 | 3 | 0 |
+
+Concrete failures, all classified `hallucinated_answer`:
+
+- `flowchart-abst-000-u`. The question asks about information the flowchart does not contain. Qwen answered "Verify Recovery", a real node label, under **both** conditions.
+- `line-abst-000-u`. The question asks for a value the chart does not show. Qwen answered 23 under condition A and 24 under condition B.
+- `bar-abst-000-u`, condition B. Qwen answered 0 for a hidden value.
+
+This is the failure the abstention design is built to expose. Qwen gives a plausible answer taken from the image even when "cannot determine" is offered. With n = 3 per condition, though, it is a signal, not a measured rate (hallucination under A: 2/3, CI 20.8–93.9%). Gemini has no abstention responses in the sample yet.
 <!-- MODEL-FINDINGS:END -->
 
 ## 4. Threats to validity

@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "harbor_tasks/vs-bar-0001"
+    },
+    "trial_name": "vs-bar-0001__nUg4uT6",
+    "trials_dir": "evidence/harbor_validation/runs/vs-bar-0001/nop/2026-12-06__22-16-33",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "e8a43627-007b-4aba-b831-a8285260a9b8"
+}

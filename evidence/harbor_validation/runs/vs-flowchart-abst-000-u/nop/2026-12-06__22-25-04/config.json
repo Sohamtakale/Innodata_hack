@@ -1,0 +1,13 @@
+{
+    "jobs_dir": "evidence/harbor_validation/runs/vs-flowchart-abst-000-u/nop",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "harbor_tasks/vs-flowchart-abst-000-u"
+        }
+    ]
+}

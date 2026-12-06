@@ -64,7 +64,7 @@ Existing chart QA datasets give a single accuracy figure, rely on hand-written a
 | Models | Google **Gemini** (`gemini-3.5-flash`) · **Groq** (`qwen/qwen3.8-27b`) |
 | Scoring | deterministic normalisation and tolerances, with no LLM judge; 16 failure categories |
 | Statistics | Wilson 95% CIs · exact McNemar · paired bootstrap |
-| Harbor | 21 packages · `harbor lint --select ALL` clean · oracle 1.0 / nop 0.0 in the local test harness (`harbor run` matrix: `make harbor-validate`) · mutation score 1.00 (143/143) |
+| Harbor | 21 packages · `harbor lint --select ALL` clean · real `harbor run` matrix: oracle 1.0 / nop 0.0 on all 21 (42/42 runs as expected) · mutation score 1.00 (143/143) |
 | Interfaces | `vstress` CLI (built on pinned click) · Streamlit dashboard · Markdown/JSON reports |
 
 ## 3. Architecture
@@ -347,7 +347,14 @@ Commands: `make harbor-lint`, `make harbor-validate` (Docker), `vstress mutate`.
 ### 11.3 Model evaluation
 
 <!-- MODEL-RESULTS:START -->
-The model evaluation (Gemini `gemini-3.5-flash` and Groq `qwen/qwen3.8-27b`) covers 783 prompts per model: 299 base, 120 abstention tasks under both conditions A and B, 71 metamorphic and 173 perturbed tasks. Run it with `vstress eval --online` and then `vstress report`. The tables (accuracy by format and category with Wilson CIs, robustness retention with McNemar tests, abstention under A vs B, metamorphic consistency, failure taxonomy and latency) are written to `data/reports/report.md` and shown in the dashboard. Findings are summarised in [docs/FINDINGS.md](docs/FINDINGS.md).
+**Preliminary results (partial run).** The evaluation is designed for 784 prompts per model: 299 base, 120 abstention tasks under conditions A and B, 71 metamorphic and 173 perturbed. The live run was stopped early by the free-tier daily quotas on both API keys, so the numbers below come from the **80 real responses collected so far** (Qwen 58, Gemini 22). They are committed in the response cache and can be re-scored offline.
+
+| Model | Answerable accuracy | Unanswerable (A / B) |
+|---|---|---|
+| Gemini `gemini-3.5-flash` | 22/22 bar tasks (CI 85–100%) | not yet sampled |
+| Qwen `qwen/qwen3.8-27b` | 51/51 (bar 45, line 3, flowchart 3; CI 93–100%) | hallucinated 2/3 with CANNOT_DETERMINE offered, 3/3 without |
+
+The early signal is that answerable chart reading looks strong, while Qwen tends to invent a plausible value or node label when the answer is not in the image. The samples are small, so see [docs/FINDINGS.md](docs/FINDINGS.md) for the caveats. To complete the run: `vstress eval --online && vstress report`. Cached responses are reused and only the missing prompts are sent.
 <!-- MODEL-RESULTS:END -->
 
 ## 12. Reproducibility
@@ -399,7 +406,7 @@ docs/               TECHNICAL.md · FINDINGS.md · REUSE.md · DEMO_SCRIPT.md
 | Model responses (raw) | `data/cache/responses.jsonl`, `data/results/eval_records.jsonl` |
 | Metrics and failure catalogue | `data/results/metrics.json`, `data/results/failures.jsonl`, `data/reports/report.md` |
 | Harbor lint clean | `evidence/harbor_validation/lint.json` |
-| Harbor nop/oracle matrix | `evidence/harbor_validation/summary.json` (after `make harbor-validate`) |
+| Harbor nop/oracle matrix | `evidence/harbor_validation/summary.json` (42/42 runs as expected) |
 | Mutation testing | `evidence/mutation_results.json` |
 | Manual visual review (kept separate from automated detection) | `evidence/MANUAL_REVIEW.md` |
 | Unit/integration tests | `tests/` (`make test`) |

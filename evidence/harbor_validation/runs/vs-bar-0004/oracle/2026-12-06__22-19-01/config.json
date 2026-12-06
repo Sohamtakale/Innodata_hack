@@ -1,0 +1,9 @@
+{
+    "job_name": "2026-12-06__22-19-01",
+    "jobs_dir": "evidence/harbor_validation/runs/vs-bar-0004/oracle",
+    "tasks": [
+        {
+            "path": "harbor_tasks/vs-bar-0004"
+        }
+    ]
+}

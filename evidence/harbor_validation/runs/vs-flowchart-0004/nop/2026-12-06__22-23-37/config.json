@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-06__22-23-37",
+    "jobs_dir": "evidence/harbor_validation/runs/vs-flowchart-0004/nop",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "harbor_tasks/vs-flowchart-0004"
+        }
+    ]
+}

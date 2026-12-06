@@ -1,0 +1,8 @@
+{
+    "jobs_dir": "evidence/harbor_validation/runs/vs-line-abst-000-u/oracle",
+    "tasks": [
+        {
+            "path": "harbor_tasks/vs-line-abst-000-u"
+        }
+    ]
+}

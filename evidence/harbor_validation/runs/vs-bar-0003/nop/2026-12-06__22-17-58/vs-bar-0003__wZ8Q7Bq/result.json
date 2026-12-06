@@ -1,0 +1,120 @@
+{
+    "id": "2d90933d-e26c-4373-b434-82bce137430f",
+    "task_name": "visionstress/vs-bar-0003",
+    "trial_name": "vs-bar-0003__wZ8Q7Bq",
+    "trial_uri": "file:///Users/soham/Desktop/INNODATA/visionstress/evidence/harbor_validation/runs/vs-bar-0003/nop/2026-12-06__22-17-58/vs-bar-0003__wZ8Q7Bq",
+    "task_id": {
+        "path": "harbor_tasks/vs-bar-0003"
+    },
+    "source": null,
+    "task_checksum": "e4ec62d8f07230685ca5fe1011a164494e417025b9a4a91c1eafef312a31fa1c",
+    "config": {
+        "task": {
+            "path": "harbor_tasks/vs-bar-0003",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "vs-bar-0003__wZ8Q7Bq",
+        "trials_dir": "evidence/harbor_validation/runs/vs-bar-0003/nop/2026-12-06__22-17-58",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "cd8c8a55-af6c-4c38-8b33-7cafb152cef8",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-06T16:47:58.641058Z",
+    "finished_at": "2026-12-06T16:48:12.460332Z",
+    "environment_setup": {
+        "started_at": "2026-12-06T16:47:58.739822Z",
+        "finished_at": "2026-12-06T16:48:01.275614Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-06T16:48:01.275699Z",
+        "finished_at": "2026-12-06T16:48:01.275768Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-06T16:48:01.275891Z",
+        "finished_at": "2026-12-06T16:48:01.276769Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-06T16:48:05.186507Z",
+        "finished_at": "2026-12-06T16:48:12.460311Z"
+    },
+    "step_results": null
+}

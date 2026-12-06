@@ -1,0 +1,69 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "1.0.0",
+    "reportId": "f3c55414-5e5d-465e-8e8c-8aee5240ba6a",
+    "timestamp": "2026-12-06T17:00:00.026019+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "9.0.2"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "flaky": 0,
+            "suites": 1,
+            "start": 1796576400022,
+            "stop": 1796576400025,
+            "duration": 3
+        },
+        "environment": {
+            "osPlatform": "linux",
+            "osRelease": "7.0.12-linuxkit",
+            "osVersion": "#1 SMP PREEMPT Fri Aug 14 16:27:59 UTC 2026"
+        },
+        "tests": [
+            {
+                "name": "test_answer.py::test_answer_file_is_valid_json_object",
+                "status": "passed",
+                "duration": 0,
+                "start": 1796576400025,
+                "stop": 1796576400025,
+                "suite": [
+                    "test_answer.py"
+                ],
+                "retries": 0,
+                "filePath": "../Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-line-0006/tests/test_answer.py"
+            },
+            {
+                "name": "test_answer.py::test_status_matches_answerability",
+                "status": "passed",
+                "duration": 0,
+                "start": 1796576400025,
+                "stop": 1796576400025,
+                "suite": [
+                    "test_answer.py"
+                ],
+                "retries": 0,
+                "filePath": "../Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-line-0006/tests/test_answer.py"
+            },
+            {
+                "name": "test_answer.py::test_answer_value_is_correct",
+                "status": "passed",
+                "duration": 0,
+                "start": 1796576400025,
+                "stop": 1796576400025,
+                "suite": [
+                    "test_answer.py"
+                ],
+                "retries": 0,
+                "filePath": "../Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-line-0006/tests/test_answer.py"
+            }
+        ]
+    }
+}

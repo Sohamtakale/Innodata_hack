@@ -1,0 +1,78 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "1.0.0",
+    "reportId": "76ca6445-fd47-45db-bc64-1bb91dd5aecf",
+    "timestamp": "2026-12-06T16:49:33.357174+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "9.0.2"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 0,
+            "failed": 3,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "flaky": 0,
+            "suites": 1,
+            "start": 1796575773350,
+            "stop": 1796575773357,
+            "duration": 7
+        },
+        "environment": {
+            "osPlatform": "linux",
+            "osRelease": "7.0.12-linuxkit",
+            "osVersion": "#1 SMP PREEMPT Fri Aug 14 16:27:59 UTC 2026"
+        },
+        "tests": [
+            {
+                "name": "test_answer.py::test_answer_file_is_valid_json_object",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 0,
+                "start": 1796575773352,
+                "stop": 1796575773355,
+                "suite": [
+                    "test_answer.py"
+                ],
+                "retries": 0,
+                "filePath": "../Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-bar-0005/tests/test_answer.py",
+                "trace": "submitted = {'status': 'NOT_ANSWERED'}\n\n>   ???\nE   AssertionError: assert {'status'} >= {'answer', 'status'}\nE     \nE     Extra items in the right set:\nE     'answer'\n\n/Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-bar-0005/tests/test_answer.py:28: AssertionError",
+                "message": "AssertionError: assert {'status'} >= {'answer', 'status'}\n  \n  Extra items in the right set:\n  'answer'"
+            },
+            {
+                "name": "test_answer.py::test_status_matches_answerability",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 0,
+                "start": 1796575773355,
+                "stop": 1796575773356,
+                "suite": [
+                    "test_answer.py"
+                ],
+                "retries": 0,
+                "filePath": "../Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-bar-0005/tests/test_answer.py",
+                "trace": "submitted = {'status': 'NOT_ANSWERED'}\n\n>   ???\nE   AssertionError: assert 'NOT_ANSWERED' == 'ANSWERED'\nE     \nE     - ANSWERED\nE     + NOT_ANSWERED\nE     ? ++++\n\n/Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-bar-0005/tests/test_answer.py:33: AssertionError",
+                "message": "AssertionError: assert 'NOT_ANSWERED' == 'ANSWERED'\n  \n  - ANSWERED\n  + NOT_ANSWERED\n  ? ++++"
+            },
+            {
+                "name": "test_answer.py::test_answer_value_is_correct",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 0,
+                "start": 1796575773356,
+                "stop": 1796575773357,
+                "suite": [
+                    "test_answer.py"
+                ],
+                "retries": 0,
+                "filePath": "../Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-bar-0005/tests/test_answer.py",
+                "trace": "submitted = {'status': 'NOT_ANSWERED'}\n\n>   ???\nE   KeyError: 'answer'\n\n/Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-bar-0005/tests/test_answer.py:40: KeyError",
+                "message": "KeyError: 'answer'"
+            }
+        ]
+    }
+}

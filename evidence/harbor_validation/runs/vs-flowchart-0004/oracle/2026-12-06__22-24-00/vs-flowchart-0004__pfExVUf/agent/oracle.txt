@@ -1,0 +1,1 @@
+wrote /app/answer.json: {"answer": ["Offer Accepted", "Verify Work Permit", "Create Accounts", "Assign Laptop", "Assign Mentor", "Complete Training", "Training passed?", "Start Postponed"], "status": "ANSWERED"}

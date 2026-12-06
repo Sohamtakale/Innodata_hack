@@ -1,0 +1,69 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "1.0.0",
+    "reportId": "0b5e564d-6545-4511-991b-f227ef07e7fa",
+    "timestamp": "2026-12-06T16:51:19.002921+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "9.0.2"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "flaky": 0,
+            "suites": 1,
+            "start": 1796575878999,
+            "stop": 1796575879002,
+            "duration": 3
+        },
+        "environment": {
+            "osPlatform": "linux",
+            "osRelease": "7.0.12-linuxkit",
+            "osVersion": "#1 SMP PREEMPT Fri Aug 14 16:27:59 UTC 2026"
+        },
+        "tests": [
+            {
+                "name": "test_answer.py::test_answer_file_is_valid_json_object",
+                "status": "passed",
+                "duration": 0,
+                "start": 1796575879001,
+                "stop": 1796575879002,
+                "suite": [
+                    "test_answer.py"
+                ],
+                "retries": 0,
+                "filePath": "../Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-flowchart-0000/tests/test_answer.py"
+            },
+            {
+                "name": "test_answer.py::test_status_matches_answerability",
+                "status": "passed",
+                "duration": 0,
+                "start": 1796575879002,
+                "stop": 1796575879002,
+                "suite": [
+                    "test_answer.py"
+                ],
+                "retries": 0,
+                "filePath": "../Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-flowchart-0000/tests/test_answer.py"
+            },
+            {
+                "name": "test_answer.py::test_answer_value_is_correct",
+                "status": "passed",
+                "duration": 0,
+                "start": 1796575879002,
+                "stop": 1796575879002,
+                "suite": [
+                    "test_answer.py"
+                ],
+                "retries": 0,
+                "filePath": "../Users/soham/Desktop/INNODATA/visionstress/harbor_tasks/vs-flowchart-0000/tests/test_answer.py"
+            }
+        ]
+    }
+}

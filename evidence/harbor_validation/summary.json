@@ -1,0 +1,303 @@
+{
+ "tasks": 21,
+ "runs": 42,
+ "as_expected": 42,
+ "null_rewards": 0,
+ "lint_findings": [],
+ "rows": [
+  {
+   "task": "vs-bar-0000",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-0000",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-0001",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-0001",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-0002",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-0002",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-0003",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-0003",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-0004",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-0004",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-0005",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-0005",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-abst-000-u",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-bar-abst-000-u",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-0000",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-0000",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-0001",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-0001",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-0002",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-0002",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-0003",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-0003",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-0004",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-0004",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-0005",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-0005",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-abst-000-u",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-flowchart-abst-000-u",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-0000",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-0000",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-0001",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-0001",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-0002",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-0002",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-0003",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-0003",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-0005",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-0005",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-0006",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-0006",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-abst-000-u",
+   "agent": "nop",
+   "reward": 0.0,
+   "expected": 0.0,
+   "ok": true
+  },
+  {
+   "task": "vs-line-abst-000-u",
+   "agent": "oracle",
+   "reward": 1.0,
+   "expected": 1.0,
+   "ok": true
+  }
+ ]
+}
