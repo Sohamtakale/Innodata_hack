@@ -29,7 +29,7 @@ FLOW_ATTRIBUTES = [
 
 
 def _noun(spec):
-    return spec["y_label"].split(" (")[0].lower()
+    return spec.get("measure") or spec["y_label"].split(" (")[0].lower()
 
 
 def _task(tid, family, cat, q, ans, at, spec, qspec, refs, answerability, img, arts, tol, seed, ropts, pair):

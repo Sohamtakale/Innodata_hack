@@ -27,12 +27,16 @@ def make_flow_spec(rng: np.random.Generator, difficulty: str = "medium") -> dict
     dom = FLOW_DOMAINS[rng.integers(len(FLOW_DOMAINS))]
     n_steps = int({"easy": rng.integers(3, 5), "medium": rng.integers(4, 7), "hard": rng.integers(6, 9)}[difficulty])
     n_dec = int({"easy": 1, "medium": rng.integers(1, 3), "hard": rng.integers(2, 4)}[difficulty])
-    steps = list(rng.choice(dom["steps"], size=n_steps, replace=False))
-    # keep the natural process order of the domain
-    steps.sort(key=dom["steps"].index)
     dec_idx = sorted(rng.choice(len(dom["decisions"]), size=n_dec, replace=False).tolist())
-    decisions = [dom["decisions"][i][0] for i in dec_idx]
-    side_for = {dom["decisions"][i][0]: dom["decisions"][i][1] for i in dec_idx}
+    chosen = [dom["decisions"][i] for i in dec_idx]
+    side_for = {q: side for q, side, _ in chosen}
+    after = {anchor: q for q, _, anchor in chosen}
+    # every decision's anchor step is part of the main flow; the remaining steps are sampled
+    anchors = list(after)
+    rest = [s for s in dom["steps"] if s not in after]
+    n_extra = max(0, n_steps - len(anchors))
+    steps = anchors + [str(x) for x in rng.choice(rest, size=min(n_extra, len(rest)), replace=False)]
+    steps.sort(key=dom["steps"].index)  # keep the natural process order of the domain
     ends = list(dom["ends"])
 
     nodes: list[dict] = []
@@ -44,15 +48,11 @@ def make_flow_spec(rng: np.random.Generator, difficulty: str = "medium") -> dict
         return nid
 
     start = add(dom["start"], "start")
-    # positions (after which main step) each decision is inserted
-    slots = sorted(rng.choice(np.arange(1, n_steps + 1), size=n_dec, replace=False).tolist())
     main: list[tuple[str, str]] = []  # (node_id, kind)
-    di = 0
-    for i, s in enumerate(steps, start=1):
+    for s in steps:
         main.append((add(s, "process"), "process"))
-        while di < len(slots) and slots[di] == i:
-            main.append((add(decisions[di], "decision"), "decision"))
-            di += 1
+        if s in after:  # the decision directly follows the step that produces its information
+            main.append((add(after[s], "decision"), "decision"))
     success_end = add(ends[0], "end")
     main.append((success_end, "end"))
 

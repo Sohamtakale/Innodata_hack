@@ -64,7 +64,7 @@ def _qa(category, question, answer, answer_type, qspec, refs, tol=None):
 
 
 def _ylabel_noun(spec: dict) -> str:
-    return spec["y_label"].split(" (")[0].lower()
+    return spec.get("measure") or spec["y_label"].split(" (")[0].lower()
 
 
 # --------------------------------------------------------------------------- bar
@@ -108,11 +108,11 @@ def bar_questions(spec: dict, rng: np.random.Generator) -> dict[str, list[dict]]
     if spec["x_label"] == "Month":
         i = int(rng.integers(0, len(cats) - 1))
         a, b = cats[i], cats[i + 1]
-        q = (f"What was the percentage change in {_ylabel_noun(spec)} from {a} to {b}? "
+        q = (f"What was the percentage change in the {_ylabel_noun(spec)} from {a} to {b}? "
              "Answer as a percentage rounded to one decimal place (negative for a decrease).")
     else:
         a, b = (str(x) for x in rng.choice(cats, size=2, replace=False))
-        q = (f"By what percentage does the {_ylabel_noun(spec)} of {b} differ from that of {a}? "
+        q = (f"By what percentage does the {_ylabel_noun(spec)} for {b} differ from that for {a}? "
              f"Compute (({b} - {a}) / {a}) x 100 and round to one decimal place.")
     out["percentage_change"].append(_qa(
         "percentage_change", q, pct_change(vmap[a], vmap[b]), A_NUMBER, {"kind": "bar_pct", "a": a, "b": b},
