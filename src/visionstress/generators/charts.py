@@ -116,7 +116,7 @@ def make_bar_spec(rng: np.random.Generator, difficulty: str = "medium") -> dict:
         cats = dom["categories"][start:start + n]
     else:
         cats = list(rng.choice(dom["categories"], size=n, replace=False))
-    magnitude = int(rng.choice([50, 100, 200, 500, 1000]))
+    magnitude = int(rng.choice(dom["magnitudes"]))
     # distinct values with a minimum gap so ordinal questions stay unambiguous
     for _ in range(200):
         vals = sorted(set(int(v) for v in rng.integers(int(magnitude * 0.15), magnitude, size=n)))
@@ -231,7 +231,7 @@ def make_line_spec(rng: np.random.Generator, difficulty: str = "medium") -> dict
     start = int(rng.integers(0, len(dom["periods"]) - n_periods + 1))
     periods = dom["periods"][start:start + n_periods]
     names = list(rng.choice(dom["series"], size=n_series, replace=False))
-    magnitude = int(rng.choice([40, 80, 120, 300, 600]))
+    magnitude = int(rng.choice(dom["magnitudes"]))
     series = []
     for _ in range(n_series):
         # piecewise trend: pick a regime (rising / falling / mixed) so that trend
@@ -307,7 +307,11 @@ def render_line(spec: dict, out_png: Path, out_manifest: Path, opts: dict | None
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     if len(spec["series"]) > 1:
-        ax.legend(loc=opts.get("legend_loc", "upper left"), frameon=True)
+        # legend outside the plot area so it can never hide data points
+        if opts.get("legend_side", "right") == "right":
+            ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=True)
+        else:
+            ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.06), ncol=len(spec["series"]), frameon=False)
     if spec.get("show_value_labels") and not opts.get("hide_value_labels"):
         s = spec["series"][0]
         dy = spec["y_max"] * (0.025 if opts.get("label_position", "above") == "above" else -0.05)

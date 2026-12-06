@@ -350,7 +350,7 @@ def layer4_visual(task: Task, root: Path, use_ocr: bool = True) -> list[dict]:
     if man:
         out += _region_ocr(img, spec, man, ropts)
     # ---- whole-image OCR for answer leakage
-    out += _ocr_leakage(task, ocr.ocr_image(img_path))
+    out += _ocr_leakage(task, ocr.ocr_image(img_path), root)
     return out
 
 
@@ -389,6 +389,18 @@ def _expected_region_texts(spec: dict, man: dict, ropts: dict) -> list[tuple[str
     return exp
 
 
+def _ink_fraction(img, box, rotate=False, clear=False) -> float:
+    x0, y0, x1, y1 = (int(round(v)) for v in box)
+    h, w = img.shape[:2]
+    crop = img[max(0, y0):min(h, y1), max(0, x0):min(w, x1)]
+    if crop.size == 0:
+        return 0.0
+    if clear:
+        crop = ocr.clear_border_ink(crop)
+    gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
+    return float((gray < 110).mean())
+
+
 def _region_ocr(img, spec, man, ropts) -> list[dict]:
     import difflib
 
@@ -400,6 +412,9 @@ def _region_ocr(img, spec, man, ropts) -> list[dict]:
                               whitelist="0123456789.-" if numeric else None, clear_border=(role == "node"))
         got = " ".join(t.text for t in toks).strip()
         conf = float(np.mean([t.conf for t in toks])) if toks else 0.0
+        if _ink_fraction(img, box, rotate=role == "ylabel", clear=(role == "node")) < 0.004:
+            hard.append(f"{role}: expected {expected!r} but the region contains no text pixels")
+            continue
         if numeric:
             try:
                 ok = abs(float(got.replace(",", "")) - float(expected)) < 1e-6
@@ -422,10 +437,6 @@ def _region_ocr(img, spec, man, ropts) -> list[dict]:
     if soft:
         out.append(_f(4, "ocr_text_unconfirmed", FLAG, "; ".join(soft[:6])))
     return out
-
-
-def _word_absent_strict(label: str, toks) -> bool:
-    return all(not ocr.word_found(w, toks, threshold=0.6) for w in label.split())
 
 
 def _hex_bgr(h: str) -> np.ndarray:
@@ -462,17 +473,26 @@ def _pixel_bars(img, spec, man, ropts) -> list[dict]:
 
 def _pixel_lines(img, spec, man, ropts) -> list[dict]:
     out = []
+    all_pts = [(s["name"], _hex_bgr(s["color"]), p) for s in man.get("series", []) for p in s["points"]]
+
+    def has_color(x, y, color, r=4, thr=90):
+        win = img[max(0, y - r):y + r + 1, max(0, x - r):x + r + 1].astype(np.int32)
+        return win.size > 0 and bool((np.abs(win - color).sum(axis=2) < thr).any())
+
     for s in man.get("series", []):
         color = _hex_bgr(s["color"])
         missing = []
         for p in s["points"]:
             x, y = int(round(p["x_px"])), int(round(p["y_px"]))
-            win = img[max(0, y - 4):y + 5, max(0, x - 4):x + 5].astype(np.int32)
-            if win.size == 0 or not (np.abs(win - color).sum(axis=2) < 90).any():
+            if has_color(x, y, color):
+                continue
+            # explained occlusion: another series' marker drawn on top at (almost) the same place
+            covered = any(n != s["name"] and abs(q["x_px"] - p["x_px"]) < 2 and abs(q["y_px"] - p["y_px"]) < 10
+                          and has_color(x, y, c) for n, c, q in all_pts)
+            if not covered:
                 missing.append(p["period"])
         if missing:
-            sev = REJECT if len(missing) >= 2 or len(spec["series"]) == 1 else FLAG
-            out.append(_f(4, "pixel_line_points", sev, f"series {s['name']!r}: no line pixels at {missing}"))
+            out.append(_f(4, "pixel_line_points", REJECT, f"series {s['name']!r}: no line pixels at {missing}"))
     return out
 
 
@@ -507,70 +527,40 @@ def _contains_answer(text: str, answer_strs: list[str]) -> bool:
     return False
 
 
-def _legit_token_counts(task: Task) -> Counter:
-    """Every token the chart is *supposed* to show (from the spec, not from the render)."""
-    spec = task.ground_truth["spec"]
-    ropts = task.ground_truth.get("render_opts") or {}
-    words: list[str] = []
-
-    def add(s):
-        words.extend(w for w in re.split(r"[\s/()]+", str(s)) if w)
-
-    add(spec.get("title", ""))
-    if spec["chart"] in ("bar", "line"):
-        add(spec["x_label"])
-        add(spec["y_label"])
-        ticks = np.arange(spec["y_min"], spec["y_max"] + spec["y_tick_step"] / 2, spec["y_tick_step"])
-        for t in ticks:
-            add(_fmt(t))
-        if spec["chart"] == "bar":
-            if ropts.get("occluded_categories"):
-                add("no data")
-            for c, v in zip(spec["categories"], spec["values"]):
-                add(c)
-                if spec.get("show_value_labels") and c not in ropts.get("occluded_categories", []):
-                    add(_fmt(v))
-        else:
-            for p in spec["periods"]:
-                add(p)
-            if len(spec["series"]) > 1:
-                for s in spec["series"]:
-                    add(s["name"])
-            if spec.get("show_value_labels"):
-                for v in spec["series"][0]["values"]:
-                    add(_fmt(v))
-    else:
-        for n in spec["nodes"]:
-            add(n["label"])
-        for e in spec["edges"]:
-            if e.get("label"):
-                add(e["label"])
-    return Counter(re.sub(r"[^a-z0-9.\-]", "", w.lower()) for w in words)
+def _legit_boxes(task: Task, root: Path) -> list[list[float]]:
+    """Pixel boxes where the render artifact says legitimate (spec-derived) text was drawn."""
+    man_path = root / task.render_artifacts.get("manifest", "")
+    if not man_path.is_file():
+        return []
+    man = json.loads(man_path.read_text())
+    return [t["bbox_px"] for t in man.get("texts", []) if t["role"] not in ("annotation",)]
 
 
-def _ocr_leakage(task: Task, toks) -> list[dict]:
-    """Answer leakage: the answer appears in the pixels more often than the chart legitimately shows it."""
+def _ocr_leakage(task: Task, toks, root: Path | None = None) -> list[dict]:
+    """Answer leakage: the answer is printed somewhere in the image *outside* every region where
+    the chart legitimately shows text (tick labels, value labels, node labels, titles)."""
     if task.expected_answer is None or task.answer_type not in (A_NUMBER, A_LABEL):
         return []
-    if task.answer_type == A_NUMBER and task.task_category not in DERIVED_NUMERIC:
-        return []
-    legit = _legit_token_counts(task)
-    ocr_counts = Counter(re.sub(r"[^a-z0-9.\-]", "", t.text.lower()) for t in toks if t.conf >= 30)
+    boxes = _legit_boxes(task, root) if root else []
+
+    def inside(t) -> bool:
+        cx, cy = (t.box[0] + t.box[2]) / 2, (t.box[1] + t.box[3]) / 2
+        return any(b[0] - 4 <= cx <= b[2] + 4 and b[1] - 4 <= cy <= b[3] + 4 for b in boxes)
+
+    stray = [t for t in toks if t.conf >= 30 and not inside(t)]
+    norm = [re.sub(r"[^a-z0-9.\-]", "", t.text.lower()).strip(".") for t in stray]
     if task.answer_type == A_NUMBER:
         keys = {_fmt(task.expected_answer), f"{float(task.expected_answer):.1f}",
                 _fmt(abs(float(task.expected_answer)))}
-        keys = {k.lower() for k in keys}
-        for k in keys:
-            if ocr_counts.get(k, 0) > legit.get(k, 0):
+        for k in keys:  # '%' and other punctuation are already stripped from OCR tokens
+            if k.lower() in norm:
                 return [_f(4, "ocr_answer_leakage", REJECT, f"answer value {k!r} is printed in the image")]
-            if ocr_counts.get(k + "%", 0) > 0:
-                return [_f(4, "ocr_answer_leakage", REJECT, f"answer value {k}% is printed in the image")]
     else:
         words = [re.sub(r"[^a-z0-9.\-]", "", w.lower()) for w in str(task.expected_answer).split()]
-        words = [w for w in words if len(w) >= 3]
-        if words and all(ocr_counts.get(w, 0) > legit.get(w, 0) for w in words):
+        words = [w for w in words if len(w) >= 2]
+        if words and sum(w in norm for w in words) / len(words) >= 0.66:
             return [_f(4, "ocr_answer_leakage", REJECT,
-                       f"answer {task.expected_answer!r} appears more often than the chart legitimately shows it")]
+                       f"answer {task.expected_answer!r} is printed outside the chart's legitimate text")]
     return []
 
 

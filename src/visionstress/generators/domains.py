@@ -3,6 +3,7 @@
 BAR_DOMAINS = [
     {
         "title": "Revenue by Region",
+        "magnitudes": [200, 500, 1000],
         "x_label": "Region",
         "y_label": "Revenue (USD thousands)",
         "unit": "USD thousands",
@@ -10,6 +11,7 @@ BAR_DOMAINS = [
     },
     {
         "title": "Units Sold by Product",
+        "magnitudes": [100, 200, 500, 1000],
         "x_label": "Product",
         "y_label": "Units sold",
         "unit": "units",
@@ -17,6 +19,7 @@ BAR_DOMAINS = [
     },
     {
         "title": "Support Tickets by Team",
+        "magnitudes": [50, 100, 200],
         "x_label": "Team",
         "y_label": "Tickets",
         "unit": "tickets",
@@ -24,6 +27,7 @@ BAR_DOMAINS = [
     },
     {
         "title": "Monthly Signups",
+        "magnitudes": [200, 500, 1000],
         "x_label": "Month",
         "y_label": "New signups",
         "unit": "signups",
@@ -32,6 +36,7 @@ BAR_DOMAINS = [
     },
     {
         "title": "Headcount by Department",
+        "magnitudes": [50, 100, 200],
         "x_label": "Department",
         "y_label": "Employees",
         "unit": "employees",
@@ -39,6 +44,7 @@ BAR_DOMAINS = [
     },
     {
         "title": "Warehouse Shipments",
+        "magnitudes": [100, 200, 500],
         "x_label": "Warehouse",
         "y_label": "Shipments",
         "unit": "shipments",
@@ -52,6 +58,7 @@ ABSENT_CATEGORY_POOL = ["Nordic", "Zenith", "Quantum", "Legacy", "Orbit", "Summi
 LINE_DOMAINS = [
     {
         "title": "Monthly Active Users",
+        "magnitudes": [80, 120, 300, 600],
         "x_label": "Month",
         "y_label": "Users (thousands)",
         "unit": "thousand users",
@@ -60,6 +67,7 @@ LINE_DOMAINS = [
     },
     {
         "title": "Quarterly Operating Margin",
+        "magnitudes": [30, 50, 80],
         "x_label": "Quarter",
         "y_label": "Margin (%)",
         "unit": "percent",
@@ -68,6 +76,7 @@ LINE_DOMAINS = [
     },
     {
         "title": "Average Response Time",
+        "magnitudes": [200, 400, 800],
         "x_label": "Week",
         "y_label": "Response time (ms)",
         "unit": "ms",
@@ -76,6 +85,7 @@ LINE_DOMAINS = [
     },
     {
         "title": "Annual Energy Consumption",
+        "magnitudes": [40, 80, 120, 300],
         "x_label": "Year",
         "y_label": "Energy (GWh)",
         "unit": "GWh",
