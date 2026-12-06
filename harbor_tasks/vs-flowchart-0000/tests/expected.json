@@ -1,0 +1,8 @@
+{
+ "task_id": "flowchart-0000",
+ "expected_status": "ANSWERED",
+ "expected_answer": "Fix successful?",
+ "answer_type": "label",
+ "tolerance": {},
+ "unit": null
+}

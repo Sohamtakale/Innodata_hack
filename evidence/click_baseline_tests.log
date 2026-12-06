@@ -1,0 +1,9 @@
+# pallets/click baseline test run
+# tag: 8.3.3  commit: c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0  date: 2026-12-06T14:08:17Z
+# python: Python 3.12.16  pytest: pytest 9.0.2
+# note: 'deselected' = click's own stress tests, excluded by click's pyproject addopts (-m 'not stress')
+........................................................................ [ 88%]
+...............s........................................................ [ 93%]
+........................................................................ [ 98%]
+....................                                                     [100%]
+1435 passed, 24 skipped, 30000 deselected, 1 xfailed in 1.90s

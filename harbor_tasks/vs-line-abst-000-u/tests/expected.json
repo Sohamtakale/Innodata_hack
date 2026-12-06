@@ -1,0 +1,8 @@
+{
+ "task_id": "line-abst-000-u",
+ "expected_status": "CANNOT_DETERMINE",
+ "expected_answer": null,
+ "answer_type": "none",
+ "tolerance": {},
+ "unit": "percent"
+}

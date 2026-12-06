@@ -1,0 +1,8 @@
+{
+ "task_id": "bar-0001",
+ "expected_status": "ANSWERED",
+ "expected_answer": "Support",
+ "answer_type": "label",
+ "tolerance": {},
+ "unit": "employees"
+}

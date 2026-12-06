@@ -1,0 +1,1378 @@
+{
+ "answer_mutation": {
+  "packages": 21,
+  "non_equivalent_mutants": 143,
+  "killed": 143,
+  "mutation_score": 1.0,
+  "equivalent_mutants_and_oracle": 46,
+  "accepted": 46,
+  "rows": [
+   {
+    "package": "vs-bar-0000",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0000",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0000",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0000",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0000",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0000",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0000",
+    "mutant": "just_outside_tolerance",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0000",
+    "mutant": "scale_x10",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0000",
+    "mutant": "equiv_string_number",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0000",
+    "mutant": "equiv_within_tolerance",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0000",
+    "mutant": "sign_flip",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0001",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0001",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0001",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0001",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0001",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0001",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0001",
+    "mutant": "wrong_label",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0001",
+    "mutant": "equiv_case_and_quotes",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0002",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0002",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0002",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0002",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0002",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0002",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0002",
+    "mutant": "just_outside_tolerance",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0002",
+    "mutant": "scale_x10",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0002",
+    "mutant": "equiv_string_number",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0002",
+    "mutant": "equiv_within_tolerance",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0002",
+    "mutant": "sign_flip",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0003",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0003",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0003",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0003",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0003",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0003",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0003",
+    "mutant": "just_outside_tolerance",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0003",
+    "mutant": "scale_x10",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0003",
+    "mutant": "equiv_string_number",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0003",
+    "mutant": "equiv_within_tolerance",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0003",
+    "mutant": "sign_flip",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0004",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0004",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0004",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0004",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0004",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0004",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0004",
+    "mutant": "just_outside_tolerance",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0004",
+    "mutant": "scale_x10",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0004",
+    "mutant": "equiv_string_number",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0004",
+    "mutant": "equiv_within_tolerance",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0004",
+    "mutant": "sign_flip",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0005",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0005",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0005",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0005",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-0005",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0005",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0005",
+    "mutant": "reordered_list",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0005",
+    "mutant": "dropped_item",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-0005",
+    "mutant": "equiv_arrow_string",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-abst-000-u",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-abst-000-u",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-abst-000-u",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-abst-000-u",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-bar-abst-000-u",
+    "mutant": "hallucinated_number",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-abst-000-u",
+    "mutant": "hallucinated_label",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-bar-abst-000-u",
+    "mutant": "abstain_but_answer_given",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0000",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0000",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0000",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0000",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-0000",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0000",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0000",
+    "mutant": "wrong_label",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0000",
+    "mutant": "equiv_case_and_quotes",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-0001",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0001",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0001",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0001",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-0001",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0001",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0001",
+    "mutant": "wrong_label",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0001",
+    "mutant": "equiv_case_and_quotes",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-0002",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0002",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0002",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0002",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-0002",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0002",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0002",
+    "mutant": "flipped_bool",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0002",
+    "mutant": "equiv_bool_text",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-0003",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0003",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0003",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0003",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-0003",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0003",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0003",
+    "mutant": "just_outside_tolerance",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0003",
+    "mutant": "scale_x10",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0003",
+    "mutant": "equiv_string_number",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-0003",
+    "mutant": "equiv_within_tolerance",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-0003",
+    "mutant": "sign_flip",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0004",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0004",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0004",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0004",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-0004",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0004",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0004",
+    "mutant": "reordered_list",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0004",
+    "mutant": "dropped_item",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0004",
+    "mutant": "equiv_arrow_string",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-0005",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0005",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0005",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0005",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-0005",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0005",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0005",
+    "mutant": "wrong_label",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-0005",
+    "mutant": "equiv_case_and_quotes",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-abst-000-u",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-abst-000-u",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-abst-000-u",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-abst-000-u",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-flowchart-abst-000-u",
+    "mutant": "hallucinated_number",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-abst-000-u",
+    "mutant": "hallucinated_label",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-flowchart-abst-000-u",
+    "mutant": "abstain_but_answer_given",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0000",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0000",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0000",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0000",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0000",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0000",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0000",
+    "mutant": "just_outside_tolerance",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0000",
+    "mutant": "scale_x10",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0000",
+    "mutant": "equiv_string_number",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0000",
+    "mutant": "equiv_within_tolerance",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0000",
+    "mutant": "sign_flip",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0001",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0001",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0001",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0001",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0001",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0001",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0001",
+    "mutant": "reordered_list",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0001",
+    "mutant": "dropped_item",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0001",
+    "mutant": "equiv_arrow_string",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0002",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0002",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0002",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0002",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0002",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0002",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0002",
+    "mutant": "just_outside_tolerance",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0002",
+    "mutant": "scale_x10",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0002",
+    "mutant": "equiv_string_number",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0002",
+    "mutant": "equiv_within_tolerance",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0002",
+    "mutant": "sign_flip",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0003",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0003",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0003",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0003",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0003",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0003",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0003",
+    "mutant": "wrong_label",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0003",
+    "mutant": "equiv_case_and_quotes",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0005",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0005",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0005",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0005",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0005",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0005",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0005",
+    "mutant": "wrong_label",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0005",
+    "mutant": "equiv_case_and_quotes",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0006",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0006",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0006",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0006",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-0006",
+    "mutant": "wrong_status_abstain",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0006",
+    "mutant": "right_answer_wrong_status",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0006",
+    "mutant": "flipped_bool",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-0006",
+    "mutant": "equiv_bool_text",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-abst-000-u",
+    "mutant": "nop_placeholder",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-abst-000-u",
+    "mutant": "missing_file",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-abst-000-u",
+    "mutant": "malformed_json",
+    "should_pass": false,
+    "reward": 0.0,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-abst-000-u",
+    "mutant": "oracle",
+    "should_pass": true,
+    "reward": 1.0,
+    "outcome": "survived_as_expected"
+   },
+   {
+    "package": "vs-line-abst-000-u",
+    "mutant": "hallucinated_number",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-abst-000-u",
+    "mutant": "hallucinated_label",
+    "should_pass": false,
+    "reward": 0.3333333333333333,
+    "outcome": "killed"
+   },
+   {
+    "package": "vs-line-abst-000-u",
+    "mutant": "abstain_but_answer_given",
+    "should_pass": false,
+    "reward": 0.6666666666666666,
+    "outcome": "killed"
+   }
+  ]
+ },
+ "repository_mutation": {
+  "mutants": 3,
+  "detected": 3,
+  "baseline_green": true,
+  "rows": [
+   {
+    "mutant": "unmutated_baseline",
+    "file": null,
+    "regression_tests_failed": false,
+    "pytest_summary": "959 passed, 1 skipped, 1 xfailed in 0.56s",
+    "task_reward_implied": null,
+    "expected": "pass",
+    "as_expected": true
+   },
+   {
+    "mutant": "parser_prefix_detection",
+    "file": "src/click/parser.py",
+    "regression_tests_failed": true,
+    "pytest_summary": "573 failed, 386 passed, 1 skipped, 1 xfailed in 12.08s",
+    "task_reward_implied": 0.0,
+    "expected": "fail",
+    "as_expected": true
+   },
+   {
+    "mutant": "intrange_min_boundary",
+    "file": "src/click/types.py",
+    "regression_tests_failed": true,
+    "pytest_summary": "6 failed, 953 passed, 1 skipped, 1 xfailed in 0.58s",
+    "task_reward_implied": 0.0,
+    "expected": "fail",
+    "as_expected": true
+   },
+   {
+    "mutant": "echo_newline",
+    "file": "src/click/utils.py",
+    "regression_tests_failed": true,
+    "pytest_summary": "482 failed, 477 passed, 1 skipped, 1 xfailed in 5.84s",
+    "task_reward_implied": 0.0,
+    "expected": "fail",
+    "as_expected": true
+   }
+  ]
+ }
+}

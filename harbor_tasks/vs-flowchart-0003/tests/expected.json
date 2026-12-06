@@ -1,0 +1,10 @@
+{
+ "task_id": "flowchart-0003",
+ "expected_status": "ANSWERED",
+ "expected_answer": 1,
+ "answer_type": "number",
+ "tolerance": {
+  "abs": 0
+ },
+ "unit": null
+}

@@ -1,0 +1,8 @@
+{
+ "task_id": "line-0005",
+ "expected_status": "ANSWERED",
+ "expected_answer": "Q3-23",
+ "answer_type": "label",
+ "tolerance": {},
+ "unit": "percent"
+}

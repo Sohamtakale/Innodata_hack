@@ -1,0 +1,10 @@
+{
+ "task_id": "line-0002",
+ "expected_status": "ANSWERED",
+ "expected_answer": -2,
+ "answer_type": "number",
+ "tolerance": {
+  "abs": 1.0
+ },
+ "unit": "percent"
+}

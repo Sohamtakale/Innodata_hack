@@ -1,0 +1,8 @@
+{
+ "task_id": "line-0006",
+ "expected_status": "ANSWERED",
+ "expected_answer": true,
+ "answer_type": "bool",
+ "tolerance": {},
+ "unit": "thousand users"
+}

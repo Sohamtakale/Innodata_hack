@@ -1,0 +1,14 @@
+{
+ "task_id": "bar-0005",
+ "expected_status": "ANSWERED",
+ "expected_answer": [
+  "South",
+  "Central",
+  "North",
+  "Atlantic",
+  "East"
+ ],
+ "answer_type": "list",
+ "tolerance": {},
+ "unit": "USD thousands"
+}

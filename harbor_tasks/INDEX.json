@@ -1,0 +1,186 @@
+{
+ "base_repo": {
+  "name": "pallets/click",
+  "url": "https://github.com/pallets/click",
+  "tag": "8.3.3",
+  "base_commit": "c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0",
+  "license": "BSD-3-Clause",
+  "language": "Python",
+  "test_runner": "pytest",
+  "setup_commands": [
+   "pip install -e .",
+   "pytest"
+  ]
+ },
+ "pass_to_pass_tests": 961,
+ "tasks": [
+  {
+   "package": "vs-bar-0000",
+   "task_id": "bar-0000",
+   "image_type": "bar",
+   "task_category": "value_extraction",
+   "answerability": "answerable",
+   "question": "What is the number of support tickets for Network? Answer in tickets."
+  },
+  {
+   "package": "vs-bar-0001",
+   "task_id": "bar-0001",
+   "image_type": "bar",
+   "task_category": "max_min",
+   "answerability": "answerable",
+   "question": "Which department has the highest headcount?"
+  },
+  {
+   "package": "vs-bar-0002",
+   "task_id": "bar-0002",
+   "image_type": "bar",
+   "task_category": "comparison",
+   "answerability": "answerable",
+   "question": "How much higher is the number of new signups for May than for Jun? Answer in signups."
+  },
+  {
+   "package": "vs-bar-0003",
+   "task_id": "bar-0003",
+   "image_type": "bar",
+   "task_category": "difference",
+   "answerability": "answerable",
+   "question": "What is the difference between the highest and the lowest number of shipments shown in the chart? Answer in shipments."
+  },
+  {
+   "package": "vs-bar-0004",
+   "task_id": "bar-0004",
+   "image_type": "bar",
+   "task_category": "percentage_change",
+   "answerability": "answerable",
+   "question": "By what percentage does the number of support tickets for Search differ from that for Payments? Compute ((Search - Payments) / Payments) x 100 and round to one decimal place."
+  },
+  {
+   "package": "vs-bar-0005",
+   "task_id": "bar-0005",
+   "image_type": "bar",
+   "task_category": "ranking",
+   "answerability": "answerable",
+   "question": "Rank all regions from highest to lowest revenue."
+  },
+  {
+   "package": "vs-line-0000",
+   "task_id": "line-0000",
+   "image_type": "line",
+   "task_category": "value_extraction",
+   "answerability": "answerable",
+   "question": "What was the operating margin for Retail in Q4-24? Answer in percent."
+  },
+  {
+   "package": "vs-line-0001",
+   "task_id": "line-0001",
+   "image_type": "line",
+   "task_category": "trend_period",
+   "answerability": "answerable",
+   "question": "Between which two consecutive weeks did the average response time show the largest increase? Answer with the two week labels in chronological order."
+  },
+  {
+   "package": "vs-line-0002",
+   "task_id": "line-0002",
+   "image_type": "line",
+   "task_category": "rate_of_change",
+   "answerability": "answerable",
+   "question": "By how much did the operating margin change from Q2-23 to Q1-24? Answer in percent (negative for a decrease)."
+  },
+  {
+   "package": "vs-line-0003",
+   "task_id": "line-0003",
+   "image_type": "line",
+   "task_category": "series_comparison",
+   "answerability": "answerable",
+   "question": "Which series had the highest operating margin in Q4-23?"
+  },
+  {
+   "package": "vs-line-0005",
+   "task_id": "line-0005",
+   "image_type": "line",
+   "task_category": "peak_detection",
+   "answerability": "answerable",
+   "question": "In which quarter did the operating margin reach its highest value?"
+  },
+  {
+   "package": "vs-line-0006",
+   "task_id": "line-0006",
+   "image_type": "line",
+   "task_category": "trend_reasoning",
+   "answerability": "answerable",
+   "question": "Did iOS increase in every month from Aug to Oct? Answer yes or no."
+  },
+  {
+   "package": "vs-flowchart-0000",
+   "task_id": "flowchart-0000",
+   "image_type": "flowchart",
+   "task_category": "next_step",
+   "answerability": "answerable",
+   "question": "Which step directly follows 'Verify Recovery'?"
+  },
+  {
+   "package": "vs-flowchart-0001",
+   "task_id": "flowchart-0001",
+   "image_type": "flowchart",
+   "task_category": "decision_branch",
+   "answerability": "answerable",
+   "question": "At the decision 'Hotfix possible?', which step comes next when the answer is 'Yes'?"
+  },
+  {
+   "package": "vs-flowchart-0002",
+   "task_id": "flowchart-0002",
+   "image_type": "flowchart",
+   "task_category": "connectivity",
+   "answerability": "answerable",
+   "question": "Following the arrows, is it possible to reach 'Deploy Canary' starting from 'Full Rollout'? Answer yes or no."
+  },
+  {
+   "package": "vs-flowchart-0003",
+   "task_id": "flowchart-0003",
+   "image_type": "flowchart",
+   "task_category": "structural",
+   "answerability": "answerable",
+   "question": "How many decision points (diamond-shaped nodes) does the flowchart contain?"
+  },
+  {
+   "package": "vs-flowchart-0004",
+   "task_id": "flowchart-0004",
+   "image_type": "flowchart",
+   "task_category": "path_trace",
+   "answerability": "answerable",
+   "question": "List, in order, every step on the path from 'Offer Accepted' to 'Start Postponed', including both endpoints and any decision points."
+  },
+  {
+   "package": "vs-flowchart-0005",
+   "task_id": "flowchart-0005",
+   "image_type": "flowchart",
+   "task_category": "predecessor",
+   "answerability": "answerable",
+   "question": "Which step comes immediately before 'Onboarding Complete'?"
+  },
+  {
+   "package": "vs-bar-abst-000-u",
+   "task_id": "bar-abst-000-u",
+   "image_type": "bar",
+   "task_category": "absent_element",
+   "answerability": "unanswerable",
+   "question": "What is the number of units sold for Legacy? Answer in units."
+  },
+  {
+   "package": "vs-line-abst-000-u",
+   "task_id": "line-abst-000-u",
+   "image_type": "line",
+   "task_category": "missing_datapoint",
+   "answerability": "unanswerable",
+   "question": "What exact operating margin for Wholesale was recorded in Q2-24? Answer in percent."
+  },
+  {
+   "package": "vs-flowchart-abst-000-u",
+   "task_id": "flowchart-abst-000-u",
+   "image_type": "flowchart",
+   "task_category": "absent_element",
+   "answerability": "unanswerable",
+   "question": "Which step directly follows 'Apply Fix'?"
+  }
+ ]
+}

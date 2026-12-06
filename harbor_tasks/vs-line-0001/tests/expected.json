@@ -1,0 +1,11 @@
+{
+ "task_id": "line-0001",
+ "expected_status": "ANSWERED",
+ "expected_answer": [
+  "W3",
+  "W4"
+ ],
+ "answer_type": "list",
+ "tolerance": {},
+ "unit": "ms"
+}

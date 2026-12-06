@@ -1,0 +1,40 @@
+schema_version = "1.4"
+artifacts = ["/app/answer.json", { source = "/app/click", exclude = [".git"] }]
+
+[task]
+name = "visionstress/vs-bar-0005"
+description = "Answer a ranking question about a generated bar chart (answerable)."
+keywords = ["visionstress", "multimodal", "visual-reasoning", "bar", "ranking", "answerable"]
+authors = [{ name = "VisionStress Team" }]
+
+[metadata]
+track = "Track 2 - Visual Problem & Model Evaluation (exported as Harbor tasks)"
+base_repo = "https://github.com/pallets/click"
+base_repo_name = "pallets/click"
+base_tag = "8.3.3"
+base_commit = "c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0"
+license = "BSD-3-Clause"
+task_content_license = "MIT"
+visionstress_task_id = "bar-0005"
+image_type = "bar"
+task_category = "ranking"
+answerability = "answerable"
+difficulty = "medium"
+benchmark_version = "vs-bench-1.0"
+generator_version = "gen-1.0"
+export_version = "harbor-export-1.0"
+seed = 2386461788
+validation_status = "PASS"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 600.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 1200.0
+cpus = 1
+memory_mb = 2048
