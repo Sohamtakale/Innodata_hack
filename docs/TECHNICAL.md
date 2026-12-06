@@ -222,10 +222,10 @@ The reward follows the guideline rule exactly:
 
 | Provider | Model | Why |
 |---|---|---|
-| Google Gemini | `gemini-2.5-flash` (configurable in `configs/models.yaml`) | strong, widely deployed multimodal model with native JSON output |
-| Groq | `meta-llama/llama-4-scout-17b-16e-instruct` | open-weights vision model served on fast inference; a different model family from Gemini, which gives the comparison diagnostic value |
+| Google Gemini | `gemini-3.5-flash` (configurable in `configs/models.yaml`) | current mainstream Flash model with native JSON output and built-in thinking. `gemini-2.5-flash` is closed to new API users; `gemini-3.8-flash` took about 67 s per chart, too slow for 783 prompts |
+| Groq | `qwen/qwen3.8-27b` | open-weights vision model from a different family (Alibaba Qwen) on fast inference, which gives the comparison diagnostic value. It is the only vision model this Groq key serves: Llama 4 Scout, the original plan, had been withdrawn |
 
-Both adapters are thin REST clients built on `httpx`, with no vendor SDK. Settings: temperature 0, JSON output, client-side rate limiting, exponential backoff on 408/429/5xx, latency logging, and full raw responses stored.
+Both adapters are thin REST clients built on `httpx`, with no vendor SDK. Settings: temperature 0, JSON output, Gemini output budget 8,192 tokens (thinking counts against it), Groq paced at 3.5 requests/min to stay under the free tier's 8,000 tokens/min, client-side rate limiting, exponential backoff on 408/429/5xx, latency logging, and full raw responses stored.
 
 Because Groq can reject JSON mode when the output fails its own JSON validation, the Groq adapter retries once in free-text mode, and the deterministic parser handles the result. A mock adapter exists only for tests and smoke runs. Its outputs are labelled `mock` and are never reported.
 
@@ -253,5 +253,5 @@ Questions differ in reasoning, not just wording. For example, "difference betwee
 ## 9. Tools and AI assistance (declaration)
 
 - **Third-party libraries:** see [REUSE.md](REUSE.md).
-- **Models evaluated:** Gemini and Groq/Llama-4-Scout, through their public APIs.
+- **Models evaluated:** Gemini and Groq/Qwen3.8-27B, through their public APIs.
 - **AI coding assistant:** Claude Code (Anthropic) was used to help write the code and documentation, under the team's direction and review.

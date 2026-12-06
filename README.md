@@ -61,7 +61,7 @@ Existing chart QA datasets give a single accuracy figure, rely on hand-written a
 | Perturbations | blur · Gaussian noise · low resolution · label degradation · contrast · rotation · clutter |
 | Abstention | unanswerable tasks paired with answerable controls on the same image; condition A (CANNOT_DETERMINE allowed) vs condition B (not offered) |
 | Metamorphic | resize · translate · recolour · label repositioning · category reorder · flowchart LR layout · node-order shuffle |
-| Models | Google **Gemini** (`gemini-2.5-flash`) · **Groq** (`meta-llama/llama-4-scout-17b-16e-instruct`) |
+| Models | Google **Gemini** (`gemini-3.5-flash`) · **Groq** (`qwen/qwen3.8-27b`) |
 | Scoring | deterministic normalisation and tolerances, with no LLM judge; 16 failure categories |
 | Statistics | Wilson 95% CIs · exact McNemar · paired bootstrap |
 | Harbor | 21 packages · `harbor lint --select ALL` clean · oracle 1.0 / nop 0.0 in the local test harness (`harbor run` matrix: `make harbor-validate`) · mutation score 1.00 (143/143) |
@@ -244,8 +244,8 @@ Measured on the full benchmark (`data/results/defect_experiment.json`). Missed d
 
 | Provider | Model | Access |
 |---|---|---|
-| Google Gemini | `gemini-2.5-flash` | REST `generateContent`, JSON output |
-| Groq | `meta-llama/llama-4-scout-17b-16e-instruct` | OpenAI-compatible chat, JSON mode (free-text fallback) |
+| Google Gemini | `gemini-3.5-flash` | REST `generateContent`, JSON output |
+| Groq | `qwen/qwen3.8-27b` | OpenAI-compatible chat, JSON mode (free-text fallback) |
 
 Shared settings: temperature 0, a client-side rate limit, exponential backoff on 408/429/5xx, latency logging, and raw responses stored. Models are configured in [configs/models.yaml](configs/models.yaml), and the prompts live in [src/visionstress/eval/prompts.py](src/visionstress/eval/prompts.py) (version `prompt-1.0`).
 
@@ -347,7 +347,7 @@ Commands: `make harbor-lint`, `make harbor-validate` (Docker), `vstress mutate`.
 ### 11.3 Model evaluation
 
 <!-- MODEL-RESULTS:START -->
-The model evaluation (Gemini `gemini-2.5-flash` and Groq `llama-4-scout-17b-16e-instruct`) covers 783 prompts per model: 299 base, 120 abstention tasks under both conditions A and B, 71 metamorphic and 173 perturbed tasks. Run it with `vstress eval --online` and then `vstress report`. The tables (accuracy by format and category with Wilson CIs, robustness retention with McNemar tests, abstention under A vs B, metamorphic consistency, failure taxonomy and latency) are written to `data/reports/report.md` and shown in the dashboard. Findings are summarised in [docs/FINDINGS.md](docs/FINDINGS.md).
+The model evaluation (Gemini `gemini-3.5-flash` and Groq `qwen/qwen3.8-27b`) covers 783 prompts per model: 299 base, 120 abstention tasks under both conditions A and B, 71 metamorphic and 173 perturbed tasks. Run it with `vstress eval --online` and then `vstress report`. The tables (accuracy by format and category with Wilson CIs, robustness retention with McNemar tests, abstention under A vs B, metamorphic consistency, failure taxonomy and latency) are written to `data/reports/report.md` and shown in the dashboard. Findings are summarised in [docs/FINDINGS.md](docs/FINDINGS.md).
 <!-- MODEL-RESULTS:END -->
 
 ## 12. Reproducibility
@@ -417,7 +417,7 @@ docs/               TECHNICAL.md · FINDINGS.md · REUSE.md · DEMO_SCRIPT.md
 
 - The full reuse register (versions, licences, purpose and modifications) is in [docs/REUSE.md](docs/REUSE.md).
 - Main components: pallets/click (mandated base repository, BSD-3), Harbor 0.25, matplotlib, Graphviz, NetworkX, OpenCV, Tesseract/pytesseract, NumPy, Pillow, pandas, Streamlit and pytest.
-- **Models evaluated:** Google Gemini (`gemini-2.5-flash`) and Groq-hosted Llama 4 Scout, through their public APIs.
+- **Models evaluated:** Google Gemini (`gemini-3.5-flash`) and Groq-hosted Qwen3.8-27B, through their public APIs.
 - **AI assistance:** Claude Code (Anthropic) was used as a coding assistant for code and documentation, under the team's direction and review.
 - **Original contribution:**
   - ground-truth-first chart and flowchart generators;

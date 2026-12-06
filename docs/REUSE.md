@@ -22,8 +22,8 @@ This register follows PRD §14. A component is listed only if it was actually in
 
 | Service | Use |
 |---|---|
-| Google Gemini API | Model under evaluation (`gemini-2.5-flash` by default) |
-| Groq API | Model under evaluation (`meta-llama/llama-4-scout-17b-16e-instruct`) |
+| Google Gemini API | Model under evaluation (`gemini-3.5-flash` by default) |
+| Groq API | Model under evaluation (`qwen/qwen3.8-27b`) |
 
 Responses are cached in `data/cache/responses.jsonl`, and they are subject to each provider's terms.
 

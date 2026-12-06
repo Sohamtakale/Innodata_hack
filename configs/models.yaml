@@ -2,12 +2,12 @@
 # rpm = client-side request-per-minute cap (set it to your account's rate limit).
 models:
   - provider: gemini
-    model_id: gemini-2.5-flash
+    model_id: gemini-3.5-flash        # gemini-2.5-flash is closed to new API users (HTTP 404)
     api_key_env: GEMINI_API_KEY
     rpm: 10
-    params: {max_output_tokens: 2048}
+    params: {max_output_tokens: 8192}  # thinking tokens count against this budget
   - provider: groq
-    model_id: meta-llama/llama-4-scout-17b-16e-instruct
+    model_id: qwen/qwen3.8-27b        # only vision-capable model served to this key (Llama 4 Scout withdrawn)
     api_key_env: GROQ_API_KEY
-    rpm: 25
+    rpm: 3.5                           # free tier: 8,000 tokens/min and ~2,000 tokens per image prompt
     params: {max_output_tokens: 1024, json_mode: true}

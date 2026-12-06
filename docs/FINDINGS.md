@@ -58,7 +58,7 @@ All of these were internally consistent, so no validator layer could flag them. 
 *Pending the live evaluation run.* The live run needs `GEMINI_API_KEY` and `GROQ_API_KEY` in `.env`: `vstress eval --online && vstress report`. This section will be written from `data/results/metrics.json` and the failure catalogue, covering:
 
 - accuracy by format and category with Wilson CIs;
-- the paired Gemini vs Llama-4-Scout comparison (McNemar);
+- the paired Gemini vs Qwen comparison (McNemar);
 - robustness retention per perturbation on matched pairs;
 - hallucination rate on unanswerable tasks, condition A vs condition B;
 - metamorphic consistency, consistent-and-correct vs consistent-but-wrong;

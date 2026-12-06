@@ -7,7 +7,7 @@ There are two formats:
 
 Both follow the same story:
 
-> *"A single accuracy number hides how vision models fail on charts and diagrams. VisionStress generates tasks whose answers are known before the image exists, proves its own validator catches bad tasks, and then shows exactly where Gemini and Llama-4 break."*
+> *"A single accuracy number hides how vision models fail on charts and diagrams. VisionStress generates tasks whose answers are known before the image exists, proves its own validator catches bad tasks, and then shows exactly where Gemini and Qwen break."*
 
 ## Before you record
 

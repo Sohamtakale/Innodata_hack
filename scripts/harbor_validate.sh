@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Harbor validation matrix (hackathon guideline): for every exported task run
-#   harbor run -p <task> -a nop    -k 1 -o <out> --no-delete -y   -> expected reward 0.0
-#   harbor run -p <task> -a oracle -k 1 -o <out> --no-delete -y   -> expected reward 1.0
+#   harbor run -p <task> -a nop    -k 1 -o <out> --delete -y   -> expected reward 0.0
+#   harbor run -p <task> -a oracle -k 1 -o <out> --delete -y   -> expected reward 1.0
 # Requires: Docker running, harbor==0.25.* on PATH (or HARBOR=/path/to/harbor).
 # Output: evidence/harbor_validation/{lint.json,summary.json,runs/...}
 set -uo pipefail
@@ -20,7 +20,7 @@ for task in "$TASKS_DIR"/vs-*/; do
   name=$(basename "$task")
   for agent in nop oracle; do
     echo "== $name / $agent"
-    "$HARBOR" run -p "$task" -a "$agent" -k 1 -o "$OUT/runs/$name/$agent" --no-delete -y \
+    "$HARBOR" run -p "$task" -a "$agent" -k 1 -o "$OUT/runs/$name/$agent" --delete -y \
       > "$OUT/runs/$name.$agent.log" 2>&1
     echo "exit: $?"
   done
