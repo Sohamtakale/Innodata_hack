@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visionstress"
+version = "1.0.0"
+description = "Automated visual benchmark generation & diagnostic evaluation framework for multimodal AI (charts & flowcharts), with Harbor task export."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "VisionStress Team" }]
+# Exact pins live in requirements.lock; these are the direct dependencies.
+# NOTE: `click` is intentionally NOT listed here: it is installed from the
+# pinned pallets/click clone (third_party/click @ 8.3.3) by scripts/setup_base_repo.sh.
+dependencies = [
+  "numpy",
+  "matplotlib",
+  "opencv-python-headless",
+  "pillow",
+  "pytesseract",
+  "networkx",
+  "pyyaml",
+  "httpx",
+  "pandas",
+  "python-dotenv",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit"]
+dev = ["pytest"]
+
+[project.scripts]
+vstress = "visionstress.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+visionstress = ["harbor_export/templates/**/*", "assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

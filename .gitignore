@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+third_party/click/
+.harbor_runs/
+jobs/
+*.egg-info/
+.DS_Store
+.streamlit/secrets.toml
