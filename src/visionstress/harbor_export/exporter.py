@@ -83,7 +83,7 @@ def export_task(t: Task, bench_root: Path, out_root: Path, base: dict, p2p: list
     shutil.copy(Path(bench_root) / t.image_path, d / "environment" / "task" / "chart.png")
     shutil.copy(TEMPLATES / "vs_submit.py", d / "environment" / "task" / "vs_submit.py")
     (d / "environment" / "task" / "answer.placeholder.json").write_text(
-        json.dumps({"answer": None, "status": "NOT_ANSWERED"}))
+        json.dumps({"status": "NOT_ANSWERED"}))  # placeholder so artifact collection never fails; scores 0
 
     unanswerable = t.answer_type == A_NONE
     hint = FORMAT_HINTS[surface_answer_type(t)]

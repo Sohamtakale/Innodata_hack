@@ -1,0 +1,21 @@
+services:
+  vstress:
+    build: .
+    image: visionstress:1.0
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/opt/visionstress/data
+      - ./harbor_tasks:/opt/visionstress/harbor_tasks
+      - ./evidence:/opt/visionstress/evidence
+  dashboard:
+    image: visionstress:1.0
+    build: .
+    entrypoint: ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/opt/visionstress/data:ro
+      - ./evidence:/opt/visionstress/evidence:ro
+      - ./harbor_tasks:/opt/visionstress/harbor_tasks:ro

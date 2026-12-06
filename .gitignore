@@ -11,3 +11,4 @@ jobs/
 .streamlit/secrets.toml
 data/smoke_benchmark/
 data/results_mock/
+.venv-harbor/

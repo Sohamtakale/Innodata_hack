@@ -40,7 +40,7 @@ def answer_mutants(exp: dict, labels: list[str]) -> list[tuple[str, object, bool
     """(name, submission, should_pass). A submission of the str '__MISSING__' means no file."""
     ans, at, tol = exp["expected_answer"], exp["answer_type"], (exp.get("tolerance") or {}).get("abs", 0.0)
     m: list[tuple[str, object, bool]] = [
-        ("nop_placeholder", {"answer": None, "status": "NOT_ANSWERED"}, False),
+        ("nop_placeholder", {"status": "NOT_ANSWERED"}, False),
         ("missing_file", "__MISSING__", False),
         ("malformed_json", "{answer: 12", False),
     ]

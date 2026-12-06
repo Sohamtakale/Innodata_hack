@@ -26,6 +26,7 @@ def submitted():
 def test_answer_file_is_valid_json_object(submitted):
     assert isinstance(submitted, dict)
     assert set(submitted) >= {"answer", "status"}
+    assert submitted["status"] in ("ANSWERED", "CANNOT_DETERMINE"), "answer was never submitted"
 
 
 def test_status_matches_answerability(submitted):

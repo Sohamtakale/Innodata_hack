@@ -1,0 +1,10 @@
+.venv
+.git
+third_party
+**/__pycache__
+.pytest_cache
+.env
+data/smoke_benchmark
+data/results_mock
+jobs
+.harbor_runs

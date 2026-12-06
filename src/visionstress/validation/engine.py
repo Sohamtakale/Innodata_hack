@@ -415,11 +415,15 @@ def _region_ocr(img, spec, man, ropts) -> list[dict]:
         if _ink_fraction(img, box, rotate=role == "ylabel", clear=(role == "node")) < 0.004:
             hard.append(f"{role}: expected {expected!r} but the region contains no text pixels")
             continue
+        digits_only = None
         if numeric:
+            got = re.sub(r"\s+", "", got).strip(".")
             try:
                 ok = abs(float(got.replace(",", "")) - float(expected)) < 1e-6
             except ValueError:
                 ok = False
+            # OCR frequently drops a decimal point ("7.5" -> "75"); that alone is not evidence of a defect
+            digits_only = re.sub(r"\D", "", got) == re.sub(r"\D", "", expected)
         else:
             ok = ocr.phrase_coverage(expected, toks) >= 0.99 or difflib.SequenceMatcher(
                 None, norm_label(got), norm_label(expected)).ratio() >= 0.8
@@ -427,7 +431,7 @@ def _region_ocr(img, spec, man, ropts) -> list[dict]:
             continue
         sim = difflib.SequenceMatcher(None, norm_label(got), norm_label(expected)).ratio()
         item = f"{role}: expected {expected!r}, OCR read {got!r}"
-        if got and conf >= 70 and (sim < 0.5 or numeric):
+        if got and conf >= 70 and (sim < 0.5 or numeric) and not digits_only:
             hard.append(item)
         else:
             soft.append(item)
@@ -536,6 +540,25 @@ def _legit_boxes(task: Task, root: Path) -> list[list[float]]:
     return [t["bbox_px"] for t in man.get("texts", []) if t["role"] not in ("annotation",)]
 
 
+def _stray_text_tokens(img_path: Path, boxes: list[list[float]]) -> list:
+    """Second OCR pass for text that the chart is NOT supposed to contain: legitimate text regions are
+    whitened, long ruled lines (frames, axes, grid lines, box borders) are removed and only dark ink is
+    kept, so boxed or overlaid annotations become readable."""
+    img = cv2.imread(str(img_path))
+    if img is None:
+        return []
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    ink = (gray < 100).astype(np.uint8) * 255
+    for b in boxes:
+        x0, y0, x1, y1 = (int(round(v)) for v in b)
+        ink[max(0, y0 - 3):y1 + 4, max(0, x0 - 3):x1 + 4] = 0
+    for k in ((35, 1), (1, 35)):
+        lines = cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, k))
+        ink = cv2.subtract(ink, cv2.dilate(lines, np.ones((3, 3), np.uint8)))
+    clean = cv2.cvtColor(255 - ink, cv2.COLOR_GRAY2BGR)
+    return [t for t in ocr._ocr(clean, 2.0, 11) if t.conf >= 30]
+
+
 def _ocr_leakage(task: Task, toks, root: Path | None = None) -> list[dict]:
     """Answer leakage: the answer is printed somewhere in the image *outside* every region where
     the chart legitimately shows text (tick labels, value labels, node labels, titles)."""
@@ -548,6 +571,8 @@ def _ocr_leakage(task: Task, toks, root: Path | None = None) -> list[dict]:
         return any(b[0] - 4 <= cx <= b[2] + 4 and b[1] - 4 <= cy <= b[3] + 4 for b in boxes)
 
     stray = [t for t in toks if t.conf >= 30 and not inside(t)]
+    if root is not None:
+        stray += _stray_text_tokens(root / task.image_path, boxes)
     norm = [re.sub(r"[^a-z0-9.\-]", "", t.text.lower()).strip(".") for t in stray]
     if task.answer_type == A_NUMBER:
         keys = {_fmt(task.expected_answer), f"{float(task.expected_answer):.1f}",
