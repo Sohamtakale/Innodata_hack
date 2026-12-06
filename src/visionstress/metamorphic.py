@@ -86,8 +86,14 @@ def make_pair(src: Task, transform: str, root: Path, rng) -> Task:
             params["color"] = str(rng.choice([c for c in BAR_COLORS if c != spec["color"]]))
             ropts["color"] = params["color"]
         elif spec["chart"] == "line":
+            # every series gets a new colour, distinct from its original and from the other series. Unused palette
+            # colours come first; when there are fewer of them than series, used colours are swapped between series.
             perm = [LINE_COLORS[i] for i in rng.permutation(len(LINE_COLORS))]
-            params["colors"] = [c for c in perm if c not in spec["colors"]][:len(spec["series"])] or perm[:len(spec["series"])]
+            order = [c for c in perm if c not in spec["colors"]] + [c for c in perm if c in spec["colors"]]
+            new_cols: list[str] = []
+            for orig in spec["colors"][:len(spec["series"])]:
+                new_cols.append(next(c for c in order if c != orig and c not in new_cols))
+            params["colors"] = new_cols
             ropts["colors"] = params["colors"]
         else:
             params["fill"] = str(rng.choice(["#E8F8F5", "#F4ECF7", "#FDF2E9"]))
@@ -137,7 +143,20 @@ def build_metamorphic(valid_tasks: list[Task], root: Path, seed: int, per_family
         picked = [ts[i] for i in rng.permutation(len(ts))[:per_family]]
         for src in picked:
             trng = rng_for(seed, "meta", src.task_id)
-            for tr in trng.choice(TRANSFORMS[fam], size=transforms_per_task, replace=False):
-                out.append(make_pair(src, str(tr), root, trng))  # validated by the caller
+            src_bytes = (Path(root) / src.image_path).read_bytes()
+            made = 0
+            for tr in trng.permutation(TRANSFORMS[fam]):
+                if made == transforms_per_task:
+                    break
+                pair = make_pair(src, str(tr), root, trng)  # validated by the caller
+                img = Path(root) / pair.image_path
+                # A transform can be a no-op for a given chart (e.g. label repositioning on a chart without value
+                # labels, or a node reorder Graphviz lays out identically). Such a "variant" would make
+                # consistency trivially true, so it is discarded and the next transform is tried.
+                if img.read_bytes() == src_bytes:
+                    img.unlink()
+                    continue
+                out.append(pair)
+                made += 1
         log(f"[metamorphic] {fam}: {len(picked)} tasks x {transforms_per_task} transforms")
     return out
