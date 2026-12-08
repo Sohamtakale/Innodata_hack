@@ -146,6 +146,58 @@ div[class*="st-key-glass-chat"] { min-height: 360px; padding: 1.1rem 1.2rem 1.2r
 .vs-typing i:nth-child(2) { animation-delay:.18s; } .vs-typing i:nth-child(3) { animation-delay:.36s; }
 @keyframes vs-blink { 40% { opacity:1; transform: translateY(-3px); } }
 [data-testid="stChatMessage"] { background: transparent; }
+
+/* ---------- chaos engineering ---------- */
+.vs-chaos { position:relative; z-index:1; }
+.vs-chaos h2 { font-size:2rem; margin:.6rem 0 .4rem; padding:0; }
+.vs-eyebrow.chaos { color:#B45309 !important; background:rgba(245,158,11,.12) !important;
+  border-color:rgba(245,158,11,.35) !important; }
+.vs-chaos-lead { color:#475569; max-width:860px; margin:.2rem 0 1.1rem; font-size:1.02rem; }
+.vs-chaos.compact .vs-chaos-lead { margin-top:0; }
+.vs-chaos-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+@media (max-width: 900px) { .vs-chaos-grid { grid-template-columns:1fr; } }
+.vs-chaos-card { position:relative; padding:1.15rem 1.2rem 1rem; border-radius:18px; background:rgba(255,255,255,.78);
+  border:1px solid rgba(245,158,11,.28); box-shadow:0 10px 30px rgba(15,23,42,.06); overflow:hidden; }
+.vs-chaos-card::before { content:""; position:absolute; inset:0 0 auto 0; height:4px;
+  background:repeating-linear-gradient(135deg,#F59E0B 0 10px,#0F172A 10px 20px); opacity:.75; }
+.vs-chaos-n { display:inline-grid; place-items:center; width:1.9rem; height:1.9rem; border-radius:10px; font-weight:700;
+  color:#fff; background:linear-gradient(135deg,#F59E0B,#F43F5E); }
+.vs-chaos-where { display:inline-block; margin-left:.55rem; font-size:.75rem; font-weight:600; color:#B45309;
+  text-transform:uppercase; letter-spacing:.06em; }
+.vs-chaos-card h4 { margin:.65rem 0 .35rem; font-size:1.12rem; padding:0; }
+.vs-chaos-card p { color:#475569; font-size:.92rem; margin:0 0 .8rem; line-height:1.5; }
+.vs-chaos-stat { font-size:.85rem; font-weight:600; color:#0F172A; padding:.45rem .65rem; border-radius:10px;
+  background:rgba(16,185,129,.10); border:1px solid rgba(16,185,129,.28); }
+.vs-chaos-loop { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-top:1rem; font-size:.9rem; }
+.vs-chaos-loop span { padding:.35rem .75rem; border-radius:999px; background:rgba(14,165,233,.08);
+  border:1px solid rgba(14,165,233,.25); color:#0369A1; font-weight:600; }
+.vs-chaos-loop span.fault { background:rgba(245,158,11,.12); border-color:rgba(245,158,11,.35); color:#B45309; }
+.vs-chaos-loop span.ok { background:rgba(16,185,129,.10); border-color:rgba(16,185,129,.3); color:#047857; }
+.vs-chaos-loop i { color:#94A3B8; font-style:normal; }
+div[class*="st-key-glass-chaos"] { border-color: rgba(245,158,11,.35) !important; }
+
+.vs-exp { display:grid; gap:.45rem; margin:.3rem 0 1rem; }
+.vs-exp-row { display:grid; grid-template-columns:150px 1fr; gap:.8rem; align-items:baseline; padding:.55rem .8rem;
+  border-radius:12px; background:rgba(14,165,233,.05); border:1px solid rgba(14,165,233,.15); font-size:.95rem; }
+.vs-exp-row > b { font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:#0369A1; }
+.vs-exp-row.fault { background:rgba(245,158,11,.08); border-color:rgba(245,158,11,.3); }
+.vs-exp-row.fault > b { color:#B45309; }
+.vs-exp-row.why { background:rgba(15,23,42,.03); border-color:rgba(15,23,42,.08); color:#475569; }
+.vs-exp-row.why > b { color:#475569; }
+.vs-chaos-verdict { display:flex; gap:.9rem; align-items:flex-start; padding:.9rem 1.1rem; border-radius:14px; margin:.6rem 0; }
+.vs-chaos-verdict .ic { flex:none; display:grid; place-items:center; width:2.1rem; height:2.1rem; border-radius:50%;
+  font-weight:800; color:#fff; font-size:1.1rem; }
+.vs-chaos-verdict b { font-size:1.05rem; }
+.vs-chaos-verdict p { margin:.25rem 0 0; color:#475569; font-size:.92rem; }
+.vs-chaos-verdict.ok { background:rgba(16,185,129,.09); border:1px solid rgba(16,185,129,.32); }
+.vs-chaos-verdict.ok .ic { background:#10B981; }
+.vs-chaos-verdict.bad { background:rgba(244,63,94,.08); border:1px solid rgba(244,63,94,.3); }
+.vs-chaos-verdict.bad .ic { background:#F43F5E; }
+.vs-chaos-verdict.warn { background:rgba(245,158,11,.09); border:1px solid rgba(245,158,11,.32); }
+.vs-chaos-verdict.warn .ic { background:#F59E0B; }
+.vs-tag-chaos { display:inline-block; margin-left:.5rem; padding:.15rem .55rem; border-radius:999px; font-size:.72rem;
+  font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#B45309; background:rgba(245,158,11,.14);
+  border:1px solid rgba(245,158,11,.35); vertical-align:middle; }
 </style>
 """
 
@@ -159,8 +211,9 @@ def page_head(eyebrow: str, title: str, subtitle: str = "") -> None:
 <h1><span class="vs-grad">{html.escape(title)}</span></h1><p>{subtitle}</p></div>""")
 
 
-def step(n: int | str, title: str, sub: str = "") -> None:
-    st.html(f"""<div class="vs-step"><div class="n">{n}</div><h3>{html.escape(title)}</h3></div>
+def step(n: int | str, title: str, sub: str = "", tag: str | None = None) -> None:
+    t = f'<span class="vs-tag-chaos">{html.escape(tag)}</span>' if tag else ""
+    st.html(f"""<div class="vs-step"><div class="n">{n}</div><h3>{html.escape(title)}{t}</h3></div>
 {f'<div class="vs-step-sub">{sub}</div>' if sub else ''}""")
 
 

@@ -13,6 +13,7 @@ import pandas as pd
 import streamlit as st
 
 import askmodels
+import chaos
 import style
 
 from visionstress import live
@@ -37,9 +38,21 @@ TRANSFORM_NAMES = {
     "resize": "Resize", "translate": "Shift / pad", "recolor": "Recolour", "label_reposition": "Move labels",
     "category_reorder": "Reorder categories", "layout_lr": "Left-to-right layout", "node_reorder": "Reorder nodes",
 }
+PERTURB_WHAT = {
+    "blur": "the whole image is blurred", "noise": "random pixel noise is added",
+    "low_resolution": "the image is shrunk and scaled back up, losing detail", "label_degradation": "text labels are faded",
+    "contrast": "the contrast is reduced", "rotation": "the image is rotated", "clutter": "stray text is scattered over the image",
+}
+TRANSFORM_WHAT = {
+    "resize": "the image is redrawn at a different size", "translate": "the chart is shifted inside a larger canvas",
+    "recolor": "the colours are changed", "label_reposition": "the labels are moved",
+    "category_reorder": "the categories are drawn in a different order",
+    "layout_lr": "the flowchart is redrawn left to right instead of top to bottom",
+    "node_reorder": "the boxes are laid out in a different order",
+}
 LEVEL_NAMES = {"spec": "spec (data / question)", "render": "render (drawn wrong)",
                "pixel": "pixel (image edited after rendering; generator records still say it is fine)"}
-DOWNSTREAM = ("vs_validated", "vs_vtime", "vs_bad", "vs_variant", "vs_score")
+DOWNSTREAM = ("vs_validated", "vs_vtime", "vs_bad", "vs_campaign", "vs_variant", "vs_score")
 
 
 def _root() -> Path:
@@ -84,6 +97,39 @@ def _firing(task) -> pd.DataFrame:
              "severity": f["severity"].upper(), "evidence": f["message"]}
             for f in task.validation_log if f.get("severity") in ("reject", "flag")]
     return pd.DataFrame(rows)
+
+
+def _model_verdicts(task, var, change: str, excluded: bool) -> None:
+    """Held or broke: each model's scored answer on the original image (step 3) vs on the stressed image."""
+    pairs = [(name, chaos.benchmark_result(task.task_id, p, st.session_state),
+              chaos.benchmark_result(var.task_id, p, st.session_state)) for p, name, *_ in askmodels.PROVIDERS]
+    if not any(after for _, _, after in pairs):
+        return
+    st.html('<div class="vs-kv" style="margin-top:1rem">Chaos verdict per model: original image vs stressed image</div>')
+    note = (" This pair is excluded from benchmark scoring (see the guardrail above), so it would not count."
+            if excluded else "")
+    for col, (name, before, after) in zip(st.columns(len(pairs)), pairs):
+        if after is None:
+            continue
+        a2 = html.escape(askmodels._fmt(after.get("answer")))
+        if before is None:
+            col.html(chaos.verdict(None, f"{name}: no baseline yet",
+                                   f"Stressed image: <b>{a2}</b> ({'correct' if after['correct'] else 'wrong'}). "
+                                   f"Ask the models in step 3 as well to compare with the original image."))
+            continue
+        a1 = html.escape(askmodels._fmt(before.get("answer")))
+        line = f"Original: <b>{a1}</b> {'✓' if before['correct'] else '✕'} · Stressed: <b>{a2}</b> {'✓' if after['correct'] else '✕'}."
+        if before["correct"] and after["correct"]:
+            col.html(chaos.verdict(True, f"{name} held under {html.escape(change.lower())}", line + note))
+        elif before["correct"]:
+            col.html(chaos.verdict(False, f"{name} broke under {html.escape(change.lower())}",
+                                   line + " Same meaning, different answer: exactly the kind of failure VisionStress "
+                                          "exists to find." + note))
+        elif after["correct"]:
+            col.html(chaos.verdict(None, f"{name} was inconsistent", line + " Wrong on the clean image but right on "
+                                                                            "the stressed one." + note))
+        else:
+            col.html(chaos.verdict(None, f"{name} was wrong on both images", line + note))
 
 
 def render() -> None:
@@ -158,17 +204,32 @@ def render() -> None:
                                         "deterministic scorer.")
         askmodels.render_chat_panels(task, root / task.image_path, scope=task.task_id)
 
-    # ---------------------------------------------------------------- step 4
+    # ---------------------------------------------------------------- chaos lab intro
+    with st.container(key="glass-chaos-intro"):
+        style.step("⚡", "Chaos lab: now we attack it on purpose", tag="Our core idea")
+        st.html(chaos.explainer(compact=True))
+
+    # ---------------------------------------------------------------- step 4: chaos on the benchmark
     with st.container(key="glass-s3"):
-        style.step(4, "Break it", "Plant a defect on purpose and see whether the validator catches it. This is how "
-                                  "the validator itself is tested: 200 planted defects in benchmark v1, 200 caught.")
+        style.step(4, "Break it", "Corrupt this task on purpose and check that the validator throws it out before any "
+                                  "model ever sees it.", tag="Chaos test · the benchmark")
         defects = live.applicable_defects(task)
-        d1, d2 = st.columns([2, 1], vertical_alignment="bottom")
         visual_first = next((i for i, d in enumerate(defects) if d == "missing_chart_element"), 0)
-        defect = d1.selectbox("Defect to plant", defects, index=visual_first,
+        defect = st.selectbox("Fault to inject", defects, index=visual_first,
                               format_func=lambda d: DEFECT_NAMES.get(d, d), key=f"vs_defect_{task.task_id}")
-        planted = d2.button("Plant defect & re-validate", type="primary", width="stretch")
-        st.caption(f"Expected to be caught by: {live.EXPECTED_DETECTION[defect]}")
+        st.html(chaos.experiment(
+            hypothesis="The 4-layer validator rejects this task once it has been corrupted.",
+            fault=f"<b>{html.escape(DEFECT_NAMES.get(defect, defect))}</b>: "
+                  f"{html.escape(chaos.DEFECT_WHAT.get(defect, defect))}.",
+            expect=f"The task is REJECTED or FLAGGED. Expected to be caught by "
+                   f"{html.escape(live.EXPECTED_DETECTION[defect])}.",
+            why="If a corrupted task slipped through, every model would be graded against a broken answer key, "
+                "and a bug in the benchmark would be reported as a model failure."))
+        b1, b2 = st.columns(2)
+        planted = b1.button("Inject this fault & re-validate", type="primary", width="stretch")
+        campaign = b2.button(f"Run all {len(defects)} faults on this task", width="stretch",
+                             help="Inject every fault type that applies to this task, each into a fresh copy, and "
+                                  "re-validate each one.")
         if planted:
             try:
                 with st.spinner("Corrupting a copy of the task and re-running all 4 layers…"):
@@ -176,37 +237,80 @@ def render() -> None:
             except Exception as e:  # noqa: BLE001
                 st.session_state.pop("vs_bad", None)
                 st.error(f"Could not plant that defect: {e}")
+        if campaign:
+            rows, prog = [], st.progress(0.0)
+            for i, d in enumerate(defects):
+                prog.progress(i / len(defects), text=f"Fault {i + 1} of {len(defects)}: {DEFECT_NAMES.get(d, d)}…")
+                try:
+                    b = live.plant(task, root, d, seed)
+                    f = _firing(b)
+                    rows.append({"fault injected": DEFECT_NAMES.get(d, d),
+                                 "where": b.defect_metadata["injection_level"],
+                                 "result": b.validation_status,
+                                 "caught by": ", ".join(sorted(set(f["layer"]))) if len(f) else "nothing (missed)"})
+                except Exception as e:  # noqa: BLE001
+                    rows.append({"fault injected": DEFECT_NAMES.get(d, d), "where": "–", "result": "error",
+                                 "caught by": str(e)[:120]})
+            prog.empty()
+            st.session_state.vs_campaign = rows
+
         bad = st.session_state.get("vs_bad")
         if bad is not None:
             md = bad.defect_metadata
+            if bad.validation_status == "PASS":
+                st.html(chaos.verdict(False, "Hypothesis failed: the validator missed this fault",
+                                      "Reported honestly, never hidden. In benchmark v1 the validator missed 0 of "
+                                      "200 planted faults."))
+            else:
+                layers = ", ".join(sorted(set(_firing(bad)["layer"])))
+                st.html(chaos.verdict(True, f"Hypothesis held: the corrupted task was {bad.validation_status}",
+                                      f"Caught by {html.escape(layers)}. It is thrown out before it reaches any "
+                                      f"model, so no model is ever graded against it."))
             a, b = st.columns(2)
             a.image(str(root / task.image_path), caption="original", width="stretch")
-            b.image(str(root / bad.image_path), caption="with planted defect", width="stretch")
-            st.markdown(f"**Planted:** {md['description']}  \n**Injected at:** "
+            b.image(str(root / bad.image_path), caption="with the injected fault", width="stretch")
+            st.markdown(f"**Injected:** {md['description']}  \n**Where:** "
                         f"{LEVEL_NAMES.get(md['injection_level'], md['injection_level'])}")
             if bad.question != task.question or bad.expected_answer != task.expected_answer:
                 st.markdown(f"**Question now:** {bad.question}  \n**Answer key now:** "
                             f"`{_fmt_answer(bad.expected_answer)}` (true answer: `{_fmt_answer(task.expected_answer)}`)")
-            if bad.validation_status == "PASS":
-                st.error("MISSED: the validator did not catch this defect. (Reported honestly; in benchmark v1 "
-                         "the miss rate was 0/200.)")
-            else:
-                _badge(bad.validation_status)
-                st.markdown("**Caught by:**")
+            if bad.validation_status != "PASS":
+                st.markdown("**Evidence from the validator:**")
                 st.dataframe(_firing(bad), hide_index=True, width="stretch")
 
-    # ---------------------------------------------------------------- step 4
+        rows = st.session_state.get("vs_campaign")
+        if rows:
+            caught = sum(r["result"] in ("REJECTED", "FLAGGED") for r in rows)
+            st.html(chaos.verdict(caught == len(rows), f"Chaos campaign: {caught} of {len(rows)} faults caught",
+                                  "Every fault type that applies to this task was injected into its own copy of the "
+                                  "task, and each copy was fully re-validated."))
+            st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+
+    # ---------------------------------------------------------------- step 5: chaos on the models
     with st.container(key="glass-s4"):
-        style.step(5, "Stress it", "Change how the image looks, not what it means, and check it is still answerable.")
-        kind = st.radio("Transformation", ["Perturbation (image quality)", "Layout change (metamorphic)"],
+        style.step(5, "Stress it", "Change how the image looks, not what it means, then ask the models again. A model "
+                                   "that really reads the image should not change its answer.",
+                   tag="Chaos test · the models")
+        kind = st.radio("Kind of change", ["Perturbation (image quality)", "Layout change (metamorphic)"],
                         horizontal=True, key="vs_kind")
         pert = kind.startswith("Perturbation")
         options = live.PERTURBATIONS if pert else live.TRANSFORMS[task.image_type]
         names = PERTURB_NAMES if pert else TRANSFORM_NAMES
-        s1, s2 = st.columns([2, 1], vertical_alignment="bottom")
-        op = s1.selectbox("Apply", options, format_func=lambda o: names.get(o, o),
+        op = st.selectbox("Change to inject", options, format_func=lambda o: names.get(o, o),
                           key=f"vs_op_{kind}_{task.task_id}")
-        if s2.button("Apply transformation", type="primary", width="stretch"):
+        what = (PERTURB_WHAT if pert else TRANSFORM_WHAT).get(op, op)
+        st.html(chaos.experiment(
+            hypothesis="A model that really reads the image gives the same, correct answer after this change.",
+            fault=f"<b>{html.escape(names.get(op, op))}</b>: {html.escape(what)}. The question and the true answer "
+                  f"stay exactly the same.",
+            expect=("Each model is still correct on the stressed image. Guardrail: an OCR check first confirms "
+                    "every answer-critical label is still legible; if not, the pair is excluded, so a model is never "
+                    "blamed for an unreadable image." if pert else
+                    "Each model gives the identical answer on both layouts (a metamorphic relation). The validator "
+                    "re-checks the redrawn image first."),
+            why="Most benchmarks test one clean image. Real charts arrive as scans, screenshots and photos; this "
+                "shows whether a model's answer survives that, or only works on perfect inputs."))
+        if st.button("Inject this change", type="primary"):
             try:
                 with st.spinner("Transforming and re-checking answerability…"):
                     st.session_state.vs_variant = (live.perturb(task, root, op, seed) if pert
@@ -216,19 +320,20 @@ def render() -> None:
                 st.error(f"Could not apply that transformation: {e}")
         var = st.session_state.get("vs_variant")
         if var is not None:
+            excluded = False
             a, b = st.columns(2)
             a.image(str(root / task.image_path), caption="original", width="stretch")
-            b.image(str(root / var.image_path), caption=f"transformed: {var.transformations[0]['type']}",
+            b.image(str(root / var.image_path), caption=f"stressed: {var.transformations[0]['type']}",
                     width="stretch")
             if var.metamorphic:
-                rel = var.metamorphic["relation"]
-                st.markdown(f"**Expected relation:** a model should give the **{rel}** answer on both images "
-                            f"(only a violation counts against it).")
+                st.markdown("**Expected relation:** a model should give the **identical** answer on both images "
+                            "(only a violation counts against it).")
                 if var.metamorphic.get("no_op"):
                     st.info("This transform produced an identical image for this chart, so the benchmark would "
                             "discard it as a trivial pair.")
                 _badge(var.validation_status)
                 if var.validation_status != "PASS":
+                    excluded = True
                     st.dataframe(_firing(var), hide_index=True, width="stretch")
                     st.caption("A variant the validator cannot fully confirm is excluded from consistency scoring, "
                                "so a model is never judged on an image the pipeline itself could not verify.")
@@ -236,20 +341,21 @@ def render() -> None:
                 info = var.transformations[0].get("information_check", {})
                 if info.get("checked"):
                     if info["information_preserved"]:
-                        st.success(f"Information preserved: every answer-critical label is still legible "
-                                   f"({', '.join(info['critical_labels']) or 'none needed'}). The pair is used for "
-                                   f"robustness scoring.")
+                        st.success(f"Guardrail passed: every answer-critical label is still legible "
+                                   f"({', '.join(info['critical_labels']) or 'none needed'}), so the question is "
+                                   f"still fair. The pair is used for robustness scoring.")
                     else:
-                        st.warning(f"Information loss suspected: {', '.join(info['lost_after'])} became illegible. "
-                                   f"The pair is FLAGGED and excluded, so a model is never blamed for an "
-                                   f"unanswerable image.")
+                        excluded = True
+                        st.warning(f"Guardrail tripped: {', '.join(info['lost_after'])} became illegible. The pair "
+                                   f"is FLAGGED and excluded, so a model is never blamed for an unanswerable image.")
                 else:
                     st.info("Information check unavailable (no OCR on this server).")
                 with st.expander("Perturbation parameters"):
                     st.json(var.transformations[0]["params"])
             st.divider()
             askmodels.render_chat_panels(var, root / var.image_path, scope=var.task_id,
-                                         button_label="Ask the models about this version")
+                                         button_label="Ask the models about the stressed image")
+            _model_verdicts(task, var, names.get(op, op), excluded)
 
     # ---------------------------------------------------------------- you be the model
     with st.container(key="glass-s5"):

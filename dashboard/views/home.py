@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import chaos
 import data
 import style
 import streamlit as st
@@ -216,8 +217,11 @@ yourself. Everything shown is the real app with live model calls; only the waits
     with st.container(key="glass-tour"):
         st.video(str(TOUR), format="video/mp4")
 
+st.html('<div class="vs-sec" style="margin-top:2.6rem">' + chaos.explainer() + """
+<div style="margin-top:1rem"><a class="vs-btn primary" href="try-it">⚡&nbsp; Run a chaos experiment yourself</a></div></div>""")
+
 st.html(f"""
-<div class="vs-grid g4" style="margin-top:1rem">
+<div class="vs-grid g4" style="margin-top:2rem">
   {stat("validated", "validated benchmark tasks", "bar charts, line charts and flowcharts across 18 reasoning types")}
   {stat("detected", "planted defects caught", "8 defect types at spec, render and pixel level")}
   {stat("false_rej", "clean tasks wrongly rejected", "the validator is strict without being trigger-happy")}

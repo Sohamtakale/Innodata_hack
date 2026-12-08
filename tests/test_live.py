@@ -90,9 +90,13 @@ def test_dashboard_pages_and_try_it_flow_run_without_errors():
         at.switch_page(page).run()
         assert not at.exception, (page, at.exception)
     at.switch_page("views/try_it.py").run()
-    for label in ("Generate task", "Run the 4-layer validator", "Plant defect & re-validate",
-                  "Apply transformation"):
-        next(b for b in at.button if b.label == label).click().run()
+    for label in ("Generate task", "Run the 4-layer validator", "Inject this fault & re-validate",
+                  "Run all", "Inject this change"):
+        next(b for b in at.button if b.label.startswith(label)).click().run()
         assert not at.exception, (label, at.exception)
     assert any(s.value.startswith("PASS") for s in at.success)
-    assert any(e.value.startswith(("REJECTED", "FLAGGED")) for e in list(at.error) + list(at.warning))
+    # chaos test on the benchmark: the injected fault is caught, and so is every fault in the campaign
+    assert at.session_state["vs_bad"].validation_status in ("REJECTED", "FLAGGED")
+    campaign = at.session_state["vs_campaign"]
+    assert campaign and all(r["result"] in ("REJECTED", "FLAGGED") for r in campaign)
+    assert at.session_state["vs_variant"] is not None
