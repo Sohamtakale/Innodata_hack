@@ -128,7 +128,7 @@ def render() -> None:
                f'{task.difficulty.get("level")}</div><div class="vs-q">{html.escape(task.question)}</div>'
                f'<div class="vs-kv">Ground-truth answer</div>'
                f'<div class="vs-answer vs-grad">{html.escape(_fmt_answer(task.expected_answer))}'
-               f'<span style="font-size:1rem;color:#7D86AE;-webkit-text-fill-color:#7D86AE">{_tol(task)}</span></div>')
+               f'<span class="vs-tol">{_tol(task)}</span></div>')
         b.caption("Computed directly from the data spec below, then independently re-derived by a second "
                   "implementation (numpy / networkx) during validation.")
         with b.expander("Data spec the image was drawn from"):

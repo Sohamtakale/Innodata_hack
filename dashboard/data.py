@@ -13,7 +13,7 @@ RESULTS = ROOT / "data" / "results"
 EVIDENCE = ROOT / "evidence"
 HARBOR = ROOT / "harbor_tasks"
 REPO_URL = "https://github.com/Sohamtakale/Innodata_hack"
-SERIES = ["#6366F1", "#F59E0B"]  # model A / model B, fixed order
+SERIES = ["#0284C7", "#F59E0B"]  # model A / model B, fixed order
 MIN_CELL = 10  # cells with fewer pairs are not interpreted (docs/FINDINGS.md, threats to validity)
 
 

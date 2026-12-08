@@ -50,10 +50,10 @@ if len(q):
             img(a, BENCH / r["image_path"])
         b.html(f'<div class="vs-kv">Question</div><div class="vs-q">{r["question"]}</div>')
         e, m = b.columns(2)
-        e.html(f'<div class="vs-kv">Expected</div><div class="vs-answer" style="color:#6EE7B7">'
+        e.html(f'<div class="vs-kv">Expected</div><div class="vs-answer" style="color:#059669">'
                f'{r["expected_answer"] if r["expected_answer"] is not None else "no answer"}</div>'
                f'<div class="vs-kv" style="margin-top:.3rem">{r["answerability"]}</div>')
-        m.html(f'<div class="vs-kv">Model said</div><div class="vs-answer" style="color:#FDA4AF">{r["model_answer"]}</div>'
+        m.html(f'<div class="vs-kv">Model said</div><div class="vs-answer" style="color:#E11D48">{r["model_answer"]}</div>'
                f'<div class="vs-kv" style="margin-top:.3rem">status {r["model_status"]}</div>')
         b.markdown(f"**Failure category:** `{r['failure_category']}` · **model:** `{r['model_id']}`")
         b.code(r["raw_response"] or "", language="json")
