@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 
 from .base import ModelAdapter, ModelResponse
 
@@ -28,7 +29,9 @@ class GeminiAdapter(ModelAdapter):
         }
         r = self.client.post(GEMINI_URL.format(model=self.model_id), json=body,
                              headers={"x-goog-api-key": self.api_key(), "Content-Type": "application/json"})
-        return r.status_code, _json(r)
+        payload = _json(r)
+        self._retry_after = _retry_after(r, payload)
+        return r.status_code, payload
 
     def _extract_text(self, payload):
         parts = payload["candidates"][0]["content"]["parts"]
@@ -65,6 +68,7 @@ class GroqAdapter(ModelAdapter):
             body.pop("response_format")
             r = self.client.post(GROQ_URL, json=body, headers={"Authorization": f"Bearer {self.api_key()}"})
             payload = _json(r)
+        self._retry_after = _retry_after(r, payload)
         return r.status_code, payload
 
     def _extract_text(self, payload):
@@ -107,6 +111,33 @@ class MockAdapter(ModelAdapter):
         else:
             obj = {"answer": task.expected_answer, "status": "ANSWERED"}
         return ModelResponse(json.dumps(obj), 1.0)
+
+
+def _retry_after(r, payload: dict | None = None) -> float | None:
+    """Seconds to rest a rate-limited key: the Retry-After header, else Gemini's RetryInfo in the body.
+    A violated per-day quota rests the key for an hour, so an exhausted key is not retried every minute."""
+    try:
+        v = float(r.headers.get("retry-after", ""))
+        if 0 < v <= 3600:
+            return v
+    except ValueError:
+        pass
+    details = ((payload or {}).get("error") or {}).get("details") or []
+    if not isinstance(details, list):
+        return None
+    delay = None
+    for d in details:
+        if not isinstance(d, dict):
+            continue
+        t = str(d.get("@type", ""))
+        if t.endswith("QuotaFailure") and any("PerDay" in str(v.get("quotaId", ""))
+                                               for v in d.get("violations", []) if isinstance(v, dict)):
+            return 3600.0
+        if t.endswith("RetryInfo"):
+            m = re.fullmatch(r"\s*([\d.]+)s\s*", str(d.get("retryDelay", "")))
+            if m and 0 < float(m.group(1)) <= 3600:
+                delay = float(m.group(1))
+    return delay
 
 
 def _json(r) -> dict:
