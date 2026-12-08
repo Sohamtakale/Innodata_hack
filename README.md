@@ -10,6 +10,8 @@ VisionStress generates bar charts, line charts and flowcharts whose answers are 
 
 **Link:** _added after deployment (see [docs/DEPLOY.md](docs/DEPLOY.md))_ · run it locally: `docker build -f Dockerfile.deploy -t visionstress-demo . && docker run --env-file .env -p 8501:8501 visionstress-demo`
 
+The home page opens with a **3-minute narrated tour** of the dashboard (`dashboard/assets/visionstress_tour.mp4`): what each part does and how to run it.
+
 The **Try it live** tab runs the real pipeline on demand:
 
 1. **Generate** a new chart or flowchart from any seed. The answer is computed from the data before the image is drawn.

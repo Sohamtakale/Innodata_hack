@@ -1,8 +1,12 @@
 """Landing page: what VisionStress is, the headline evidence (read from committed results), and where to go next."""
 
+from pathlib import Path
+
 import data
 import style
 import streamlit as st
+
+TOUR = Path(__file__).resolve().parents[1] / "assets" / "visionstress_tour.mp4"
 
 H = data.headline()
 
@@ -190,6 +194,7 @@ st.html(f"""
     <b>exactly how</b> they fail, not just how often.</p>
     <div class="vs-cta">
       <a class="vs-btn primary" href="try-it">▶&nbsp; Try it live</a>
+      <a class="vs-btn ghost" href="#tour">▶&nbsp; Watch the 3-minute tour</a>
       <a class="vs-btn ghost" href="results">See the results →</a>
     </div>
     <div class="vs-trust"><span><b>Base repo</b> pallets/click</span><span><b>Packages</b> Harbor v0.25</span>
@@ -197,6 +202,14 @@ st.html(f"""
   </div>
   {scene()}
 </div>""")
+
+if TOUR.exists():
+    st.html("""<div class="vs-sec" id="tour" style="margin-top:2.2rem;scroll-margin-top:90px"><span class="vs-eyebrow">Start here · 3-minute guided tour</span>
+<h2>See how the prototype works before you try it</h2>
+<p>A narrated walkthrough of this dashboard: what each part does, and how to run the six steps of <b>Try it live</b>
+yourself. Everything shown is the real app with live model calls; only the waits for model answers are sped up.</p></div>""")
+    with st.container(key="glass-tour"):
+        st.video(str(TOUR), format="video/mp4")
 
 st.html(f"""
 <div class="vs-grid g4" style="margin-top:1rem">
