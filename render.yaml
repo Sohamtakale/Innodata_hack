@@ -9,3 +9,8 @@ services:
     dockerContext: .
     healthCheckPath: /_stcore/health
     autoDeploy: true
+    envVars:            # values are entered in the Render dashboard, never committed
+      - key: GEMINI_API_KEY   # one key or a comma-separated list
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false

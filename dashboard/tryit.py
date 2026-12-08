@@ -1,4 +1,5 @@
-"""'Try it live' tab: runs the real VisionStress pipeline on one fresh task per click. No model API calls."""
+"""'Try it live' tab: runs the real VisionStress pipeline on one fresh task per click.
+The only model API calls are the "Ask the models" chat panels (see askmodels.py)."""
 
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ import html
 import pandas as pd
 import streamlit as st
 
+import askmodels
 import style
 
 from visionstress import live
@@ -87,10 +89,11 @@ def _firing(task) -> pd.DataFrame:
 def render() -> None:
     root = _root()
     style.page_head(
-        "Live pipeline · no AI model called",
+        "Live pipeline",
         "Try it live",
-        "Generate a brand-new visual reasoning task, prove it is correct, then try to break it. Every click runs the "
-        "real VisionStress pipeline, the same code that built benchmark v1, here on this server. "
+        "Generate a brand-new visual reasoning task, prove it is correct, ask Gemini and Qwen about it live, then try "
+        "to break it. Every click runs the real VisionStress pipeline, the same code that built benchmark v1. AI models "
+        "are called only when you press Ask in step 3. "
         f"OCR {'enabled' if live.ocr_available() else 'unavailable (layer-4 OCR checks skipped)'}.")
 
     # ---------------------------------------------------------------- step 1
@@ -148,9 +151,16 @@ def render() -> None:
             st.dataframe(pd.DataFrame(live.summarise_findings(task)), hide_index=True, width="stretch")
             st.caption(f"Validated in {st.session_state.vs_vtime:.1f} s.")
 
-    # ---------------------------------------------------------------- step 3
+    # ---------------------------------------------------------------- step 3: live models
+    with st.container(key="glass-s3ask"):
+        style.step(3, "Ask the models", "The same image and question go to Gemini and to Qwen on Groq, live and in "
+                                        "parallel. Each answer is scored against the ground truth by the benchmark's "
+                                        "deterministic scorer.")
+        askmodels.render_chat_panels(task, root / task.image_path, scope=task.task_id)
+
+    # ---------------------------------------------------------------- step 4
     with st.container(key="glass-s3"):
-        style.step(3, "Break it", "Plant a defect on purpose and see whether the validator catches it. This is how "
+        style.step(4, "Break it", "Plant a defect on purpose and see whether the validator catches it. This is how "
                                   "the validator itself is tested: 200 planted defects in benchmark v1, 200 caught.")
         defects = live.applicable_defects(task)
         d1, d2 = st.columns([2, 1], vertical_alignment="bottom")
@@ -187,7 +197,7 @@ def render() -> None:
 
     # ---------------------------------------------------------------- step 4
     with st.container(key="glass-s4"):
-        style.step(4, "Stress it", "Change how the image looks, not what it means, and check it is still answerable.")
+        style.step(5, "Stress it", "Change how the image looks, not what it means, and check it is still answerable.")
         kind = st.radio("Transformation", ["Perturbation (image quality)", "Layout change (metamorphic)"],
                         horizontal=True, key="vs_kind")
         pert = kind.startswith("Perturbation")
@@ -237,10 +247,13 @@ def render() -> None:
                     st.info("Information check unavailable (no OCR on this server).")
                 with st.expander("Perturbation parameters"):
                     st.json(var.transformations[0]["params"])
+            st.divider()
+            askmodels.render_chat_panels(var, root / var.image_path, scope=var.task_id,
+                                         button_label="Ask the models about this version")
 
     # ---------------------------------------------------------------- you be the model
     with st.container(key="glass-s5"):
-        style.step(5, "You be the model", "Your answer is scored by the exact deterministic scorer used for Gemini "
+        style.step(6, "You be the model", "Your answer is scored by the exact deterministic scorer used for Gemini "
                                           "and Qwen: same parsing, normalisation and tolerance. No AI judge.")
         st.html(f'<div class="vs-q">{html.escape(task.question)}</div>')
         hint = {"number": "a number, e.g. 42 or 12.5%", "label": "a name from the image",

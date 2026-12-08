@@ -8,17 +8,18 @@ VisionStress generates bar charts, line charts and flowcharts whose answers are 
 
 ### ▶ Live demo
 
-**Link:** _added after deployment (see [docs/DEPLOY.md](docs/DEPLOY.md))_ · run it locally: `docker build -f Dockerfile.deploy -t visionstress-demo . && docker run -p 8501:8501 visionstress-demo`
+**Link:** _added after deployment (see [docs/DEPLOY.md](docs/DEPLOY.md))_ · run it locally: `docker build -f Dockerfile.deploy -t visionstress-demo . && docker run --env-file .env -p 8501:8501 visionstress-demo`
 
 The **Try it live** tab runs the real pipeline on demand:
 
 1. **Generate** a new chart or flowchart from any seed. The answer is computed from the data before the image is drawn.
 2. **Validate** it with the four layers.
-3. **Plant a defect** and watch which layer catches it.
-4. **Perturb or re-lay-out** the image and see the information check.
-5. **Answer the question yourself**, scored by the same deterministic scorer used for the models.
+3. **Ask the models.** Two chat windows open side by side, one for Gemini and one for Qwen on Groq. The image and the exact benchmark prompt go to both in parallel. Each answer is scored against the ground truth, and you can ask follow-up questions.
+4. **Plant a defect** and watch which layer catches it.
+5. **Perturb or re-lay-out** the image, see the information check, and ask both models about the changed image.
+6. **Answer the question yourself**, scored by the same deterministic scorer used for the models.
 
-The other tabs browse the committed benchmark, the model results, the failures and the Harbor evidence. The demo makes no model API calls, so no keys are needed.
+The other tabs browse the committed benchmark, the model results, the failures and the Harbor evidence. Step 3 needs `GEMINI_API_KEY` and `GROQ_API_KEY` (several comma-separated keys rotate automatically); everything else works without keys. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ---
 
@@ -398,9 +399,10 @@ src/visionstress/
   diagnostics/      metrics.py · stats.py · report.py
   harbor_export/    exporter.py · mutation.py · templates/
   live.py           single-task pipeline behind the dashboard's Try it live tab
+  live_models.py    live Gemini + Groq calls for the demo's Ask the models panels (caps, cache)
   pipeline.py, cli.py, schema.py, seeding.py, versions.py
-dashboard/          app.py (Streamlit: Try it live · Overview · Model comparison · Failure explorer · Validation explorer · Harbor tasks) · tryit.py
-tests/              ground truth · normalisation and scoring · validation and defects · Harbor export · live flow + dashboard
+dashboard/          app.py (Streamlit router: Home · Try it live · Results · Failure explorer · Validation · Harbor tasks) · views/ · tryit.py · askmodels.py (Gemini/Qwen chat panels) · style.py
+tests/              ground truth · normalisation and scoring · validation and defects · Harbor export · live flow + dashboard · key rotation · live model calls (no network)
 scripts/            setup_base_repo.sh · harbor_validate.sh · summarize_harbor.py
 data/               benchmark_v1/ · results/ · cache/ · reports/
 harbor_tasks/       exported Harbor v0.25 packages

@@ -2,7 +2,38 @@
 
 The public demo is the Streamlit dashboard, which includes the **Try it live** tab. It is built from `Dockerfile.deploy`.
 
-It is **keyless by design**: it makes no Gemini or Groq calls. The model tabs read the committed results. *Try it live* runs generation, validation, defect planting, perturbation and scoring locally on the server. A public link therefore never exposes API keys and costs nothing per visitor.
+The model tabs read the committed results. *Try it live* runs generation, validation, defect planting, perturbation and scoring locally on the server.
+
+The only live model calls are in **Ask the models** (step 3 of *Try it live*, and again under *Stress it*). One click sends the image and the benchmark prompt to Gemini and to Qwen on Groq in parallel. Each answer appears in its own chat window, scored against the ground truth. Judges can then ask follow-up questions.
+
+Without keys the rest of the demo works normally, and the chat windows show "no key".
+
+## API keys
+
+| Variable | Value |
+|---|---|
+| `GEMINI_API_KEY` | one key, or several separated by commas |
+| `GROQ_API_KEY` | one key, or several separated by commas |
+
+With several keys, a key that hits a rate limit (429) is rested for as long as the provider asks, and the next one is used. A key rejected as invalid is dropped. Gemini quota is counted **per Google Cloud project**, so extra Gemini keys add capacity only if they come from different projects.
+
+- **Render:** the service's *Environment* tab. `render.yaml` declares both variables with `sync: false`, so the values are never committed.
+- **Docker:** `docker run --env-file .env …`. `.env` is listed in `.dockerignore`, so keys are never baked into the image.
+- **Local:** put them in `.env`; the dashboard loads it at start.
+
+Guards for a public link:
+
+| Guard | Default | Override |
+|---|---|---|
+| Asks per browser session | 12 | (constant in `dashboard/askmodels.py`) |
+| Model calls per server per day | 300 | `VS_LIVE_DAILY_CAP` |
+| Answer cache (same image + question replays instantly) | `/tmp/vstress_live_cache.jsonl` | `VS_LIVE_CACHE` |
+
+The demo cache is separate from the benchmark cache in `data/cache`, which it never touches.
+
+Speed: Qwen on Groq usually answers in about 1 s. Gemini thinks before answering, usually 4–15 s, and occasionally up to a minute. The demo uses the same model settings as the benchmark, so live answers are comparable with the committed results.
+
+Cost: free-tier keys are enough for judging. On paid tiers one ask (both models) costs roughly $0.01.
 
 ## Measured footprint
 
@@ -13,6 +44,7 @@ Measured with `docker run --memory=512m`, the size of the Render free instance:
 | Idle | ~55 MB |
 | After repeated sessions (plateau) | ~285 MB |
 | 3 judges using *Try it live* at the same time (peak) | ~370 MB |
+| Full *Try it live* flow including live model chats | ~150 MB |
 
 Two settings keep memory bounded:
 
@@ -29,8 +61,9 @@ Other facts about the image:
 1. Push the repository to GitHub.
 2. Go to <https://dashboard.render.com>, then **New → Blueprint**, and select the repository.
    - Render reads `render.yaml`: one free web service, built from `Dockerfile.deploy`, with health check `/_stcore/health`.
-3. Wait for the first build to finish (about 5–8 minutes).
-4. The link is `https://visionstress-XXXX.onrender.com`.
+3. When prompted, enter `GEMINI_API_KEY` and `GROQ_API_KEY` (see *API keys* above).
+4. Wait for the first build to finish (about 5–8 minutes).
+5. The link is `https://visionstress-XXXX.onrender.com`.
 
 **Keeping it awake.** The free plan sleeps after 15 minutes without traffic, and the first visit after that takes about a minute to wake it.
 
@@ -63,7 +96,7 @@ Spaces on free hardware sleep after 48 hours without visitors and wake on the ne
 
 ```bash
 docker build -f Dockerfile.deploy -t visionstress-demo .
-docker run -p 8501:8501 visionstress-demo        # http://localhost:8501
+docker run --env-file .env -p 8501:8501 visionstress-demo   # http://localhost:8501
 # or, without Docker:
 streamlit run dashboard/app.py
 ```
