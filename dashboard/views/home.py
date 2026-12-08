@@ -56,6 +56,12 @@ HERO_CSS = """
 .vs-btn.ghost { color:#0F172A !important; background: rgba(255,255,255,.8); border:1px solid rgba(15,23,42,.12);
   backdrop-filter: blur(12px); }
 .vs-btn:hover { transform: translateY(-2px); }
+.vs-cta.stack { flex-direction:column; align-items:stretch; max-width:420px; gap:.75rem; }
+.vs-cta.stack .vs-btn { justify-content:flex-start; font-size:1.05rem; }
+.vs-cta.stack .vs-btn small { margin-left:auto; font-weight:500; opacity:.85; font-size:.85rem; }
+.vs-n { display:inline-grid; place-items:center; width:1.6rem; height:1.6rem; border-radius:50%; font-size:.85rem;
+  font-weight:700; background:rgba(255,255,255,.25); border:1px solid rgba(255,255,255,.55); }
+.vs-btn.primary.alt { background: linear-gradient(100deg,#14B8A6,#0EA5E9); }
 .vs-trust { display:flex; gap:.4rem 1.1rem; flex-wrap:wrap; margin-top:1.8rem; color:#64748B; font-size:.86rem; }
 .vs-trust b { color:#0F172A; font-weight:600; }
 
@@ -192,10 +198,9 @@ st.html(f"""
     <p class="lead">VisionStress generates chart and flowchart questions whose answers are known <b>before the image
     exists</b>, proves every task is correct down to the pixel, then stress-tests vision models to show
     <b>exactly how</b> they fail, not just how often.</p>
-    <div class="vs-cta">
-      <a class="vs-btn primary" href="try-it">▶&nbsp; Try it live</a>
-      <a class="vs-btn ghost" href="#tour">▶&nbsp; Watch the 3-minute tour</a>
-      <a class="vs-btn ghost" href="results">See the results →</a>
+    <div class="vs-cta stack">
+      <a class="vs-btn primary" href="#tour"><span class="vs-n">1</span>Watch how the prototype works<small>3 min</small></a>
+      <a class="vs-btn primary alt" href="try-it"><span class="vs-n">2</span>Try it live<small>▶</small></a>
     </div>
     <div class="vs-trust"><span><b>Base repo</b> pallets/click</span><span><b>Packages</b> Harbor v0.25</span>
       <span><b>Models</b> Gemini · Qwen</span><span><b>Answer keys</b> LLM-free</span></div>
