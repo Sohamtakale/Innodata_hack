@@ -62,6 +62,8 @@ def test_rejected_keys_are_dropped_for_the_run(monkeypatch, img):
     m = Scripted({"a": [401], "b": [400], "c": [200]})  # 400 = Gemini's API_KEY_INVALID for old-format keys
     assert m.generate("q", img).text == "ok"
     assert m.calls == ["a", "b", "c"]
+    p = Scripted({"a": [402], "b": [200]})  # 402 = that key's project has no prepaid credits left
+    assert p.generate("q", img).text == "ok" and p.calls == ["a", "b"]
     m.keys._idx = 0  # even if pointed back at a dead key, it is skipped
     m.generate("q", img)
     assert m.calls[-1] == "c"
@@ -119,3 +121,27 @@ def test_retry_after_header_and_gemini_body():
         {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "12s"}]}}
     assert _retry_after(_resp(), per_day) == 3600
     assert _retry_after(_resp(), {"error": {"message": "slow down"}}) is None
+
+
+def test_gemini_thinking_level_goes_into_the_request(monkeypatch):
+    from visionstress.models.providers import GeminiAdapter
+
+    sent = {}
+
+    class Client:
+        def post(self, url, json, headers):
+            sent.update(json)
+            class R:
+                status_code, headers = 200, {}
+                def json(self): return {"candidates": []}
+            return R()
+
+    monkeypatch.setenv("VS_TEST_GEMINI", "k")
+    a = GeminiAdapter("gemini-x", "VS_TEST_GEMINI", params={"thinking_level": "low"})
+    a.client = Client()
+    a._request("q", "aW1n")
+    assert sent["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "low"}
+    b = GeminiAdapter("gemini-x", "VS_TEST_GEMINI", params={"thinking_level": "low", "thinking_budget": 0})
+    b.client = Client()
+    with pytest.raises(ValueError):
+        b._request("q", "aW1n")

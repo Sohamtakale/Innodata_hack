@@ -50,6 +50,13 @@ def _meta(r: dict) -> str:
     return f'<div class="vs-chat-meta">{" · ".join(bits)}</div>'
 
 
+def _bench_note(ad) -> str:
+    bench = getattr(ad, "benchmark_model_id", None)
+    if not ad or not bench or bench == ad.model_id:
+        return ""
+    return f'<br><span class="vs-chat-bench">live demo model · the benchmark scored {html.escape(bench)}</span>'
+
+
 def _render_msg(m: dict, avatar: str) -> None:
     if m["role"] == "user":
         with st.chat_message("user", avatar=":material/person:"):
@@ -102,8 +109,8 @@ def render_chat_panels(task, image_path: Path, scope: str, button_label: str = "
             hist[p].append({"role": "user", "image": str(image_path), "text": q})
         pending = ("benchmark", None)
     c2.caption(f"Sends this image and the benchmark prompt to both models in parallel; answers are scored against "
-               f"the ground truth. Qwen usually replies in about a second; Gemini thinks first and can take up to a "
-               f"minute. {max(0, left)} of {MAX_ASKS_PER_SESSION} asks left this session.")
+               f"the ground truth. Both usually reply within a few seconds. "
+               f"{max(0, left)} of {MAX_ASKS_PER_SESSION} asks left this session.")
 
     if hist["gemini"] or hist["groq"] or pending:
         followup = None
@@ -115,7 +122,7 @@ def render_chat_panels(task, image_path: Path, scope: str, button_label: str = "
                 live_badge = ('<span class="vs-chat-live">● live</span>' if configured.get(p)
                               else '<span class="vs-chat-off">no key</span>')
                 st.html(f'<div class="vs-chat-head"><span class="vs-chat-av {p}">{name[0]}</span><div>'
-                        f'<b>{name}</b><small>{html.escape(ad.model_id if ad else "")} · {vendor}</small></div>'
+                        f'<b>{name}</b><small>{html.escape(ad.model_id if ad else "")} · {vendor}{_bench_note(ad)}</small></div>'
                         f'{live_badge}</div>')
                 for m in hist[p]:
                     _render_msg(m, avatar)

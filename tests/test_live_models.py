@@ -69,3 +69,8 @@ def test_demo_adapters_use_interactive_settings(monkeypatch):
     ads = live_models.load_adapters()
     assert set(ads) == {"gemini", "groq"}
     assert all(a.max_retries == 2 and a.timeout_s == 90 for a in ads.values())
+    # the live chat uses Flash-Lite for speed, and remembers which model the benchmark actually scored
+    assert ads["gemini"].model_id == "gemini-3.5-flash-lite"
+    assert ads["gemini"].benchmark_model_id == "gemini-3.5-flash"
+    assert ads["groq"].model_id == ads["groq"].benchmark_model_id
+    assert ads["gemini"].params.get("max_output_tokens")  # configured params survive the overrides

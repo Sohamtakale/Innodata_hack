@@ -34,6 +34,10 @@ from .versions import PROMPT_VERSION
 
 ROOT = Path(__file__).resolve().parents[2]
 DEMO_OVERRIDES = {"rpm": 30, "max_retries": 2, "timeout_s": 90}
+# The benchmark scored gemini-3.5-flash, but free-tier requests for it queue on Google's side for 15-90 s even for
+# a one-word reply. The live demo uses its Flash-Lite sibling (1-9 s, 6/6 correct on our spot check); the UI says so.
+DEMO_MODELS = {"gemini": os.environ.get("VS_LIVE_GEMINI_MODEL", "gemini-3.5-flash-lite"),
+               "groq": os.environ.get("VS_LIVE_GROQ_MODEL", "")}
 DAILY_CAP = int(os.environ.get("VS_LIVE_DAILY_CAP", "300"))
 DISPLAY = {"gemini": "Gemini", "groq": "Groq · Qwen"}
 
@@ -95,7 +99,12 @@ def load_adapters(cfg_path: Path | None = None, overrides: dict | None = None) -
     cfg = yaml.safe_load(Path(cfg_path or ROOT / "configs" / "models.yaml").read_text())
     out = {}
     for m in cfg["models"]:
-        out[m["provider"]] = build_adapter({**m, **(overrides if overrides is not None else DEMO_OVERRIDES)})
+        spec = {**m, **(overrides if overrides is not None else DEMO_OVERRIDES)}
+        if overrides is None and DEMO_MODELS.get(m["provider"]):
+            spec["model_id"] = DEMO_MODELS[m["provider"]]
+        a = build_adapter(spec)
+        a.benchmark_model_id = m["model_id"]
+        out[m["provider"]] = a
     return out
 
 

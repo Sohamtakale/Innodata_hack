@@ -28,10 +28,13 @@ Guards for a public link:
 | Asks per browser session | 12 | (constant in `dashboard/askmodels.py`) |
 | Model calls per server per day | 300 | `VS_LIVE_DAILY_CAP` |
 | Answer cache (same image + question replays instantly) | `/tmp/vstress_live_cache.jsonl` | `VS_LIVE_CACHE` |
+| Gemini model used by the live chat | `gemini-3.5-flash-lite` | `VS_LIVE_GEMINI_MODEL` |
 
 The demo cache is separate from the benchmark cache in `data/cache`, which it never touches.
 
-Speed: Qwen on Groq usually answers in about 1 s. Gemini thinks before answering, usually 4–15 s, and occasionally up to a minute. The demo uses the same model settings as the benchmark, so live answers are comparable with the committed results.
+Speed: the benchmark scored `gemini-3.5-flash`, but free-tier requests for it queue on Google's side for 15–90 s, even for a one-word reply (measured; lowering its thinking level did not help). The live chat therefore uses its Flash-Lite sibling, `gemini-3.5-flash-lite`: 1–9 s per chart question, 6/6 correct on a spot check of six tasks. The chat header says which model is live and which one the benchmark scored. Set `VS_LIVE_GEMINI_MODEL=gemini-3.5-flash` to use the benchmark model live instead. Qwen on Groq answers in about 1 s.
+
+A key whose project has run out of prepaid credits (HTTP 402) is dropped for the run, like an invalid key.
 
 Cost: free-tier keys are enough for judging. On paid tiers one ask (both models) costs roughly $0.01.
 

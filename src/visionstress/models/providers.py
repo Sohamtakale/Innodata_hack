@@ -18,8 +18,13 @@ class GeminiAdapter(ModelAdapter):
     def _request(self, prompt, image_b64):
         gen = {"temperature": 0.0, "maxOutputTokens": int(self.params.get("max_output_tokens", 2048)),
                "responseMimeType": "application/json"}
-        if "thinking_budget" in self.params:
-            gen["thinkingConfig"] = {"thinkingBudget": int(self.params["thinking_budget"])}
+        level, budget = self.params.get("thinking_level"), self.params.get("thinking_budget")
+        if level and budget is not None:
+            raise ValueError("set thinking_level or thinking_budget, not both (the Gemini API rejects both)")
+        if level:  # Gemini 3+: minimal | low | medium | high
+            gen["thinkingConfig"] = {"thinkingLevel": str(level)}
+        elif budget is not None:
+            gen["thinkingConfig"] = {"thinkingBudget": int(budget)}
         body = {
             "contents": [{"role": "user", "parts": [
                 {"inline_data": {"mime_type": "image/png", "data": image_b64}},

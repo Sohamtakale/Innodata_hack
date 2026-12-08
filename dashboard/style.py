@@ -137,6 +137,7 @@ div[class*="st-key-glass-chat"] { min-height: 360px; padding: 1.1rem 1.2rem 1.2r
 .vs-verdict.bad { color:#BE123C; background:rgba(244,63,94,.10); border:1px solid rgba(244,63,94,.3); }
 .vs-verdict.warn { color:#B45309; background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.32); }
 .vs-verdict.neutral { color:#475569; background:rgba(15,23,42,.05); border:1px solid rgba(15,23,42,.1); }
+.vs-chat-bench { font-size:.75rem; color:#B45309; }
 .vs-chat-meta { display:inline-block; margin-left:.6rem; color:var(--vs-muted); font-size:.8rem; }
 .vs-chat-err { color:#BE123C; background:rgba(244,63,94,.08); border:1px solid rgba(244,63,94,.25);
   padding:.6rem .8rem; border-radius:12px; font-size:.9rem; }

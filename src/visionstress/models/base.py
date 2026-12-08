@@ -169,7 +169,8 @@ class ModelAdapter:
                 last_err = f"HTTP {status}: {str(payload)[:300]}"
                 # Another key may still have quota (429) or be valid (401/403): switch with no
                 # backoff. Capped at a few passes over the pool so a hard outage still ends.
-                bad_key = status in (401, 403) or (status == 400 and "API_KEY_INVALID" in str(payload))
+                # 402 = the key's project has run out of prepaid credits: as useless as a revoked key for this run
+                bad_key = status in (401, 402, 403) or (status == 400 and "API_KEY_INVALID" in str(payload))
                 if (status == 429 or bad_key) and len(self.keys) > 1 and switches < 3 * len(self.keys):
                     was = self.keys.label(self._key_idx)
                     if status == 429:
