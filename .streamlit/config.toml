@@ -11,4 +11,9 @@ gatherUsageStats = false
 toolbarMode = "viewer"
 
 [theme]
-primaryColor = "#257de0"
+base = "dark"
+primaryColor = "#818CF8"
+backgroundColor = "#050816"
+secondaryBackgroundColor = "#11162B"
+textColor = "#E7EAF6"
+baseRadius = "0.75rem"

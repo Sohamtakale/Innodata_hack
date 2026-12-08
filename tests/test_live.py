@@ -81,12 +81,15 @@ def test_typed_answers_are_scored_like_model_answers(fresh):
         assert not r["correct"] and r["failure_category"]
 
 
-def test_dashboard_try_it_flow_runs_without_errors():
+def test_dashboard_pages_and_try_it_flow_run_without_errors():
     from streamlit.testing.v1 import AppTest
 
     at = AppTest.from_file(str(DASHBOARD), default_timeout=180).run()
-    assert not at.exception
-    assert at.tabs[0].label.endswith("Try it live")
+    assert not at.exception  # landing page
+    for page in ("views/results.py", "views/failures.py", "views/validation.py", "views/harbor.py"):
+        at.switch_page(page).run()
+        assert not at.exception, (page, at.exception)
+    at.switch_page("views/try_it.py").run()
     for label in ("Generate task", "Run the 4-layer validator", "Plant defect & re-validate",
                   "Apply transformation"):
         next(b for b in at.button if b.label == label).click().run()
