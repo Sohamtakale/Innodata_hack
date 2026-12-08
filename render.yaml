@@ -1,0 +1,11 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Render -> New -> Blueprint -> pick this repository. A single free web service, built from Dockerfile.deploy.
+services:
+  - type: web
+    name: visionstress
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.deploy
+    dockerContext: .
+    healthCheckPath: /_stcore/health
+    autoDeploy: true

@@ -32,6 +32,7 @@ Open the following in tabs:
 |---|---|---|
 | 0:00–0:30 | README hero section | The problem: models read business charts and process diagrams, and one accuracy number hides misread values, broken paths, hallucinated answers and layout sensitivity. VisionStress covers bar charts, line charts and flowcharts. |
 | 0:30–1:15 | Terminal: `vstress inspect bar-0003` (spec JSON, question, answer, validation log) | **Ground truth first.** Seeded spec, then render, then question, then the answer computed from the spec. A second implementation (numpy / networkx) re-derives every answer. No LLM is involved in the answer key. |
+| 1:15–2:15 (alt.) | Dashboard → **▶ Try it live**: generate a bar chart (seed 42), *Run the 4-layer validator* (all layers pass), *Plant defect* "Missing chart element" (bar erased at pixel level, caught by `L4 pixel_bars_present`), then *Apply* blur (information preserved) | The same story, live. Nothing is pre-recorded; every click runs the pipeline. Use this when presenting from the deployed link. |
 | 1:15–2:15 | Dashboard → *Validation explorer*: a PASS task and its four-layer log; then a planted defect such as `answer_leakage` at pixel level or `incorrect_flowchart_connection` | **The validator is tested, not assumed.** 8 defect types injected at spec, render and pixel level. Pixel defects never touch the generator's records, so only OCR/OpenCV can catch them. Read out the detection rate, the false-rejection rate and the per-level table. |
 | 2:15–3:30 | Dashboard → *Model comparison* | Accuracy by format and category with 95% CIs. Paired model comparison (McNemar). Robustness under the 7 perturbations on matched pairs only, with information-loss pairs excluded. |
 | 3:30–4:30 | Dashboard → *Failure explorer*: filter `hallucinated_answer`, then `axis_scale_misunderstanding` | **Abstention.** Same image and question; condition A allows CANNOT_DETERMINE, condition B does not. Show the hallucination rate jumping in B. Click two concrete failures and show the image, question, expected answer, raw model response and failure category. |
@@ -42,7 +43,7 @@ Open the following in tabs:
 
 1. **Hook (30 s).** Show one bar chart. Ask the room: "What's the percentage change from Q2 to Q4?" Then reveal what each model answered.
 2. **Architecture (1 min).** Show the mermaid diagram from the README. Make one point: generation and validation are *independent implementations*.
-3. **Live generation (1.5 min).**
+3. **Live generation (1.5 min).** From the deployed link: the **▶ Try it live** tab. Let a judge pick the seed, then walk through generate → validate → plant defect → perturb → "you be the model". Terminal fallback:
    ```bash
    vstress build --config configs/smoke.yaml
    vstress inspect <id>

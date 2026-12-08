@@ -8,12 +8,15 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+import tryit
+
 ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "data" / "benchmark_v1"
 RESULTS = ROOT / "data" / "results"
 EVIDENCE = ROOT / "evidence"
 HARBOR = ROOT / "harbor_tasks"
 SERIES = ["#257de0", "#f47230"]
+MIN_CELL = 10  # cells with fewer pairs are not interpreted (docs/FINDINGS.md, threats to validity)
 
 st.set_page_config(page_title="VisionStress", layout="wide")
 
@@ -44,13 +47,33 @@ harbor_summary = js(EVIDENCE / "harbor_validation" / "summary.json")
 
 st.title("VisionStress")
 st.caption("Automated visual benchmark generation & diagnostic evaluation for multimodal AI - charts & flowcharts. "
-           "All numbers are read from committed pipeline outputs.")
-if runman:
-    st.info(f"Evaluation run `{runman.get('run_id')}` - {runman.get('mode')} - response sources: "
-            f"{runman.get('sources')}")
+           "**Try it live** runs the pipeline on demand; every other tab reads committed pipeline outputs. "
+           f"[Source code]({tryit.REPO_URL})")
 
-tab_over, tab_models, tab_fail, tab_val, tab_harbor = st.tabs(
-    ["Overview", "Model comparison", "Failure explorer", "Validation explorer", "Harbor tasks"])
+def partial_run_note() -> str | None:
+    """A banner whenever the committed evaluation is incomplete; it disappears once every prompt has a response."""
+    src = runman.get("sources") or {}
+    missing, total = src.get("missing", 0), runman.get("n_records", 0)
+    if not missing or not total:
+        return None
+    cov = ", ".join(f"{m}: n={p['coverage']['scored']}" for m, p in metrics.get("per_model", {}).items())
+    return (f"**Preliminary model results.** {total - missing} of {total} planned model responses collected so far "
+            f"({cov}); the live run was stopped by free-tier API quotas. Confidence intervals are wide and "
+            f"cells marked n/a are not sampled yet.")
+
+
+tab_try, tab_over, tab_models, tab_fail, tab_val, tab_harbor = st.tabs(
+    ["▶ Try it live", "Overview", "Model comparison", "Failure explorer", "Validation explorer", "Harbor tasks"])
+
+with tab_try:
+    tryit.render()
+
+
+def img(col, path: Path, caption: str | None = None) -> None:
+    if path.is_file():
+        col.image(str(path), caption=caption)
+    else:
+        col.caption(f"(image not bundled in this deployment: {path.name})")
 
 
 def pct(d):
@@ -79,6 +102,8 @@ with tab_over:
                                ("base", "abstention", "metamorphic", "perturbed", "defects")}).T.fillna(0).astype(int))
     pm = metrics.get("per_model", {})
     if pm:
+        if partial_run_note():
+            st.warning(partial_run_note())
         st.subheader("Headline metrics per model (condition A unless stated)")
         rows = []
         for m, p in pm.items():
@@ -98,6 +123,8 @@ with tab_models:
     if not pm:
         st.warning("No evaluation results yet (run `vstress eval`).")
     else:
+        if partial_run_note():
+            st.warning(partial_run_note())
         def frame(key):
             data = {}
             for m, p in pm.items():
@@ -105,13 +132,30 @@ with tab_models:
                     data.setdefault(k, {})[m] = v.get("rate") if isinstance(v, dict) else v
             return pd.DataFrame(data).T
 
+        def ci_table(key):
+            """Same cells as the chart, with k/n and the 95% Wilson interval, so small samples are visible."""
+            rows = {}
+            for m, p in pm.items():
+                for k, v in p[key].items():
+                    rows.setdefault(k, {})[m] = pct(v) if v.get("n") else "not sampled yet"
+            return pd.DataFrame(rows).T.fillna("not sampled yet")
+
         st.subheader("Accuracy by visual format")
         st.bar_chart(frame("accuracy_by_image_type"), color=SERIES[:len(pm)], stack=False, horizontal=True)
+        with st.expander("Sample sizes and 95% confidence intervals", expanded=bool(partial_run_note())):
+            st.dataframe(ci_table("accuracy_by_image_type"), width="stretch")
         st.subheader("Accuracy by task category")
         st.bar_chart(frame("accuracy_by_category"), color=SERIES[:len(pm)], stack=False, horizontal=True, height=600)
+        with st.expander("Sample sizes and 95% confidence intervals", expanded=bool(partial_run_note())):
+            st.dataframe(ci_table("accuracy_by_category"), width="stretch")
         st.subheader("Robustness: accuracy retained under each perturbation (matched pairs)")
-        rob = {m: {k: v["retention"] for k, v in p["robustness"].items()} for m, p in pm.items()}
-        st.bar_chart(pd.DataFrame(rob), color=SERIES[:len(pm)], stack=False, horizontal=True)
+        rob = {m: {k: v["retention"] for k, v in p["robustness"].items() if (v.get("pairs") or 0) >= MIN_CELL}
+               for m, p in pm.items()}
+        if any(rob.values()):
+            st.bar_chart(pd.DataFrame(rob), color=SERIES[:len(pm)], stack=False, horizontal=True)
+        else:
+            st.caption(f"No perturbation has {MIN_CELL}+ matched pairs yet, so retention is not charted "
+                       f"(cells under {MIN_CELL} are not interpreted). Raw counts below.")
         st.dataframe(pd.DataFrame([{"model": m, "perturbation": k, **{x: v[x] for x in (
             "pairs", "acc_original", "acc_perturbed", "retention", "broken_by_perturbation", "fixed_by_perturbation",
             "mcnemar_p")}} for m, p in pm.items() for k, v in p["robustness"].items()]), hide_index=True)
@@ -126,12 +170,23 @@ with tab_models:
                            "answerable accuracy": pct(a["answerable_accuracy"])})
         st.dataframe(pd.DataFrame(ab), hide_index=True)
         st.subheader("Metamorphic consistency by transform")
-        st.dataframe(pd.DataFrame([{"model": m, "transform": k, "pairs": v["pairs"],
-                                    "consistency": pct(v["consistency"]), "consistent & correct":
-                                        v["consistent_correct"], "inconsistent": v["inconsistent"]}
-                                   for m, p in pm.items() for k, v in p["metamorphic"].items()]), hide_index=True)
+        if not any(p["metamorphic"] for p in pm.values()):
+            st.caption("No metamorphic pairs scored yet.")
+        else:
+            st.dataframe(pd.DataFrame([{"model": m, "transform": k, "pairs": v["pairs"],
+                                        "consistency": pct(v["consistency"]),
+                                        "consistent & correct": v["consistent_correct"],
+                                        "inconsistent": v["inconsistent"]}
+                                       for m, p in pm.items() for k, v in p["metamorphic"].items()]),
+                         hide_index=True)
         st.subheader("Pairwise comparison (shared base tasks)")
-        st.json(metrics.get("comparisons", {}))
+        for name, c in (metrics.get("comparisons") or {}).items():
+            a_, b_ = name.split(" vs ")
+            st.markdown(f"**{name}**: {c['shared_tasks']} tasks answered by both. Only {a_} correct: "
+                        f"{c.get(a_ + '_only_correct', 0)}; only {b_} correct: {c.get(b_ + '_only_correct', 0)}. "
+                        f"Exact McNemar p = {c['mcnemar_p']:.3g}: {c['interpretation']}.")
+        with st.expander("raw comparison JSON"):
+            st.json(metrics.get("comparisons", {}))
         st.subheader("Failure taxonomy")
         st.bar_chart(pd.DataFrame({m: p["failure_categories"] for m, p in pm.items()}).fillna(0),
                      color=SERIES[:len(pm)], stack=False, horizontal=True)
@@ -139,6 +194,8 @@ with tab_models:
 # ------------------------------------------------------------------ failure explorer
 with tab_fail:
     fails = jl(RESULTS / "failures.jsonl")
+    if partial_run_note():
+        st.warning(partial_run_note())
     if not fails:
         st.warning("No failures recorded yet.")
     else:
@@ -153,17 +210,18 @@ with tab_fail:
             if sel:
                 q = q[q[col].isin(sel)]
         st.caption(f"{len(q)} failures")
-        st.dataframe(q[["task_id", "model_id", "condition", "group", "task_category", "failure_category",
-                        "expected_answer", "model_answer"]], hide_index=True, width="stretch", height=260)
+        shown = q[["task_id", "model_id", "condition", "group", "task_category", "failure_category",
+                   "expected_answer", "model_answer"]].astype({"expected_answer": str, "model_answer": str})
+        st.dataframe(shown, hide_index=True, width="stretch", height=260)
         if len(q):
-            pick = st.selectbox("inspect", q.index, format_func=lambda i: f"{q.loc[i, 'task_id']} | {q.loc[i, 'model_id']}")
+            pick = st.selectbox("inspect", q.index, format_func=lambda i, q=q: f"{q.loc[i, 'task_id']} | {q.loc[i, 'model_id']}")
             r = q.loc[pick]
             a, b = st.columns(2)
             if r["original_image_path"]:
-                a.image(str(BENCH / r["original_image_path"]), caption="original")
-                b.image(str(BENCH / r["image_path"]), caption=f"transformed: {r['transformations']}")
+                img(a, BENCH / r["original_image_path"], caption="original")
+                img(b, BENCH / r["image_path"], caption=f"transformed: {r['transformations']}")
             else:
-                a.image(str(BENCH / r["image_path"]))
+                img(a, BENCH / r["image_path"])
             b.markdown(f"**Question:** {r['question']}")
             b.markdown(f"**Expected:** `{r['expected_answer']}` ({r['answerability']})")
             b.markdown(f"**Model answer:** `{r['model_answer']}` - status `{r['model_status']}`")
@@ -203,10 +261,10 @@ with tab_val:
                 a, b = st.columns(2)
                 parent = tasks.get(t.get("parent_task_id") or "")
                 if parent:
-                    a.image(str(BENCH / parent["image_path"]), caption=f"original ({parent['task_id']})")
-                    b.image(str(BENCH / t["image_path"]), caption=f"{t['group']} copy")
+                    img(a, BENCH / parent["image_path"], caption=f"original ({parent['task_id']})")
+                    img(b, BENCH / t["image_path"], caption=f"{t['group']} copy")
                 else:
-                    a.image(str(BENCH / t["image_path"]))
+                    img(a, BENCH / t["image_path"])
                 st.markdown(f"**Question:** {t['question']}  \n**Expected:** `{t['expected_answer']}`")
                 if t.get("defect_metadata"):
                     st.json(t["defect_metadata"])

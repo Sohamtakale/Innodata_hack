@@ -1,0 +1,44 @@
+# VisionStress public demo: the Streamlit dashboard, including the "Try it live" tab.
+# Keyless by design: it reads committed results and runs the generation and validation pipeline locally,
+# with no model API calls.
+#   docker build -f Dockerfile.deploy -t visionstress-demo .
+#   docker run -p 8501:8501 visionstress-demo          # http://localhost:8501
+# Render and Hugging Face Spaces set $PORT, and the CMD below honours it.
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 MPLBACKEND=Agg \
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false MALLOC_ARENA_MAX=2
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        git graphviz tesseract-ocr tesseract-ocr-eng fonts-dejavu-core curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/visionstress
+
+# Same pinned environment as the main image, including pallets/click at the pinned base commit.
+COPY configs/base_repo.toml configs/base_repo.toml
+COPY scripts/setup_base_repo.sh scripts/setup_base_repo.sh
+COPY requirements.lock requirements.lock
+RUN pip install -r requirements.lock && bash scripts/setup_base_repo.sh --no-tests
+
+COPY pyproject.toml README.md ./
+COPY src src
+RUN pip install --no-deps -e .
+
+COPY .streamlit .streamlit
+COPY configs configs
+COPY dashboard dashboard
+COPY data data
+COPY harbor_tasks harbor_tasks
+# The Harbor run logs under evidence/harbor_validation/runs/ (about 100 MB) are excluded by .dockerignore; the
+# dashboard only needs the summaries.
+COPY evidence evidence
+
+# Run as an unprivileged user. The app only reads /opt/visionstress; "Try it live" writes to a per-session temp dir.
+RUN useradd --create-home --uid 1000 app
+USER app
+
+EXPOSE 8501
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s \
+    CMD curl -fsS "http://localhost:${PORT:-8501}/_stcore/health" || exit 1
+CMD ["sh", "-c", "exec streamlit run dashboard/app.py --server.port=${PORT:-8501} --server.address=0.0.0.0 --server.headless=true"]

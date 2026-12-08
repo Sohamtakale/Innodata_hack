@@ -8,3 +8,7 @@ data/smoke_benchmark
 data/results_mock
 jobs
 .harbor_runs
+.venv-harbor
+evidence/harbor_validation/runs
+data/results_mock
+**/*.pyc

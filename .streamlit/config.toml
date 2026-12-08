@@ -1,0 +1,14 @@
+[server]
+headless = true
+maxUploadSize = 5
+# free disconnected sessions (and their images) quickly; the demo runs on a 512 MB instance
+disconnectedSessionTTL = 30
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[theme]
+primaryColor = "#257de0"

@@ -6,6 +6,20 @@
 
 VisionStress generates bar charts, line charts and flowcharts whose answers are **known before the image exists**. It validates every task with four independent layers and **proves the validator works** by planting defects. It then stresses vision-language models with perturbations, unanswerable questions and metamorphic layout changes, and produces diagnostic reports that show *how* models fail, not just how often. Every validated task can also be exported as a **Harbor v0.25 task package** pinned to the mandated pallets/click baseline.
 
+### ▶ Live demo
+
+**Link:** _added after deployment (see [docs/DEPLOY.md](docs/DEPLOY.md))_ · run it locally: `docker build -f Dockerfile.deploy -t visionstress-demo . && docker run -p 8501:8501 visionstress-demo`
+
+The **Try it live** tab runs the real pipeline on demand:
+
+1. **Generate** a new chart or flowchart from any seed. The answer is computed from the data before the image is drawn.
+2. **Validate** it with the four layers.
+3. **Plant a defect** and watch which layer catches it.
+4. **Perturb or re-lay-out** the image and see the information check.
+5. **Answer the question yourself**, scored by the same deterministic scorer used for the models.
+
+The other tabs browse the committed benchmark, the model results, the failures and the Harbor evidence. The demo makes no model API calls, so no keys are needed.
+
 ---
 
 ## Contents
@@ -383,14 +397,16 @@ src/visionstress/
   eval/             prompts.py · normalize.py · scoring.py · runner.py
   diagnostics/      metrics.py · stats.py · report.py
   harbor_export/    exporter.py · mutation.py · templates/
+  live.py           single-task pipeline behind the dashboard's Try it live tab
   pipeline.py, cli.py, schema.py, seeding.py, versions.py
-dashboard/app.py    Streamlit: Overview · Model comparison · Failure explorer · Validation explorer · Harbor tasks
-tests/              ground truth · normalisation and scoring · validation and defects · Harbor export
+dashboard/          app.py (Streamlit: Try it live · Overview · Model comparison · Failure explorer · Validation explorer · Harbor tasks) · tryit.py
+tests/              ground truth · normalisation and scoring · validation and defects · Harbor export · live flow + dashboard
 scripts/            setup_base_repo.sh · harbor_validate.sh · summarize_harbor.py
 data/               benchmark_v1/ · results/ · cache/ · reports/
 harbor_tasks/       exported Harbor v0.25 packages
 evidence/           click baseline · Harbor lint/validation · mutation · manual review
-docs/               TECHNICAL.md · FINDINGS.md · REUSE.md · DEMO_SCRIPT.md
+docs/               TECHNICAL.md · FINDINGS.md · REUSE.md · DEMO_SCRIPT.md · DEPLOY.md
+Dockerfile.deploy   public demo image (dashboard, keyless) · render.yaml (Render Blueprint)
 ```
 
 `third_party/click/` is created by `scripts/setup_base_repo.sh` and is not committed.
